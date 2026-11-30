@@ -274,6 +274,7 @@ rules:
   - {path: "firefox-ios/Client/Frontend/TabToolbar/**", feature: SRCH.URL, by: ai}
 
   # Homepage
+  - {path: "firefox-ios/Client/Frontend/FoxDash/**", feature: HOME.SET}
   - {path: "firefox-ios/Client/Frontend/Home/**", feature: HOME.SET, by: ai}
   - {path: "firefox-ios/Client/Frontend/Home/UnifiedAds/**", feature: HOME.SC, by: ai}
   - {path: "firefox-ios/Client/Frontend/Home/PrivateHome/**", feature: PRIV.MODE, by: ai}
