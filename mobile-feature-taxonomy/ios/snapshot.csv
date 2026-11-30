@@ -478,6 +478,8 @@ BrowserKit/Sources/WebCompatReporterKit/WebCompatReporterUX.swift,BRW.WEBC
 BrowserKit/Sources/WebCompatReporterKit/WebCompatScreenshotRailView.swift,BRW.WEBC
 BrowserKit/Sources/WebCompatReporterKit/WebCompatTechnicalDataViewController.swift,BRW.WEBC
 BrowserKit/Sources/WebCompatReporterKit/WebCompatTechnicalDataViewModel.swift,BRW.WEBC
+BrowserKit/Sources/WebDataTransfer/Import/BrowserDataImportSession.swift,APP.UPD
+BrowserKit/Sources/WebDataTransfer/Import/BrowserDataImporter.swift,APP.UPD
 BrowserKit/Sources/WebDataTransfer/Models/BrowserDataTransferErrors.swift,APP.UPD
 BrowserKit/Sources/WebDataTransfer/Models/BrowserTransferBookmark.swift,APP.UPD
 BrowserKit/Sources/WebDataTransfer/Models/BrowserTransferHistoryVisit.swift,APP.UPD
@@ -967,6 +969,7 @@ firefox-ios/Client/Frontend/Browser/Zoom/ZoomLevel.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomPageBar.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomPageManager.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomTelemetry.swift,BRW.ZOOM
+firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferActivityHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferAvailability.swift,APP.UPD
 firefox-ios/Client/Frontend/Components/BaseAlphaStackView.swift,SHARED.UI
@@ -991,6 +994,11 @@ firefox-ios/Client/Frontend/Extensions/DevicePickerViewController.swift,ACCT.SEN
 firefox-ios/Client/Frontend/Extensions/SiriShortcuts.swift,OS.ASSIST
 firefox-ios/Client/Frontend/FeltPrivacy/FeltPrivacyMiddleware.swift,PRIV.MODE
 firefox-ios/Client/Frontend/FeltPrivacy/PrivateModeAction.swift,PRIV.MODE
+firefox-ios/Client/Frontend/FoxDash/FoxDashBestScoreStore.swift,HOME.SET
+firefox-ios/Client/Frontend/FoxDash/FoxDashTapBridge.swift,HOME.SET
+firefox-ios/Client/Frontend/FoxDash/FoxDashTapView.swift,HOME.SET
+firefox-ios/Client/Frontend/FoxDash/FoxDashThemeProvider.swift,HOME.SET
+firefox-ios/Client/Frontend/FoxDash/FoxDashViewController.swift,HOME.SET
 firefox-ios/Client/Frontend/GoogleLens/GoogleLensImageProcessor.swift,SRCH.VIS
 firefox-ios/Client/Frontend/GoogleLens/GoogleLensInterstitialView.swift,SRCH.VIS
 firefox-ios/Client/Frontend/GoogleLens/GoogleLensInterstitialViewController.swift,SRCH.VIS
@@ -1397,6 +1405,7 @@ firefox-ios/Client/Frontend/Settings/QuickAnswers/QuickAnswersSettingsViewContro
 firefox-ios/Client/Frontend/Settings/RelayMaskSettingsViewController.swift,CRED.MASK
 firefox-ios/Client/Frontend/Settings/SearchBar/SearchBarSettingsViewModel.swift,UI.TB
 firefox-ios/Client/Frontend/Settings/SearchEnginePicker.swift,SRCH.ENG
+firefox-ios/Client/Frontend/Settings/SearchSettingsModernAction.swift,SET.FRAME
 firefox-ios/Client/Frontend/Settings/SearchSettingsTableViewController.swift,SRCH.ENG
 firefox-ios/Client/Frontend/Settings/SettingsContentViewController.swift,SET.FRAME
 firefox-ios/Client/Frontend/Settings/SettingsLoadingView.swift,SET.FRAME
