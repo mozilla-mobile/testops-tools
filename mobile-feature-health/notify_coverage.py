@@ -26,7 +26,7 @@ DASHBOARD = "https://mte-mobile-feature-health.quick.mozilla.cloud/#coverage"
 DASHBOARD_NAME = "Firefox Mobile — Feature Health"   # the dashboard's title
 # One short line each, the same length, so the two columns stay aligned.
 DESC_FEATURES = "Code mapped to features"
-DESC_SHARED = "Shell, architecture, UI"
+DESC_SHARED = "Shared by many features"
 
 
 def pct(executable, covered):
