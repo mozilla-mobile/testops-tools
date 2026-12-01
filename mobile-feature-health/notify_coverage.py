@@ -25,8 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DASHBOARD = "https://mte-mobile-feature-health.quick.mozilla.cloud/#coverage"
 DASHBOARD_NAME = "Firefox Mobile — Feature Health"   # the dashboard's title
 # One short line each, the same length, so the two columns stay aligned.
-DESC_FEATURES = "code mapped to features"
-DESC_SHARED = "shell, architecture, UI"
+DESC_FEATURES = "Code mapped to features"
+DESC_SHARED = "Shell, architecture, UI"
 
 
 def pct(executable, covered):
