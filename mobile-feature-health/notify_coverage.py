@@ -24,9 +24,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DASHBOARD = "https://mte-mobile-feature-health.quick.mozilla.cloud/#coverage"
 DASHBOARD_NAME = "Firefox Mobile — Feature Health"   # the dashboard's title
-# One short line each, the same length, so the two columns stay aligned.
-DESC_FEATURES = "Code mapped to features"
-DESC_SHARED = "Shared by many features"
+# What each column counts, with an example: the same number of short lines in both, so the columns stay aligned
+# (a line over ~26 characters wraps in Slack's two-column fields).
+DESC_FEATURES = ["Code mapped to features", "e.g. tab tray, bookmarks"]
+DESC_SHARED = ["Used by other features", "e.g. routing, Redux, theme"]
 
 
 def pct(executable, covered):
@@ -75,7 +76,8 @@ def build_message(coverage):
             change = "– no previous run to compare"
         # Short lines, the description on its own line, the same length in both columns: a longer line wraps in
         # Slack's two-column fields and the columns no longer line up.
-        return f"*{label}: {now:.1f}%*\n_{what}_\n{t['covered']:,} of {t['executable']:,} lines\n{change}"
+        desc = "\n".join(f"_{line}_" for line in what)
+        return f"*{label}: {now:.1f}%*\n{desc}\n{t['covered']:,} of {t['executable']:,} lines\n{change}"
 
     blocks = [
         {"type": "header", "text": {"type": "plain_text", "text": f"iOS unit-test coverage · {run_date(latest)}"}},
