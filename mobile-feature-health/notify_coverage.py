@@ -23,6 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DASHBOARD = "https://mte-mobile-feature-health.quick.mozilla.cloud/#coverage"
+DASHBOARD_NAME = "Firefox Mobile — Feature Health"   # the dashboard's title
 
 
 def pct(executable, covered):
@@ -76,7 +77,7 @@ def build_message(coverage):
         {"type": "section", "fields": [
             {"type": "mrkdwn", "text": total_line("Feature code", "features", "all features")},
             {"type": "mrkdwn", "text": total_line("Shared code", "shared", "browser shell, architecture, UI…")}]},
-        {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{DASHBOARD}|Coverage by feature on the dashboard>"}]},
+        {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{DASHBOARD}|{DASHBOARD_NAME} › iOS unit test coverage>"}]},
     ]
     t = latest["totals"]["features"]
     return {"text": f"iOS unit-test coverage: {pct(t['executable'], t['covered']):.1f}% of feature code", "blocks": blocks}

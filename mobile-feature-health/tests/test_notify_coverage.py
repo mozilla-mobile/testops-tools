@@ -56,7 +56,7 @@ class MessageTest(unittest.TestCase):
         t = self.text(notify_coverage.build_message(coverage([LATEST, PREVIOUS])))
         for word in ("Bitrise", "81400", "81353", "app.bitrise.io", "TABS.TRAY", "main"):
             self.assertNotIn(word, t)
-        self.assertIn("mte-mobile-feature-health.quick.mozilla.cloud/#coverage", t)
+        self.assertIn("mte-mobile-feature-health.quick.mozilla.cloud/#coverage|Firefox Mobile — Feature Health › iOS unit test coverage>", t)
 
     def test_first_run_keeps_the_same_lines(self):
         payload = notify_coverage.build_message(coverage([LATEST]))
