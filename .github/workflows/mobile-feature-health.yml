@@ -9,11 +9,11 @@
 #   - Data files are only written to the site (staff-only behind IAP), never committed: this repo is public. TestRail
 #     data is aggregate counts only; bugs are public on Bugzilla / GitHub, so their IDs and titles are listed.
 #
-# Coverage notification, weekly: on Wednesdays, after the Tuesday Bitrise unit-test run, the workflow checks whether
-# the newest coverage run is one we haven't announced yet (remembered in the Actions cache, keyed by build number). If
-# so, the dashboard is rebuilt and deployed with it and the coverage is posted to Slack (#mobile-alerts-sandbox for
-# now); if Bitrise didn't run that week, nothing is posted. Run workflow with "notify_coverage" posts it on demand.
-# The Monday refresh doesn't post anything.
+# Coverage notification, weekly: on Wednesdays, after the Tuesday Bitrise unit-test run, the dashboard is rebuilt and
+# the iOS coverage is posted to Slack (#mobile-alerts-sandbox for now). While the message is being polished it posts
+# whatever the latest run is. Set the repository variable COVERAGE_NOTIFY_ONLY_NEW=true to post only when the run is
+# one we haven't announced yet (remembered in the Actions cache, keyed by build number), so a week without a Bitrise
+# run posts nothing. Run workflow with "notify_coverage" posts it on demand. The Monday refresh doesn't post anything.
 #
 # Requires: the org-level Actions variable GCPV2_GITHUB_WORKLOAD_IDENTITY_PROVIDER and this repo's entry in
 # noninternal_gha_repos in Quick's tf/<env>/main.tf (already there for tr-critical). The site is created on the
@@ -106,11 +106,12 @@ jobs:
   deploy:
     name: Build and deploy
     needs: watch
-    # Mondays, Run workflow, or on Wednesdays a new coverage run noticed by `watch`.
+    # Mondays, Run workflow, and Wednesdays (only with a new coverage run if COVERAGE_NOTIFY_ONLY_NEW is true).
     if: >-
       always() && github.event_name != 'pull_request' &&
       (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 13 * * 1' ||
-       needs.watch.outputs.new == 'true')
+       (github.event.schedule == '0 9 * * 3' &&
+        (vars.COVERAGE_NOTIFY_ONLY_NEW != 'true' || needs.watch.outputs.new == 'true')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -165,7 +166,10 @@ jobs:
 
       - name: Post the unit-test coverage to Slack
         id: notify
-        if: needs.watch.outputs.new == 'true' || inputs.notify_coverage
+        if: >-
+          inputs.notify_coverage ||
+          (github.event.schedule == '0 9 * * 3' &&
+           (vars.COVERAGE_NOTIFY_ONLY_NEW != 'true' || needs.watch.outputs.new == 'true'))
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL_TEST_ALERTS_SANDBOX }}   # #mobile-alerts-sandbox for now
         run: |

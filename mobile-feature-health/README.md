@@ -107,10 +107,11 @@ renamed, the command says which one.
 
 ## Coverage notification on Slack
 
-Weekly, on Wednesdays after the Tuesday Bitrise unit-test run: if that run is new, the workflow rebuilds and deploys
-the dashboard with it and posts the iOS coverage to Slack: feature code and shared code, each with its change since
-the previous run, and a link to the dashboard. If Bitrise didn't run that week, nothing is posted (the workflow
-remembers the last announced run in the Actions cache). For now it goes to #mobile-alerts-sandbox
+Weekly, on Wednesdays after the Tuesday Bitrise unit-test run, the workflow rebuilds the dashboard and posts the iOS
+coverage to Slack: feature code and shared code, each with its change since the previous run, and a link to the
+dashboard. While the message is being polished it posts whatever the latest run is; with the repository variable
+`COVERAGE_NOTIFY_ONLY_NEW=true` it posts only a run it hasn't announced yet (remembered in the Actions cache), so a
+week without a Bitrise run posts nothing. For now it goes to #mobile-alerts-sandbox
 (`SLACK_WEBHOOK_URL_TEST_ALERTS_SANDBOX`). To post it on demand, *Run workflow* with **notify_coverage**. Locally:
 
 ```bash
