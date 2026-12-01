@@ -48,9 +48,9 @@ class MessageTest(unittest.TestCase):
         self.assertIn("iOS unit-test coverage · Dec 1", t)
         self.assertIn("Feature code: 53.3%", t)                       # 800 of 1,500
         self.assertIn("800 of 1,500 lines", t)
-        self.assertIn("→ +0.0 pts since Nov 25", t)
+        self.assertIn(":white_circle: *= no change* since Nov 25", t)
         self.assertIn("Shared code: 52.0%", t)
-        self.assertIn("▲ +2.0 pts since Nov 25", t)
+        self.assertIn(":large_green_circle: *▲ +2.0 pts* since Nov 25", t)
 
     def test_no_bitrise_details_or_features(self):
         t = self.text(notify_coverage.build_message(coverage([LATEST, PREVIOUS])))
@@ -58,10 +58,16 @@ class MessageTest(unittest.TestCase):
             self.assertNotIn(word, t)
         self.assertIn("mte-mobile-feature-health.quick.mozilla.cloud/#coverage", t)
 
-    def test_first_run_has_no_change(self):
-        t = self.text(notify_coverage.build_message(coverage([LATEST])))
-        self.assertIn("Feature code: 53.3%", t)
-        self.assertNotIn("since", t)
+    def test_first_run_keeps_the_same_lines(self):
+        payload = notify_coverage.build_message(coverage([LATEST]))
+        fields = payload["blocks"][1]["fields"]
+        self.assertTrue(all(f["text"].count("\n") == 2 for f in fields))      # same three lines as usual
+        self.assertIn("– no previous run to compare", fields[0]["text"])
+
+    def test_down_is_red(self):
+        before = run(1, "2026-11-25", dict(LATEST["features"]), shared=(1000, 600))
+        t = self.text(notify_coverage.build_message(coverage([LATEST, before])))
+        self.assertIn(":red_circle: *▼ −8.0 pts* since Nov 25", t)       # shared 60.0% → 52.0%
 
     def test_dry_run_prints_and_never_posts(self):
         with tempfile.TemporaryDirectory() as tmp:

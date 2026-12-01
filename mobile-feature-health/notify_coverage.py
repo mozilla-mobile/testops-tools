@@ -30,11 +30,15 @@ def pct(executable, covered):
 
 
 def fmt_change(now, before):
+    """":large_green_circle: *▲ +0.4 pts*" (up), red for down, white for under 0.05 pts. Slack can't colour text."""
     if now is None or before is None:
         return ""
     d = now - before
-    arrow = "▲" if d > 0.05 else "▼" if d < -0.05 else "→"
-    return f"{arrow} {d:+.1f} pts"
+    if d >= 0.05:
+        return f":large_green_circle: *▲ +{d:.1f} pts*"
+    if d <= -0.05:
+        return f":red_circle: *▼ −{abs(d):.1f} pts*"
+    return ":white_circle: *= no change*"
 
 
 def run_date(entry):
@@ -59,11 +63,13 @@ def build_message(coverage):
         now = pct(t["executable"], t["covered"])
         if now is None:
             return f"*{label}:* no lines"
-        change = ""
+        # Always the same three lines, so every message reads the same way.
         if previous:
             p = previous["totals"][key]
-            change = f"\n{fmt_change(now, pct(p['executable'], p['covered']))} since {run_date(previous)}"
-        return f"*{label}: {now:.1f}%*\n{t['covered']:,} of {t['executable']:,} lines · {what}{change}"
+            change = f"{fmt_change(now, pct(p['executable'], p['covered']))} since {run_date(previous)}"
+        else:
+            change = "– no previous run to compare"
+        return f"*{label}: {now:.1f}%*\n{t['covered']:,} of {t['executable']:,} lines · {what}\n{change}"
 
     blocks = [
         {"type": "header", "text": {"type": "plain_text", "text": f"iOS unit-test coverage · {run_date(latest)}"}},
