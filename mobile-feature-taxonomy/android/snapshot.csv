@@ -387,6 +387,7 @@ android-components/components/compose/base/src/main/java/mozilla/components/comp
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/utils/Strings.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/utils/Utils.kt,SHARED.UI
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ActionContainer.kt,UI.TB
+android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserChromebarPadding.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserDisplayToolbar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbar.kt,UI.TB
@@ -948,6 +949,7 @@ android-components/components/feature/media/src/main/java/mozilla/components/fea
 android-components/components/feature/media/src/main/java/mozilla/components/feature/media/service/MediaSessionDelegate.kt,BRW.MEDIA
 android-components/components/feature/media/src/main/java/mozilla/components/feature/media/service/MediaSessionServiceDelegate.kt,BRW.MEDIA
 android-components/components/feature/pictureinpicture/src/main/java/mozilla/components/feature/pictureinpicture/AbstractPictureInPictureActivity.kt,BRW.MEDIA
+android-components/components/feature/pictureinpicture/src/main/java/mozilla/components/feature/pictureinpicture/PictureInPictureFacts.kt,BRW.MEDIA
 android-components/components/feature/pictureinpicture/src/main/java/mozilla/components/feature/pictureinpicture/PictureInPictureMiddleware.kt,BRW.MEDIA
 android-components/components/feature/pictureinpicture/src/main/java/mozilla/components/feature/pictureinpicture/PictureInPictureSessionFeature.kt,BRW.MEDIA
 android-components/components/feature/pictureinpicture/src/main/java/mozilla/components/feature/pictureinpicture/PictureInPictureUseCases.kt,BRW.MEDIA
@@ -2174,7 +2176,6 @@ fenix/app/src/main/java/org/mozilla/fenix/compose/HorizontalFadingEdgeBox.kt,SHA
 fenix/app/src/main/java/org/mozilla/fenix/compose/Image.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ImagesPlaceholder.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ListItemTabSurface.kt,SHARED.UI
-fenix/app/src/main/java/org/mozilla/fenix/compose/Menu.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/MessageCard.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ModalSheetState.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ScrollIndicator.kt,SHARED.UI
