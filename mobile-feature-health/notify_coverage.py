@@ -24,6 +24,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DASHBOARD = "https://mte-mobile-feature-health.quick.mozilla.cloud/#coverage"
 DASHBOARD_NAME = "Firefox Mobile — Feature Health"   # the dashboard's title
+# One short line each, the same length, so the two columns stay aligned.
+DESC_FEATURES = "code mapped to features"
+DESC_SHARED = "shell, architecture, UI"
 
 
 def pct(executable, covered):
@@ -59,7 +62,7 @@ def build_message(coverage):
     latest = history[0] if history else {"build": ios["build"], "totals": ios["totals"]}
     previous = history[1] if len(history) > 1 else None
 
-    def total_line(label, key):
+    def total_line(label, key, what):
         t = latest["totals"][key]
         now = pct(t["executable"], t["covered"])
         if now is None:
@@ -70,14 +73,15 @@ def build_message(coverage):
             change = f"{fmt_change(now, pct(p['executable'], p['covered']))} since {run_date(previous)}"
         else:
             change = "– no previous run to compare"
-        # Short lines only: a longer one wraps in Slack's two-column fields and the columns no longer line up.
-        return f"*{label}: {now:.1f}%*\n{t['covered']:,} of {t['executable']:,} lines\n{change}"
+        # Short lines, the description on its own line, the same length in both columns: a longer line wraps in
+        # Slack's two-column fields and the columns no longer line up.
+        return f"*{label}: {now:.1f}%*\n_{what}_\n{t['covered']:,} of {t['executable']:,} lines\n{change}"
 
     blocks = [
         {"type": "header", "text": {"type": "plain_text", "text": f"iOS unit-test coverage · {run_date(latest)}"}},
         {"type": "section", "fields": [
-            {"type": "mrkdwn", "text": total_line("Feature code", "features")},
-            {"type": "mrkdwn", "text": total_line("Shared code", "shared")}]},
+            {"type": "mrkdwn", "text": total_line("Feature code", "features", DESC_FEATURES)},
+            {"type": "mrkdwn", "text": total_line("Shared code", "shared", DESC_SHARED)}]},
         {"type": "context", "elements": [{"type": "mrkdwn", "text": f"<{DASHBOARD}|{DASHBOARD_NAME} › iOS unit test coverage>"}]},
     ]
     t = latest["totals"]["features"]

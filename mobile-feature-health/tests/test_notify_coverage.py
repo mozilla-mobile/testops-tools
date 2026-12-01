@@ -61,8 +61,12 @@ class MessageTest(unittest.TestCase):
     def test_first_run_keeps_the_same_lines(self):
         payload = notify_coverage.build_message(coverage([LATEST]))
         fields = payload["blocks"][1]["fields"]
-        self.assertTrue(all(f["text"].count("\n") == 2 for f in fields))      # same three lines as usual
+        self.assertTrue(all(f["text"].count("\n") == 3 for f in fields))      # same four lines as usual
         self.assertIn("– no previous run to compare", fields[0]["text"])
+
+    def test_descriptions_are_short_and_the_same_length(self):
+        self.assertEqual(len(notify_coverage.DESC_FEATURES), len(notify_coverage.DESC_SHARED))
+        self.assertLessEqual(len(notify_coverage.DESC_FEATURES), 26)
 
     def test_down_is_red(self):
         before = run(1, "2026-11-25", dict(LATEST["features"]), shared=(1000, 600))
