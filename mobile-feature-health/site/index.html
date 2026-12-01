@@ -292,7 +292,7 @@ details.area > .inner { padding: 0 8px 2px 22px; }
       <select id="ct" aria-label="Target"></select>
       <input type="search" id="cq" placeholder="Search file, function or target" aria-label="Search files">
       <div class="seg" role="group" aria-label="Order">
-        <button data-co="">Taxonomy order</button><button data-co="gap">Most uncovered first</button>
+        <button data-co="">Taxonomy order</button><button data-co="pct" title="Lowest coverage % first, for areas, features and files; ties: most uncovered lines first">Lowest coverage first</button>
       </div>
       <div class="seg" role="group" aria-label="Sections">
         <button id="cexpand" aria-pressed="false">Expand all</button>
@@ -307,7 +307,8 @@ details.area > .inner { padding: 0 8px 2px 22px; }
       <h2>Reading this tab</h2>
       <ul>
         <li>One block per area, with the same numbers as its row in the overview: its features plus the code of the area as a
-          whole. Inside, one section per feature, with the source files whose lines count for it, most uncovered lines first. Files that
+          whole. Inside, one section per feature, with the source files whose lines count for it, most uncovered lines first (with
+          <i>Lowest coverage first</i>: lowest % first, for areas, features and files). Files that
           symbol rules split between features show up in each, with that feature's lines only.</li>
         <li><b>Biggest gaps</b> — the file's functions with the most lines no unit test runs (closures count in the function
           they're in), linked to the function in the code. They're where a test adds the most lines; whether it's worth
@@ -576,7 +577,7 @@ function wire() {
 
 // ---------------- iOS unit test coverage tab ----------------
 // The source files behind each feature's percentage, most uncovered lines first, to find where tests are missing.
-// Filters live in the URL (#coverage?f=TABS.TRAY&t=Client.app&q=…&o=gap) so a view can be shared.
+// Filters live in the URL (#coverage?f=TABS.TRAY&t=Client.app&q=…&o=pct) so a view can be shared.
 const CDEFAULT = {f: "", t: "", q: "", o: ""};
 const CODE = "https://github.com/mozilla-mobile/firefox-ios/blob/";
 let CF = {...CDEFAULT}, CSECTIONS = [], copen = null;   // copen: null = open what the filters point at; true/false = all
@@ -658,7 +659,11 @@ function covShown() {
     return {...x, files, exec: files.reduce((a, e) => a + e.executable, 0), cov: files.reduce((a, e) => a + e.covered, 0),
             zero: files.filter(e => !e.covered).length, shown: shownOf(x, files)};
   });
-  const gap = (a, b) => (b.exec - b.cov) - (a.exec - a.cov);
+  // Lowest coverage first: by %, then by uncovered lines. A section or block with no lines goes last.
+  const low = (exec, cov) => exec ? cov / exec : Infinity;
+  const byPct = (a, b) => low(a.exec, a.cov) - low(b.exec, b.cov) || (b.exec - b.cov) - (a.exec - a.cov);
+  const filePct = (a, b) => low(a.executable, a.covered) - low(b.executable, b.covered) ||
+                            (b.executable - b.covered) - (a.executable - a.covered);
   // Blocks: one per area (its features and the code of the area as a whole), then shared code, then what isn't counted.
   // A block's numbers add up all its sections (the target's share of them with a target filter), whatever the feature
   // filter or the search, so an area always reads like its overview row.
@@ -674,10 +679,13 @@ function covShown() {
     b.nfiles = b.secs.reduce((a, x) => a + x.files.length, 0);
     b.nsecs = b.secs.filter(x => x.files.length).length;
     b.secs = b.secs.filter(x => x.shown.length);
-    if (CF.o === "gap") b.secs.sort(gap);
+    if (CF.o === "pct") {
+      b.secs.sort(byPct);
+      b.secs = b.secs.map(x => ({...x, shown: [...x.shown].sort(filePct)}));
+    }
   });
   const shown = blocks.filter(b => b.secs.length);
-  if (CF.o === "gap") shown.sort((a, b) => a.rank - b.rank || gap(a, b));
+  if (CF.o === "pct") shown.sort((a, b) => a.rank - b.rank || byPct(a, b));
   return shown;
 }
 
@@ -943,6 +951,7 @@ function route() {
   if (h.startsWith("#coverage") && covIos()) {
     CF = {...CDEFAULT};
     new URLSearchParams(h.split("?")[1] || "").forEach((v, k) => { if (k in CDEFAULT) CF[k] = v; });
+    if (CF.o === "gap") CF.o = "pct";   // links shared before the order became "lowest coverage first"
     showTab("cov");
     return;
   }
