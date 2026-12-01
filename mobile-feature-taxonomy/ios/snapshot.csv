@@ -478,6 +478,7 @@ BrowserKit/Sources/WebCompatReporterKit/WebCompatReporterUX.swift,BRW.WEBC
 BrowserKit/Sources/WebCompatReporterKit/WebCompatScreenshotRailView.swift,BRW.WEBC
 BrowserKit/Sources/WebCompatReporterKit/WebCompatTechnicalDataViewController.swift,BRW.WEBC
 BrowserKit/Sources/WebCompatReporterKit/WebCompatTechnicalDataViewModel.swift,BRW.WEBC
+BrowserKit/Sources/WebDataTransfer/Import/BrowserDataBookmarkImporter.swift,APP.UPD
 BrowserKit/Sources/WebDataTransfer/Import/BrowserDataImportSession.swift,APP.UPD
 BrowserKit/Sources/WebDataTransfer/Import/BrowserDataImporter.swift,APP.UPD
 BrowserKit/Sources/WebDataTransfer/Models/BrowserDataTransferErrors.swift,APP.UPD
@@ -972,6 +973,7 @@ firefox-ios/Client/Frontend/Browser/Zoom/ZoomTelemetry.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferActivityHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferAvailability.swift,APP.UPD
+firefox-ios/Client/Frontend/BrowserDataTransfer/PlacesBookmarkImportStorage.swift,APP.UPD
 firefox-ios/Client/Frontend/Components/BaseAlphaStackView.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ContentContainer.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ExpandButtonState.swift,SHARED.UI
@@ -1159,6 +1161,7 @@ firefox-ios/Client/Frontend/Library/Downloads/DownloadedFile.swift,LIB.DL
 firefox-ios/Client/Frontend/Library/Downloads/DownloadsPanel.swift,LIB.DL
 firefox-ios/Client/Frontend/Library/Downloads/DownloadsPanelViewModel.swift,LIB.DL
 firefox-ios/Client/Frontend/Library/HistoryPanel/HistoryActionables.swift,LIB.HIST
+firefox-ios/Client/Frontend/Library/HistoryPanel/HistoryNativeMenuHelper.swift,LIB.HIST
 firefox-ios/Client/Frontend/Library/HistoryPanel/HistoryPanel+Search.swift,LIB.HIST
 firefox-ios/Client/Frontend/Library/HistoryPanel/HistoryPanel.swift,LIB.HIST
 firefox-ios/Client/Frontend/Library/HistoryPanel/HistoryPanelViewModel.swift,LIB.HIST
@@ -1414,6 +1417,7 @@ firefox-ios/Client/Frontend/Settings/SettingsTableViewController.swift,SET.FRAME
 firefox-ios/Client/Frontend/Settings/SettingsTelemetry.swift,SET.FRAME
 firefox-ios/Client/Frontend/Settings/SettingsViewController.swift,SET.FRAME
 firefox-ios/Client/Frontend/Settings/SiriSettingsViewController.swift,OS.ASSIST
+firefox-ios/Client/Frontend/Settings/Summarize/SummarizeSettingsModernAction.swift,AI.SUM
 firefox-ios/Client/Frontend/Settings/Summarize/SummarizeSettingsViewController.swift,AI.SUM
 firefox-ios/Client/Frontend/Settings/SyncContentSettingsViewController.swift,ACCT.SYNC
 firefox-ios/Client/Frontend/Settings/TPAccessoryInfo.swift,PROT.ETP

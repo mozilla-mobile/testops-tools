@@ -118,7 +118,6 @@ rules:
   - {path: "fenix/app/src/main/java/org/mozilla/fenix/extension/**", feature: EXT.ADDON, by: ai}
   - {path: "fenix/app/src/main/java/org/mozilla/fenix/autofill/**", feature: CRED, by: ai}
   - {path: "fenix/app/src/main/java/org/mozilla/fenix/autofill/address/**", feature: CRED.ADDR, by: ai}
-  - {path: "fenix/app/src/main/java/org/mozilla/fenix/biometricauthentication/**", feature: PRIV.LOCK, by: ai}
   - {path: "fenix/app/src/main/java/org/mozilla/fenix/pbmlock/**", feature: PRIV.LOCK, by: ai}
   - {path: "fenix/app/src/main/java/org/mozilla/fenix/bookmarks/**", feature: LIB.BMK, by: ai}
   - {path: "fenix/app/src/main/java/org/mozilla/fenix/tabgroups/**", feature: TABS.GRP, by: ai}
