@@ -47,7 +47,7 @@ class MessageTest(unittest.TestCase):
         t = self.text(notify_coverage.build_message(coverage([LATEST, PREVIOUS])))
         self.assertIn("iOS unit-test coverage · Dec 1", t)
         self.assertIn("Feature code: 53.3%", t)                       # 800 of 1,500
-        self.assertIn("800 of 1,500 lines", t)
+        self.assertIn("800 of 1,500 lines\\n", t)                    # no description after it: keeps columns aligned
         self.assertIn(":white_circle: *= no change* since Nov 25", t)
         self.assertIn("Shared code: 52.0%", t)
         self.assertIn(":large_green_circle: *▲ +2.0 pts* since Nov 25", t)
