@@ -162,6 +162,7 @@
 | husky | Pixel 8 Pro | 35 | Medium |
 | java | Motorola G20 | 30 | High |
 | kansas | moto g - 2025 | 35 | Low |
+| kodiak | Pixel 11 Pro XL | 37 | Medium |
 | komodo | Pixel 9 Pro XL | 34 | High |
 | komodo | Pixel 9 Pro XL | 35 | High |
 | lamul | moto g05 | 35 | Medium |
