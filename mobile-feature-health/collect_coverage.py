@@ -22,6 +22,7 @@ Needs BITRISE_TOKEN (can read the firefox-ios app) and BITRISE_APP_SLUG. BITRISE
 Normally run through collect.py, which builds every data file of the dashboard. On its own:
     python collect_coverage.py --out site/data/coverage.json
     python collect_coverage.py --cache-dir /tmp/cov --branch my-branch
+    python collect_coverage.py --latest-build     # just the number of the newest build with coverage (no download)
 """
 
 import argparse
@@ -83,6 +84,19 @@ def fetch_reports(token, app, branch, workflow=WORKFLOW, limit=HISTORY):
     if not runs:
         raise LookupError(f"no finished {workflow} build on {branch} with a {ARTIFACT} artifact in the last {LOOKBACK}")
     return runs
+
+
+def latest_build(token, app, branch, workflow=WORKFLOW):
+    """Number of the newest finished build of `workflow` on `branch` with the artifact, without downloading it.
+    Used to notice a new coverage run cheaply."""
+    builds = _get(f"/apps/{app}/builds", token, {"workflow": workflow, "branch": branch, "limit": LOOKBACK})["data"]
+    for b in builds:   # newest first
+        if not b.get("finished_at"):
+            continue
+        artifacts = _get(f"/apps/{app}/builds/{b['slug']}/artifacts", token)["data"]
+        if any(a["title"] == ARTIFACT for a in artifacts):
+            return b["build_number"]
+    raise LookupError(f"no finished {workflow} build on {branch} with a {ARTIFACT} artifact in the last {LOOKBACK}")
 
 
 def fetch_report(token, app, branch, workflow=WORKFLOW):
@@ -186,7 +200,16 @@ def main(argv=None):
     parser.add_argument("--out", default=os.path.join(HERE, "site", "data", "coverage.json"))
     parser.add_argument("--cache-dir", help="read/write ios.json here instead of always fetching")
     parser.add_argument("--branch", help="Bitrise branch to read (default: $BITRISE_COVERAGE_BRANCH or main)")
+    parser.add_argument("--latest-build", action="store_true",
+                        help="print the number of the newest build with coverage and exit")
     args = parser.parse_args(argv)
+
+    if args.latest_build:
+        token, app = os.environ.get("BITRISE_TOKEN"), os.environ.get("BITRISE_APP_SLUG")
+        if not token or not app:
+            raise SystemExit("BITRISE_TOKEN and BITRISE_APP_SLUG are needed")
+        print(latest_build(token, app, args.branch or os.environ.get("BITRISE_COVERAGE_BRANCH") or "main"))
+        return 0
 
     out = build(args.cache_dir, args.branch)
     print("\n".join(summary(out)))

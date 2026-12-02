@@ -9,6 +9,12 @@
 #   - Data files are only written to the site (staff-only behind IAP), never committed: this repo is public. TestRail
 #     data is aggregate counts only; bugs are public on Bugzilla / GitHub, so their IDs and titles are listed.
 #
+# Coverage notification, weekly: on Wednesdays, after the Tuesday Bitrise unit-test run, the dashboard is rebuilt and
+# the iOS coverage is posted to Slack (#mobile-alerts-sandbox for now). While the message is being polished it posts
+# whatever the latest run is. Set the repository variable COVERAGE_NOTIFY_ONLY_NEW=true to post only when the run is
+# one we haven't announced yet (remembered in the Actions cache, keyed by build number), so a week without a Bitrise
+# run posts nothing. Run workflow with "notify_coverage" posts it on demand. The Monday refresh doesn't post anything.
+#
 # Requires: the org-level Actions variable GCPV2_GITHUB_WORKLOAD_IDENTITY_PROVIDER and this repo's entry in
 # noninternal_gha_repos in Quick's tf/<env>/main.tf (already there for tr-critical). The site is created on the
 # first run. Set a repository Actions variable QUICK_ENV=stage to deploy to nonprod.
@@ -18,6 +24,8 @@ on:
   schedule:
     # Mondays 13:00 UTC, after the taxonomy drift report (06:00) and the assessment charts (12:00).
     - cron: "0 13 * * 1"
+    # Wednesdays 09:00 UTC, after the Tuesday Bitrise unit-test run: post the coverage if it's a new run.
+    - cron: "0 9 * * 3"
   workflow_dispatch:
     inputs:
       force:
@@ -28,6 +36,10 @@ on:
         description: firefox-ios branch whose Bitrise unit-test coverage to read (to try a workflow change)
         type: string
         default: main
+      notify_coverage:
+        description: Post the unit-test coverage to Slack after deploying, even if there's no new run
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "mobile-feature-health/**"
@@ -59,9 +71,47 @@ jobs:
       - run: pip install -r mobile-feature-taxonomy/requirements.txt
       - run: python -m unittest discover -s mobile-feature-health/tests -p 'test_*.py' -v
 
+  watch:
+    name: New coverage run?
+    if: github.event.schedule == '0 9 * * 3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.latest.outputs.build }}
+      new: ${{ steps.latest.outputs.build != '' && steps.seen.outputs.cache-hit != 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r mobile-feature-taxonomy/requirements.txt
+      - name: Newest Bitrise run with coverage
+        id: latest
+        continue-on-error: true   # Bitrise down: nothing to announce, the Monday refresh still runs
+        env:
+          BITRISE_TOKEN: ${{ secrets.BITRISE_TOKEN }}
+          BITRISE_APP_SLUG: ${{ secrets.BITRISE_APP_ID }}
+          BITRISE_COVERAGE_BRANCH: ${{ inputs.coverage_branch || 'main' }}
+        run: echo "build=$(python mobile-feature-health/collect_coverage.py --latest-build)" >> "$GITHUB_OUTPUT"
+      - name: Already announced?
+        id: seen
+        if: steps.latest.outputs.build != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .coverage-notified
+          key: ios-coverage-notified-${{ steps.latest.outputs.build }}
+          lookup-only: true
+      - run: echo "Newest coverage run ${{ steps.latest.outputs.build }}; already announced = ${{ steps.seen.outputs.cache-hit == 'true' }}" >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
     name: Build and deploy
-    if: github.event_name != 'pull_request'
+    needs: watch
+    # Mondays, Run workflow, and Wednesdays (only with a new coverage run if COVERAGE_NOTIFY_ONLY_NEW is true).
+    if: >-
+      always() && github.event_name != 'pull_request' &&
+      (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 13 * * 1' ||
+       (github.event.schedule == '0 9 * * 3' &&
+        (vars.COVERAGE_NOTIFY_ONLY_NEW != 'true' || needs.watch.outputs.new == 'true')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -113,6 +163,31 @@ jobs:
           chmod +x "$RUNNER_TEMP/quick"
           "$RUNNER_TEMP/quick" deploy "$DIR" "$SITE" --mirror ${{ inputs.force && '--yes' || '' }}
           echo "Deployed: https://${SITE}.quick.mozilla.cloud/" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the unit-test coverage to Slack
+        id: notify
+        if: >-
+          inputs.notify_coverage ||
+          (github.event.schedule == '0 9 * * 3' &&
+           (vars.COVERAGE_NOTIFY_ONLY_NEW != 'true' || needs.watch.outputs.new == 'true'))
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL_TEST_ALERTS_SANDBOX }}   # #mobile-alerts-sandbox for now
+        run: |
+          if [ ! -f "$DIR/data/coverage.json" ]; then
+            echo "::warning::No coverage data this run (see the collect step): nothing posted"
+            exit 0
+          fi
+          python mobile-feature-health/notify_coverage.py --data-dir "$DIR/data"
+
+      - name: Remember the announced run
+        if: needs.watch.outputs.new == 'true' && steps.notify.outcome == 'success'
+        run: mkdir -p .coverage-notified && echo "${{ needs.watch.outputs.build }}" > .coverage-notified/build
+
+      - if: needs.watch.outputs.new == 'true' && steps.notify.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: .coverage-notified
+          key: ios-coverage-notified-${{ needs.watch.outputs.build }}
 
       - name: Fail if a data source couldn't be refreshed
         run: |

@@ -105,6 +105,19 @@ uv run mobile-feature-taxonomy/bugs_map.py ios team --update-secret    # from th
 Run it again when people join or leave the iOS / QA teams (monthly is enough). If a team in the list is deleted or
 renamed, the command says which one.
 
+## Coverage notification on Slack
+
+Weekly, on Wednesdays after the Tuesday Bitrise unit-test run, the workflow rebuilds the dashboard and posts the iOS
+coverage to Slack: feature code and shared code, each with its change since the previous run, and a link to the
+dashboard. While the message is being polished it posts whatever the latest run is; with the repository variable
+`COVERAGE_NOTIFY_ONLY_NEW=true` it posts only a run it hasn't announced yet (remembered in the Actions cache), so a
+week without a Bitrise run posts nothing. For now it goes to #mobile-alerts-sandbox
+(`SLACK_WEBHOOK_URL_TEST_ALERTS_SANDBOX`). To post it on demand, *Run workflow* with **notify_coverage**. Locally:
+
+```bash
+python3 notify_coverage.py --data-dir site/data --dry-run    # print the message instead of posting it
+```
+
 ## Adding a column
 
 Add a collector with `build(cache_dir)` and `summary(out)` to `SOURCES` in `collect.py`, and a group to `GROUPS`
