@@ -87,7 +87,7 @@ thead th.grp { border-left: 2px solid var(--surface-1); }
 thead th.feat { text-align: left; left: 0; z-index: 3; min-width: 280px; }
 thead th[data-sort] { cursor: pointer; }
 thead th[aria-sort=ascending]::after { content: " ▲"; } thead th[aria-sort=descending]::after { content: " ▼"; }
-tbody td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tbody td.feat { text-align: left; position: sticky; left: 0; background: var(--surface-1); z-index: 1; white-space: normal; }
 tbody td.g { border-left: 2px solid var(--surface-1); }
 .fid { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--text-secondary); margin-right: 6px; }
@@ -98,6 +98,11 @@ tr.l1.collapsed .caret { transform: rotate(-90deg); }
 tr.total td { background: var(--surface-2); font-weight: 700; border-top: 2px solid var(--rule); }
 td.heat span { display: inline-block; min-width: 54px; padding: 2px 6px; border-radius: 4px; text-align: center; }
 td.na { color: var(--text-muted); text-align: center; }
+td.na .ns { font-size: 11px; font-style: italic; white-space: nowrap; }
+.cross { margin: 18px 0; }
+.cross h2 { font-size: 15px; margin: 0 0 4px; }
+.cross p { margin: 0 0 8px; font-size: 12px; }
+#xt td.src { text-align: left; white-space: normal; font-size: 12px; color: var(--text-secondary); }
 td.cnt { position: relative; }
 td.cnt .bar { position: absolute; left: 8px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--bar); }
 td.cnt.zero { color: var(--text-muted); }
@@ -249,6 +254,12 @@ details.area > .inner { padding: 0 8px 2px 22px; }
     </table>
   </div>
 
+  <div id="cross" class="cross" hidden>
+    <h2>Cross-cutting axes: tests</h2>
+    <p class="muted">These axes cut across features, so tests are counts (not percentages) and escaped bugs are listed here instead of in the table above. Click a bug count to see the bugs.</p>
+    <div class="card"><table id="xt"><thead></thead><tbody></tbody></table></div>
+  </div>
+
   <div class="notes" id="notes">
     <h2>What each column means</h2>
     <ul>
@@ -378,30 +389,56 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
 
 const ZERO = {total: 0, automated: 0};
+// Features a platform doesn't ship (or doesn't ship yet): shown as text instead of a bare dash, so a gap
+// isn't read as "untested". Keyed by platform, then feature id; the reason shows on hover.
+const NOT_SUPPORTED = {
+  ios: {
+    "CRED.PASSKEY": {label: "Not supported", why: "Passkeys on iOS are set up through the system keychain, not in the app itself, so there is no in-app feature or coverage. Only 2 VPN cases touch it (auth is kept while switching location)."},
+    "CRED.MASK": {label: "External owner", uiOnly: true, why: "Relay testing is owned by the Relay team, not by us. They send results and Alina adds them to the sign-off. Some test cases were moved out for that reason."},
+    "SRCH.REC": {label: "Not supported", why: "Recent & trending searches was an experiment early this year and is gone from iOS (test cases moved out of Firefox). It is available and running on Android."},
+    "TABS.GRP": {label: "Planned", why: "Tab groups are in planning for iOS. On Android, collections were removed and tab groups remain."},
+    "PRIV.LOCK": {label: "Not supported", why: "Locking private tabs with biometrics isn't available on iOS."},
+    "PROT.PERM": {label: "Not supported", why: "Camera, microphone and notification site permissions aren't available on iOS."},
+    "OS.CTAB": {label: "Not supported", why: "Custom tabs and web apps aren't supported on iOS."},
+    "EXT.ADDON": {label: "Not supported", why: "Add-ons aren't supported on iOS (the ad blocker isn't a real add-on)."},
+  },
+  android: {
+    "AI.CHAT": {label: "Not in code", why: "No Android code is mapped to AI.CHAT (Chatbot & smart window); nothing appears in the code. To confirm with the devs."},
+    "CRED.MASK": {label: "External owner", uiOnly: true, why: "Relay testing is owned by the Relay team, not by us. They send results and Alina adds them to the sign-off. Some test cases were moved out for that reason."},
+  },
+};
+// uiOnly entries apply to UI automation and manual cases, not to unit tests (those live in our code).
+const notSupported = (key, p, platform, unit) => {
+  const n = (NOT_SUPPORTED[p] || {})[key];
+  return n && !(unit && n.uiOnly) ? {na: `${n.label} on ${platform}: ${n.why}`, ns: n.label} : null;
+};
 const trOf = (key, p) => key === "TOTAL" ? TR.totals[p] : (TR.platforms[p].features[key] || ZERO);
 const bugsOnly = key => key.startsWith("X.") || key === "UNTRIAGED" || key === "L1:X";
 function automationCell(key, p, platform) {
   if (bugsOnly(key)) return {na: "Bugs only"};
+  const ns = notSupported(key, p, platform); if (ns) return ns;
   if (!TR) return {na: "No TestRail data this run"};
   const c = trOf(key, p);
-  if (!c.total) return {na: `No ${platform} TestRail cases`};
+  if (!c.total) return {v: 0, tip: `No ${platform} TestRail cases, so nothing is automated`};
   return {v: 100 * c.automated / c.total, tip: `${c.automated} of ${plural(c.total, "TestRail case")} marked Automation = Completed`};
 }
 const NO_LINES = {executable: 0, covered: 0};
 function unitCell(key, p, platform) {
   if (bugsOnly(key)) return {na: "Bugs only"};
+  const ns = notSupported(key, p, platform, true); if (ns) return ns;
   if (!COV) return {na: "No coverage data this run"};
   const d = COV.platforms[p];
   if (!d) return {na: `${platform} unit coverage isn't measured yet`};
   const c = key === "TOTAL" ? d.totals.features : (d.features[key] || NO_LINES);
-  if (!c.executable) return {na: `No ${platform} code attributed to this feature`};
+  if (!c.executable) return {v: 0, tip: `No ${platform} code is attributed to this feature, so no unit tests cover it`};
   const files = d.by_file ? {key: key === "TOTAL" ? "" : key} : null;
   return {v: 100 * c.covered / c.executable, files,
           tip: `${c.covered.toLocaleString()} of ${plural(c.executable, "executable line")} run by unit tests · ` +
                `Bitrise #${d.build.number}, ${d.build.finished_at.slice(0, 10)}` + (files ? " · click to see the files" : "")};
 }
-function casesCell(key, p) {
+function casesCell(key, p, platform) {
   if (bugsOnly(key)) return {na: "Bugs only"};
+  const ns = notSupported(key, p, platform); if (ns) return ns;
   if (!TR) return {na: "No TestRail data this run"};
   const c = trOf(key, p);
   return {n: c.total, tip: `${plural(c.total, "TestRail case")} (${c.automated} automated, ${c.total - c.automated} not)`};
@@ -431,8 +468,6 @@ function buildRows() {
     ? {type: "l1", id: f.id, name: f.name, cells: cells("L1:" + f.id)}
     : {type: "l2", id: f.id, l1: f.l1, name: f.name, cells: cells(f.id)});
   if (BUGS) {
-    rows.push({type: "l1", id: "X", name: "Cross-cutting axes (bugs only)", cells: cells("L1:X")});
-    FEATURES.crosscutting.forEach(x => rows.push({type: "l2", id: x.id, l1: "X", name: x.name, cells: cells(x.id)}));
     rows.push({type: "l1", id: "—", name: "Escaped bugs without a feature yet", cells: cells("UNTRIAGED")});
   }
   if (TR) TR.totals = {};
@@ -465,7 +500,7 @@ function maxima(rows) {      // per count column, max over the visible rows of t
 function cellHTML(r, c, i, m) {
   const cls = i % PLATFORMS.length === 0 ? " g" : "";
   const tipAttr = ` tabindex="0" data-tip="${esc((c.na || c.tip || ""))}" data-col="${i}" data-row="${esc(r.id)}"`;
-  if (c.na) return `<td class="na${cls}"${tipAttr} aria-label="${esc(COLS[i] + ": " + c.na)}">—</td>`;
+  if (c.na) return `<td class="na${cls}"${tipAttr} aria-label="${esc(COLS[i] + ": " + c.na)}">${c.ns ? `<span class="ns">${esc(c.ns)}</span>` : "—"}</td>`;
   if (c.v !== undefined) {
     const b = bin(c.v);
     return `<td class="heat${cls}${c.files ? " click" : ""}"${c.files ? ` data-files="${i}"` : ""}${tipAttr}><span style="background:var(--h${b});color:var(--t${b})">${c.v.toFixed(1)}%</span></td>`;
@@ -1023,16 +1058,52 @@ function describe(status) {
   }).join("; ") + ".";
 }
 
+function renderCross(X) {
+  if (!FEATURES.crosscutting || (!X && !BUGS)) return;
+  const num = (v, c, what) => v === null || v === undefined ? `<td class="na">—</td>`
+    : `<td${c && c.fromTR ? ` data-tip="${esc(what)}"` : ""}>${v.toLocaleString()}</td>`;
+  const plats = PLATFORMS.map(([p, name]) => ({p, name}));
+  const bugTd = (id, p, name) => {
+    if (!BUGS) return `<td class="na">—</td>`;
+    const c = bugsCell(id, p, name);
+    return `<td class="cnt${c.n ? "" : " zero"}${c.bugs ? " click" : ""}" data-xb="${id}|${p}" data-tip="${esc(c.tip)}">` +
+      `${c.n ? `<span class="open">${c.open} open ·</span>` : ""}${c.n}</td>`;
+  };
+  document.querySelector("#xt thead").innerHTML =
+    `<tr><th class="feat" rowspan="2" style="text-align:left">Axis</th>` +
+    plats.map(x => `<th colspan="4" class="grp">${x.name}</th>`).join("") + `</tr><tr>` +
+    plats.map(() => `<th class="grp">Automated tests</th><th>Manual tests</th><th>Escaped bugs</th><th>Test source</th>`).join("") + `</tr>`;
+  document.querySelector("#xt tbody").innerHTML = FEATURES.crosscutting.map(a => {
+    const d = ((X || {}).axes || {})[a.id] || {};
+    return `<tr><td class="feat"><span class="fid">${esc(a.id)}</span>${esc(a.name)}</td>` +
+      plats.map(({p, name}) => { const c = {...(d[p] || {})};
+        const t = TR && TR.platforms[p].features[a.id];   // TestRail cases tagged with this axis ID win over the hand-filled counts
+        if (t) { c.automated = t.automated; c.manual = t.total - t.automated; c.source = c.source || "TestRail"; c.fromTR = true; }
+        if (c.external) {   // another team owns the testing: say so instead of a dash
+          const ext = `<td class="na" data-tip="${esc(c.external)}"><span class="ns">External owner</span></td>`;
+          return ext + ext + bugTd(a.id, p, name) + `<td class="src">${esc(c.external)}</td>`;
+        }
+        return num(c.automated, c, "TestRail cases with Automation = Completed") + num(c.manual, c, "TestRail cases not automated") + bugTd(a.id, p, name) +
+          `<td class="src">${c.source ? esc(c.source) : '<span class="muted">—</span>'}</td>`; }).join("") + `</tr>`;
+  }).join("");
+  document.querySelector("#xt tbody").onclick = e => {
+    const t = e.target.closest("[data-xb]"); if (!t) return;
+    const [id, p] = t.dataset.xb.split("|"), c = bugsCell(id, p, "");
+    if (c.bugs) openBugs(c.bugs);
+  };
+  document.getElementById("cross").hidden = false;
+}
+
 header();
 wire();
 const load = (f, optional) => fetch(f, {cache: "no-cache"})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .catch(e => { if (optional) return null; throw e; });
 Promise.all([load("data/features.json"), load("data/testrail.json", true), load("data/bugs.json", true),
-             load("data/status.json", true), load("data/coverage.json", true)])
-  .then(([features, tr, bugs, status, cov]) => {
+             load("data/status.json", true), load("data/coverage.json", true), load("data/cross_cutting_tests.json", true)])
+  .then(([features, tr, bugs, status, cov, cross]) => {
     FEATURES = features; TR = tr; BUGS = bugs; COV = cov;
-    ROWS = buildRows(); describe(status); render();
+    ROWS = buildRows(); describe(status); render(); renderCross(cross);
     wireTabs();
     if (BUGS) { buildBugList(); wireBugs(); } else document.getElementById("t-bugs").hidden = true;
     if (covIos()) { buildCov(); wireCov(); } else document.getElementById("t-cov").hidden = true;
