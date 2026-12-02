@@ -15,6 +15,7 @@ Writes to site/data/:
   testrail.json   TestRail cases and UI automation per feature (collect_testrail.py; needs TestRail credentials)
   bugs.json       escaped bugs per feature this year, with the list of bugs (collect_bugs.py; GitHub token for iOS)
   coverage.json   unit-test line coverage per feature, iOS (collect_coverage.py; needs a Bitrise token)
+  cross_cutting_tests.json  copied as is from ./cross_cutting_tests.json (hand-filled test counts per axis)
   status.json     when it ran and which sources succeeded
 
 A source that fails doesn't stop the others: the page shows "no data" for its columns and a notice. The exit status
@@ -30,6 +31,7 @@ Usage:
 import argparse
 import json
 import os
+import shutil
 import sys
 import traceback
 from datetime import datetime, timezone
@@ -71,6 +73,10 @@ def run(out_dir, cache_dir=None, only=None):
     """Build the data files; returns status.json's content."""
     os.makedirs(out_dir, exist_ok=True)
     write(os.path.join(out_dir, "features.json"), feature_rows())
+    # Hand-filled counts for the cross-cutting axes (tracked next to this script, since site/data/ is generated).
+    manual = os.path.join(HERE, "cross_cutting_tests.json")
+    if os.path.exists(manual):
+        shutil.copyfile(manual, os.path.join(out_dir, "cross_cutting_tests.json"))
     status = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sources": {}}
     for name, module in SOURCES.items():
         if only and name not in only:
