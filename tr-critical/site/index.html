@@ -270,6 +270,18 @@
     </div>
   </section>
 
+  <section class="panel" aria-labelledby="all-crit-h" id="all-crit-panel">
+    <h2 id="all-crit-h">All critical tests, including Unsuitable</h2>
+    <p class="sub">Every critical test by day. Unsuitable tests are left out of the headline %; automating them moves cases from grey to blue here.</p>
+    <div class="charts" id="all-crit-charts"></div>
+    <div class="legend" style="margin-top:14px">
+      <span><i style="background:var(--tae)"></i>In TAE</span>
+      <span><i style="background:var(--legacy)"></i>Legacy framework</span>
+      <span><i style="background:var(--todo)"></i>Not yet automated</span>
+      <span><i style="background:var(--unsuitable)"></i>Unsuitable</span>
+    </div>
+  </section>
+
   <section class="panel" aria-labelledby="all-tae-h" id="all-tae-panel">
     <h2 id="all-tae-h">All TAE tests</h2>
     <p class="sub">Completed TAE tests across the whole suite, critical and outside critical. Shown as counts: outside critical has no agreed 100%.</p>
@@ -438,7 +450,14 @@
       // its size rather than a triage percentage that never settles.
       m2.appendChild(el("dt", null, "Awaiting review"));
       m2.appendChild(el("dd", null, String(untriaged)));
-      minis.appendChild(m1); minis.appendChild(m2);
+      // The headline % leaves Unsuitable out. This one counts every critical
+      // test, so automating Unsuitable cases shows up as progress.
+      var m3 = el("div", "mini");
+      m3.appendChild(el("dt", null, "Of all critical"));
+      var d3 = el("dd", null, Math.round(pct(automated, critical)) + "%");
+      d3.appendChild(el("span", null, automated + " of " + critical));
+      m3.appendChild(d3);
+      minis.appendChild(m1); minis.appendChild(m2); minis.appendChild(m3);
       hero.appendChild(minis);
       card.appendChild(hero);
 
@@ -599,6 +618,93 @@
           { color: "var(--tae)", value: r.tae + " · " + pT + "%", label: "In TAE" },
           { color: "var(--legacy)", value: r.legacy + " · " + pL + "%", label: "Legacy" },
           { value: String(r.automatable), label: "automatable" }
+        ]);
+        svg.appendChild(g);
+      });
+      box.appendChild(svg);
+      charts.appendChild(box);
+    });
+  }
+
+  // --- all critical tests, Unsuitable included ------------------------------
+  function renderAllCritical(rows) {
+    var charts = document.getElementById("all-crit-charts");
+    ORDER.forEach(function (key) {
+      var byDate = {};
+      rows.forEach(function (r) { if (r.platform === key) byDate[r.date] = r; });
+      var all = Object.keys(byDate).sort().map(function (d) {
+        var r = byDate[d], crit = num(r.critical), uns = num(r.unsuitable);
+        var tae = num(r.in_tae), leg = num(r.in_legacy);
+        return { date: d, crit: crit, uns: uns, tae: tae, leg: leg,
+                 todo: Math.max(0, crit - uns - tae - leg) };
+      });
+      if (!all.length) return;
+      var first = all[0], cur = all[all.length - 1];
+      var runs = all.slice(-MAX_DAYS);
+      var name = NAMES[key] || key;
+
+      var box = el("div", "chart");
+      box.appendChild(el("h3", null, name));
+      var stat = el("div", "tae-stat");
+      var auto = cur.tae + cur.leg;
+      stat.appendChild(el("span", "big", Math.round(pct(auto, cur.crit)) + "%"));
+      var dU = cur.uns - first.uns;
+      if (all.length > 1) {
+        // Fewer Unsuitable is the good direction.
+        var dEl = el("span", "delta", "Unsuitable " + (dU > 0 ? "+" : "") + dU + " since " + prettyDate(first.date));
+        if (dU >= 0) dEl.style.color = "var(--ink-2)";
+        stat.appendChild(dEl);
+      }
+      stat.appendChild(el("span", "split", auto + " of " + cur.crit + " critical automated · " + cur.uns + " Unsuitable"));
+      box.appendChild(stat);
+
+      var W = 480, H = 210, L = 40, R = 8, T = 14, B = 26;
+      var ih = H - T - B, iw = W - L - R;
+      var top = niceMax(Math.max.apply(null, runs.map(function (r) { return r.crit; })) * 1.08);
+      var y = function (v) { return T + ih - ih * v / top; };
+      var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+        "aria-label": name + " critical tests by day: " + runs.map(function (r) {
+          return r.date + " " + r.crit + " critical, " + (r.tae + r.leg) + " automated, " + r.uns + " Unsuitable";
+        }).join("; ") });
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+        var v = Math.round(top * f);
+        svg.appendChild(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": f === 0 ? "baseline" : "gridline" }));
+        svg.appendChild(s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, String(v)));
+      });
+      var slot = iw / Math.max(runs.length, 3);
+      var cw = Math.min(46, slot * 0.6);
+      var every = Math.ceil(runs.length / 7);
+      runs.forEach(function (r, i) {
+        var cx = L + slot * i + slot / 2, x = cx - cw / 2;
+        var g = s("g", { "class": "col", tabindex: 0 });
+        g.appendChild(s("rect", { "class": "hit", x: cx - slot / 2 + 1, y: T, width: slot - 2, height: ih, fill: "transparent" }));
+        // Bottom to top: In TAE, Legacy, Not yet automated, Unsuitable.
+        var stack = [[r.tae, "var(--tae)"], [r.leg, "var(--legacy)"],
+                     [r.todo, "var(--todo)"], [r.uns, "var(--unsuitable)"]]
+          .filter(function (p) { return p[0] > 0; });
+        var base = 0;
+        stack.forEach(function (p, j) {
+          var y0 = y(base), y1 = y(base + p[0]);
+          var gap = j > 0 ? 1 : 0;   // hairline between segments
+          var h = Math.max(0, y0 - y1 - gap);
+          if (j === stack.length - 1) g.appendChild(s("path", { d: roundTop(x, y1, cw, h, 4), fill: p[1] }));
+          else g.appendChild(s("rect", { x: x, y: y1, width: cw, height: h, fill: p[1] }));
+          base += p[0];
+        });
+        var last = i === runs.length - 1;
+        if (last) {
+          g.appendChild(s("text", { x: cx, y: y(r.crit) - 7, "text-anchor": "middle", "class": "total-label" },
+            Math.round(pct(r.tae + r.leg, r.crit)) + "%"));
+        }
+        if (last || i % every === 0) {
+          g.appendChild(s("text", { x: cx, y: H - 6, "text-anchor": "middle" }, prettyDate(r.date)));
+        }
+        bindTip(g, name + " · " + prettyDate(r.date), [
+          { color: "var(--tae)", value: String(r.tae), label: "In TAE" },
+          { color: "var(--legacy)", value: String(r.leg), label: "Legacy" },
+          { color: "var(--todo)", value: String(r.todo), label: "Not yet automated" },
+          { color: "var(--unsuitable)", value: String(r.uns), label: "Unsuitable" },
+          { value: pct(r.tae + r.leg, r.crit) + "%", label: "of " + r.crit + " critical automated" }
         ]);
         svg.appendChild(g);
       });
@@ -813,6 +919,7 @@
       { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
     renderCards(latest);
     renderTrend(rows);
+    renderAllCritical(rows);
     renderAllTae(rows);
     renderChecks(latest);
     renderLog(latest);
@@ -824,6 +931,7 @@
     document.getElementById("app").prepend(box);
     document.getElementById("trend-panel").hidden = true;
     document.getElementById("all-tae-panel").hidden = true;
+    document.getElementById("all-crit-panel").hidden = true;
   });
 })();
 </script>
