@@ -542,6 +542,7 @@ android-components/components/concept/engine/src/main/java/mozilla/components/co
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/manifest/WebAppManifestParser.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/manifest/parser/ShareTargetParser.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/manifest/parser/WebAppManifestIconParser.kt,SHARED.WEB
+android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/media/PictureInPictureVideoDetails.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/media/RecordingDevice.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/mediaquery/PreferredColorScheme.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/mediasession/MediaSession.kt,SHARED.WEB
@@ -850,6 +851,7 @@ android-components/components/feature/ipprotection/src/main/java/mozilla/compone
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/auth/fxa/IPProtectionActivityAuthFlowObserver.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/auth/fxa/IPProtectionFxaAuthFlow.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/auth/gpi/IPProtectionGpiProvider.kt,PROT.VPN
+android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/debug/IPProtectionLocationTools.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/debug/IPProtectionStateDebug.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/storage/IPProtectionEligibilityStorage.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/storage/IPProtectionLocationRepository.kt,PROT.VPN
@@ -2247,7 +2249,6 @@ fenix/app/src/main/java/org/mozilla/fenix/debugsettings/info/ui/DebugInfoContent
 fenix/app/src/main/java/org/mozilla/fenix/debugsettings/info/ui/DebugInfoJsonReport.kt,EXCLUDED
 fenix/app/src/main/java/org/mozilla/fenix/debugsettings/integrity/FakeClientUuid.kt,EXCLUDED
 fenix/app/src/main/java/org/mozilla/fenix/debugsettings/integrity/IntegrityTools.kt,EXCLUDED
-fenix/app/src/main/java/org/mozilla/fenix/debugsettings/ipprotection/IPProtectionLocationTools.kt,EXCLUDED
 fenix/app/src/main/java/org/mozilla/fenix/debugsettings/listentopage/ListenToPageTools.kt,EXCLUDED
 fenix/app/src/main/java/org/mozilla/fenix/debugsettings/logins/LoginsTools.kt,EXCLUDED
 fenix/app/src/main/java/org/mozilla/fenix/debugsettings/navigation/DebugDrawerDestination.kt,EXCLUDED
