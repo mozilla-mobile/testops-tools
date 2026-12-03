@@ -575,7 +575,6 @@ firefox-ios/Client/Application/ConversionTracking/ConversionDataManager.swift,SH
 firefox-ios/Client/Application/ConversionTracking/ConversionEventTracker.swift,SHARED.TELEMETRY
 firefox-ios/Client/Application/ConversionTracking/ConversionValue.swift,SHARED.TELEMETRY
 firefox-ios/Client/Application/ConversionTracking/ConversionValueUpdater.swift,SHARED.TELEMETRY
-firefox-ios/Client/Application/DebugSettingsBundleOptions.swift,EXCLUDED
 firefox-ios/Client/Application/DefaultBrowserUtility.swift,OS.DEF
 firefox-ios/Client/Application/DependencyHelper.swift,SHARED.SHELL
 firefox-ios/Client/Application/ImageIdentifiers.swift,SHARED.SHELL
@@ -626,6 +625,7 @@ firefox-ios/Client/Coordinators/Browser/BrowserNavigationHandler.swift,SHARED.SH
 firefox-ios/Client/Coordinators/CameraCoordinator.swift,SRCH.VIS
 firefox-ios/Client/Coordinators/Coordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/CredentialAutofillCoordinator.swift,CRED.PW
+firefox-ios/Client/Coordinators/CustomWallpaperCoordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/EnhancedTrackingProtectionCoordinator.swift,PROT.ETP
 firefox-ios/Client/Coordinators/GoogleLensInterstitialCoordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/Launch/LaunchCoordinator.swift,APP.START
@@ -643,6 +643,7 @@ firefox-ios/Client/Coordinators/Library/ReadingListCoordinator.swift,LIB.RL
 firefox-ios/Client/Coordinators/ParentCoordinatorDelegate.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/PasswordManagerCoordinator.swift,CRED.PW
 firefox-ios/Client/Coordinators/PhotoPickerCoordinator.swift,SRCH.VIS
+firefox-ios/Client/Coordinators/PickedImageLoader.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/QRCode/QRCodeCoordinator.swift,SRCH.VIS
 firefox-ios/Client/Coordinators/QRCode/QRCodeNavigationHandler.swift,SRCH.VIS
 firefox-ios/Client/Coordinators/QuickAnswersCoordinator.swift,AI.QA
@@ -970,9 +971,11 @@ firefox-ios/Client/Frontend/Browser/Zoom/ZoomLevel.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomPageBar.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomPageManager.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomTelemetry.swift,BRW.ZOOM
+firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportAlert.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferActivityHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferAvailability.swift,APP.UPD
+firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferBackgroundActivity.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/PlacesBookmarkImportStorage.swift,APP.UPD
 firefox-ios/Client/Frontend/Components/BaseAlphaStackView.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ContentContainer.swift,SHARED.UI
@@ -1288,6 +1291,10 @@ firefox-ios/Client/Frontend/Settings/AppearanceSettings/NavigationBarMiddleButto
 firefox-ios/Client/Frontend/Settings/AppearanceSettings/StylingViewModifiers.swift,SET.THEME
 firefox-ios/Client/Frontend/Settings/AppearanceSettings/ThemeOptionView.swift,SET.THEME
 firefox-ios/Client/Frontend/Settings/AppearanceSettings/ThemeSelectionView.swift,SET.THEME
+firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/CustomWallpaper/CustomWallpaperEditorViewController.swift,HOME.WALL
+firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/CustomWallpaper/CustomWallpaperEditorViewModel.swift,HOME.WALL
+firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/CustomWallpaper/ImageLuminanceCalculator.swift,HOME.WALL
+firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/CustomWallpaper/WallpaperCropCalculator.swift,HOME.WALL
 firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/v1/WallpaperBaseViewController.swift,HOME.WALL
 firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/v1/WallpaperSettingsHeaderView.swift,HOME.WALL
 firefox-ios/Client/Frontend/Settings/AppearanceSettings/WallpaperSettings/v1/WallpaperSettingsViewController.swift,HOME.WALL
