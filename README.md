@@ -2,6 +2,10 @@
 
 A mono-repo of various in house automation and tooling used by the Mozilla Mobile Test Engineering team.
 
+## Engineering review toolkit
+
+See the [engineering review toolkit](engineering-review/README.md) for local evidence collection, goal and self-assessment drafting, and weighted career-level scorecards.
+
 ## Priority Task Monitoring
 
 ### General
