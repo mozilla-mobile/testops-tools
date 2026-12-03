@@ -625,7 +625,7 @@ firefox-ios/Client/Coordinators/Browser/BrowserNavigationHandler.swift,SHARED.SH
 firefox-ios/Client/Coordinators/CameraCoordinator.swift,SRCH.VIS
 firefox-ios/Client/Coordinators/Coordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/CredentialAutofillCoordinator.swift,CRED.PW
-firefox-ios/Client/Coordinators/CustomWallpaperCoordinator.swift,SHARED.SHELL
+firefox-ios/Client/Coordinators/CustomWallpaperCoordinator.swift,HOME.WALL
 firefox-ios/Client/Coordinators/EnhancedTrackingProtectionCoordinator.swift,PROT.ETP
 firefox-ios/Client/Coordinators/GoogleLensInterstitialCoordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/Launch/LaunchCoordinator.swift,APP.START
