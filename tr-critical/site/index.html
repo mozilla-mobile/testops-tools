@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Critical Test Automation</title>
+<title>Mobile Test Automation Coverage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -21,6 +21,7 @@
     --tae: #1c5cab;
     --legacy: #86b6ef;
     --tae-out: #7a5bd6;
+    --unsuit-strong: #8d939d;
     --todo: #eb6834;
     --untriaged: #a3a8b1;
     --unsuitable: #d9dce1;
@@ -48,6 +49,7 @@
       --tae: #6da7ec;
       --legacy: #1c5cab;
       --tae-out: #a58cf0;
+      --unsuit-strong: #7c8491;
       --todo: #d95926;
       --untriaged: #636a75;
       --unsuitable: #30343b;
@@ -73,6 +75,7 @@
     --tae: #6da7ec;
     --legacy: #1c5cab;
     --tae-out: #a58cf0;
+    --unsuit-strong: #7c8491;
     --todo: #d95926;
     --untriaged: #636a75;
     --unsuitable: #30343b;
@@ -105,7 +108,15 @@
 
   /* Panels */
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; min-width: 0; }
-  .panel h2 { font-size: 15px; font-weight: 600; margin: 0; }
+  .panel h4 { font-size: 15px; font-weight: 600; margin: 0; }
+  .intro { font-size: 14px; color: var(--ink-2); margin: 10px 0 2px; max-width: 70ch; }
+  .intro-list { font-size: 14px; color: var(--ink-2); margin: 0; padding-left: 22px; }
+  .intro-list a { color: var(--ink); }
+  .section-head { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--axis); }
+  .section-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  .sub-head { margin-top: 6px; }
+  .sub-head h3 { font-size: 17px; font-weight: 600; margin: 0; }
+  .lede { font-size: 13.5px; color: var(--ink-2); margin: 4px 0 0; max-width: 80ch; }
   .panel .sub { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
   .row { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
 
@@ -148,7 +159,7 @@
 
   /* Trend */
   .charts { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 16px; }
-  .chart h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+  .chart h5 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   .chart text { font-family: var(--sans); fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
   .chart .gridline { stroke: var(--grid); stroke-width: 1; }
@@ -251,28 +262,29 @@
   <header>
     <div>
       <p class="eyebrow">Mobile Test Engineering · Release Testing as a Service</p>
-      <h1>Critical Test Automation</h1>
+      <h1>Mobile Test Automation Coverage</h1>
+      <p class="intro">This page covers two categories of test automation coverage for Firefox for Android and iOS:</p>
+      <ol class="intro-list">
+        <li><a href="#critical-h">Critical regression test automation coverage</a></li>
+        <li><a href="#tae-h">TAE format test automation coverage</a></li>
+      </ol>
     </div>
     <div class="meta"><span class="status-line" id="status">Loading TestRail data…</span></div>
   </header>
 
-  <div id="app">
-    <section class="row" id="platforms" aria-label="Coverage by platform"></section>
+  <div class="section-head">
+    <h2 id="critical-h">Critical Regression Test Automation</h2>
+    <p class="lede">Tests in the TestRail Regression sub-suite: the cases that must pass before a release.</p>
   </div>
 
-  <section class="panel" aria-labelledby="trend-h" id="trend-panel">
-    <h2 id="trend-h">Progress by run</h2>
-    <p class="sub">Automated share of automatable critical tests, one column per day, split by framework.</p>
-    <div class="charts" id="charts"></div>
-    <div class="legend" style="margin-top:14px">
-      <span><i style="background:var(--tae)"></i>In TAE</span>
-      <span><i style="background:var(--legacy)"></i>Legacy framework</span>
-    </div>
-  </section>
+  <div class="sub-head">
+    <h3>Coverage total: tests marked Suitable and Unsuitable</h3>
+    <p class="lede">Every critical test, whether or not it can be automated today. SoftVision marks a test Unsuitable when the environment it runs in, Firebase Test Lab, can't meet the needs of the feature. For example, there's no way to mock a service the feature depends on.</p>
+  </div>
 
   <section class="panel" aria-labelledby="all-crit-h" id="all-crit-panel">
-    <h2 id="all-crit-h">All critical tests, including Unsuitable</h2>
-    <p class="sub">Every critical test by day. Unsuitable tests are left out of the headline %; automating them moves cases from grey to blue here.</p>
+    <h4 id="all-crit-h">All critical tests</h4>
+    <p class="sub">One column per day. Automating an Unsuitable test moves it from grey to blue.</p>
     <div class="charts" id="all-crit-charts"></div>
     <div class="legend" style="margin-top:14px">
       <span><i style="background:var(--tae)"></i>In TAE</span>
@@ -282,8 +294,43 @@
     </div>
   </section>
 
+  <div class="sub-head">
+    <h3>Coverage subtotal: automatable tests (not marked Unsuitable)</h3>
+    <p class="lede">The focus for H2 2026. These tests can run in Firebase Test Lab today, so they are easier to automate than Unsuitable tests.</p>
+  </div>
+
+  <div id="app">
+    <section class="row" id="platforms" aria-label="Automatable coverage by platform"></section>
+  </div>
+
+  <section class="panel" aria-labelledby="trend-h" id="trend-panel">
+    <h4 id="trend-h">Progress by run</h4>
+    <p class="sub">Automated share of automatable critical tests, one column per day, split by framework.</p>
+    <div class="charts" id="charts"></div>
+    <div class="legend" style="margin-top:14px">
+      <span><i style="background:var(--tae)"></i>In TAE</span>
+      <span><i style="background:var(--legacy)"></i>Legacy framework</span>
+    </div>
+  </section>
+
+  <div class="sub-head">
+    <h3>Coverage subtotal: tests marked Unsuitable</h3>
+    <p class="lede">The focus for H1 2027. These are harder to automate: each test needs its own investigation into what would make it possible, such as better tooling or support from developers (for example, a way to mock a dependency). Progress shows as this count going down.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="unsuit-h" id="unsuit-panel">
+    <h4 id="unsuit-h">Unsuitable tests remaining</h4>
+    <p class="sub">Critical tests marked Unsuitable, one column per day. The count rose during H2 2026 as the critical suite was triaged.</p>
+    <div class="charts" id="unsuit-charts"></div>
+  </section>
+
+  <div class="section-head">
+    <h2 id="tae-h">TAE Format Test Automation Coverage</h2>
+    <p class="lede">Tests converted to the TAE framework. The conversion is meant to make test runs faster and more stable, so test automation can run as a reliable service.</p>
+  </div>
+
   <section class="panel" aria-labelledby="all-tae-h" id="all-tae-panel">
-    <h2 id="all-tae-h">All TAE tests</h2>
+    <h4 id="all-tae-h">All TAE tests</h4>
     <p class="sub">Completed TAE tests across the whole suite, critical and outside critical. Shown as counts: outside critical has no agreed 100%.</p>
     <div class="charts" id="all-tae-charts"></div>
     <div class="legend" style="margin-top:14px">
@@ -293,24 +340,30 @@
     <p class="footnote" id="all-tae-note" hidden></p>
   </section>
 
+  <div class="section-head">
+    <h2 id="team-h">For the team: data quality</h2>
+    <p class="lede">Checks on the TestRail data, a log of what changed, and how each number is counted.</p>
+  </div>
+
   <div class="row">
     <section class="panel" aria-labelledby="checks-h">
-      <h2 id="checks-h">Data checks</h2>
+      <h4 id="checks-h">Data checks</h4>
       <p class="sub">Cases worth a look, run against TestRail on every pull. Counts are Android · iOS.</p>
       <ul class="checks" id="checks"></ul>
     </section>
     <section class="panel" aria-labelledby="log-h">
-      <h2 id="log-h">What changed</h2>
+      <h4 id="log-h">What changed</h4>
       <p class="sub" id="log-sub">Cases that moved since the previous run.</p>
       <ul class="log" id="log"></ul>
     </section>
   </div>
 
   <section class="panel" aria-labelledby="defs-h">
-    <h2 id="defs-h">How these numbers are counted</h2>
+    <h4 id="defs-h">How these numbers are counted</h4>
     <dl class="defs">
       <div><dt>Critical</dt><dd>In the Regression sub-suite, any type. Suites <code>S3192</code> Android, <code>S45443</code> iOS.</dd></div>
-      <div><dt>Automatable</dt><dd>Critical minus cases flagged Unsuitable. This is the denominator for 100%.</dd></div>
+      <div><dt>Unsuitable</dt><dd>Automation field set to <code>Unsuitable</code> by SoftVision: the test can't run in Firebase Test Lab as it is today.</dd></div>
+      <div><dt>Automatable</dt><dd>Critical minus cases marked Unsuitable. This is the denominator for the subtotal %. It includes tests marked <code>Suitable</code>, <code>Completed</code>, <code>Disabled</code> and <code>Untriaged</code>.</dd></div>
       <div><dt>Automated</dt><dd>Automation field set to <code>Completed</code>, in any framework.</dd></div>
       <div><dt>In TAE</dt><dd>Automated and carrying the <code>TAE</code> label. Automated without the label means legacy.</dd></div>
       <div><dt>Outside critical</dt><dd>Same rule as In TAE (<code>Completed</code> and <code>TAE</code>), for cases not in the Regression sub-suite. A case tagged Regression later moves to critical.</dd></div>
@@ -423,7 +476,7 @@
 
       var card = el("article", "panel");
       var head = el("div", "plat-head");
-      head.appendChild(el("h2", "plat-name", name));
+      head.appendChild(el("h5", "plat-name", name));
       head.appendChild(el("span", "suite", "S" + p.suite_id + " · Regression"));
       card.appendChild(head);
 
@@ -450,14 +503,7 @@
       // its size rather than a triage percentage that never settles.
       m2.appendChild(el("dt", null, "Awaiting review"));
       m2.appendChild(el("dd", null, String(untriaged)));
-      // The headline % leaves Unsuitable out. This one counts every critical
-      // test, so automating Unsuitable cases shows up as progress.
-      var m3 = el("div", "mini");
-      m3.appendChild(el("dt", null, "Of all critical"));
-      var d3 = el("dd", null, Math.round(pct(automated, critical)) + "%");
-      d3.appendChild(el("span", null, automated + " of " + critical));
-      m3.appendChild(d3);
-      minis.appendChild(m1); minis.appendChild(m2); minis.appendChild(m3);
+      minis.appendChild(m1); minis.appendChild(m2);
       hero.appendChild(minis);
       card.appendChild(hero);
 
@@ -581,7 +627,7 @@
       var y = function (v) { return T + ih - ih * v / 100; };
       var name = NAMES[key] || key;
       var box = el("div", "chart");
-      box.appendChild(el("h3", null, name));
+      box.appendChild(el("h5", null, name));
       var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
         "aria-label": name + " automated share by day: " + runs.map(function (r) {
           return r.date + " " + pct(r.tae + r.legacy, r.automatable) + "% automated, " + pct(r.tae, r.automatable) + "% in TAE";
@@ -644,18 +690,11 @@
       var name = NAMES[key] || key;
 
       var box = el("div", "chart");
-      box.appendChild(el("h3", null, name));
+      box.appendChild(el("h5", null, name));
       var stat = el("div", "tae-stat");
       var auto = cur.tae + cur.leg;
       stat.appendChild(el("span", "big", Math.round(pct(auto, cur.crit)) + "%"));
-      var dU = cur.uns - first.uns;
-      if (all.length > 1) {
-        // Fewer Unsuitable is the good direction.
-        var dEl = el("span", "delta", "Unsuitable " + (dU > 0 ? "+" : "") + dU + " since " + prettyDate(first.date));
-        if (dU >= 0) dEl.style.color = "var(--ink-2)";
-        stat.appendChild(dEl);
-      }
-      stat.appendChild(el("span", "split", auto + " of " + cur.crit + " critical automated · " + cur.uns + " Unsuitable"));
+      stat.appendChild(el("span", "split", auto + " of " + cur.crit + " critical tests automated. " + cur.uns + " marked Unsuitable."));
       box.appendChild(stat);
 
       var W = 480, H = 210, L = 40, R = 8, T = 14, B = 26;
@@ -713,6 +752,66 @@
     });
   }
 
+  // --- Unsuitable remaining -------------------------------------------------
+  function renderUnsuitable(rows) {
+    var charts = document.getElementById("unsuit-charts");
+    ORDER.forEach(function (key) {
+      var byDate = {};
+      rows.forEach(function (r) { if (r.platform === key) byDate[r.date] = r; });
+      var all = Object.keys(byDate).sort().map(function (d) {
+        return { date: d, uns: num(byDate[d].unsuitable), crit: num(byDate[d].critical) };
+      });
+      if (!all.length) return;
+      var first = all[0], cur = all[all.length - 1];
+      var runs = all.slice(-MAX_DAYS);
+      var name = NAMES[key] || key;
+
+      var box = el("div", "chart");
+      box.appendChild(el("h5", null, name));
+      var stat = el("div", "tae-stat");
+      stat.appendChild(el("span", "big", String(cur.uns)));
+      if (all.length > 1) {
+        var d = cur.uns - first.uns;
+        var dEl = el("span", "delta", (d > 0 ? "+" : "") + d + " since " + prettyDate(first.date));
+        if (d >= 0) dEl.style.color = "var(--ink-2)";   // fewer is the good direction
+        stat.appendChild(dEl);
+      }
+      stat.appendChild(el("span", "split", pct(cur.uns, cur.crit) + "% of " + cur.crit + " critical tests"));
+      box.appendChild(stat);
+
+      var W = 480, H = 190, L = 40, R = 8, T = 14, B = 26;
+      var ih = H - T - B, iw = W - L - R;
+      var top = niceMax(Math.max.apply(null, runs.map(function (r) { return r.uns; })) * 1.08);
+      var y = function (v) { return T + ih - ih * v / top; };
+      var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+        "aria-label": name + " Unsuitable tests by day: " + runs.map(function (r) { return r.date + " " + r.uns; }).join("; ") });
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+        var v = Math.round(top * f);
+        svg.appendChild(s("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), "class": f === 0 ? "baseline" : "gridline" }));
+        svg.appendChild(s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, String(v)));
+      });
+      var slot = iw / Math.max(runs.length, 3);
+      var cw = Math.min(46, slot * 0.6);
+      var every = Math.ceil(runs.length / 7);
+      runs.forEach(function (r, i) {
+        var cx = L + slot * i + slot / 2, x = cx - cw / 2;
+        var g = s("g", { "class": "col", tabindex: 0 });
+        g.appendChild(s("rect", { "class": "hit", x: cx - slot / 2 + 1, y: T, width: slot - 2, height: ih, fill: "transparent" }));
+        if (r.uns > 0) g.appendChild(s("path", { d: roundTop(x, y(r.uns), cw, y(0) - y(r.uns), 4), fill: "var(--unsuit-strong)" }));
+        var last = i === runs.length - 1;
+        if (last) g.appendChild(s("text", { x: cx, y: y(r.uns) - 7, "text-anchor": "middle", "class": "total-label" }, String(r.uns)));
+        if (last || i % every === 0) g.appendChild(s("text", { x: cx, y: H - 6, "text-anchor": "middle" }, prettyDate(r.date)));
+        bindTip(g, name + " · " + prettyDate(r.date), [
+          { color: "var(--unsuit-strong)", value: String(r.uns), label: "Unsuitable" },
+          { value: pct(r.uns, r.crit) + "%", label: "of " + r.crit + " critical" }
+        ]);
+        svg.appendChild(g);
+      });
+      box.appendChild(svg);
+      charts.appendChild(box);
+    });
+  }
+
   // --- all TAE tests (critical + outside critical) ---------------------------
   function niceMax(v) {
     var step = Math.pow(10, Math.floor(Math.log10(Math.max(v, 10))));
@@ -741,7 +840,7 @@
       var name = NAMES[key] || key;
 
       var box = el("div", "chart");
-      box.appendChild(el("h3", null, name));
+      box.appendChild(el("h5", null, name));
       var stat = el("div", "tae-stat");
       var total = cur.crit + cur.out, change = total - (first.crit + first.out);
       stat.appendChild(el("span", "big", String(total)));
@@ -920,6 +1019,7 @@
     renderCards(latest);
     renderTrend(rows);
     renderAllCritical(rows);
+    renderUnsuitable(rows);
     renderAllTae(rows);
     renderChecks(latest);
     renderLog(latest);
@@ -932,6 +1032,7 @@
     document.getElementById("trend-panel").hidden = true;
     document.getElementById("all-tae-panel").hidden = true;
     document.getElementById("all-crit-panel").hidden = true;
+    document.getElementById("unsuit-panel").hidden = true;
   });
 })();
 </script>
