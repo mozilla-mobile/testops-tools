@@ -47,7 +47,6 @@ rules:
   - {path: "firefox-ios/Client/Application/UnitTestAppDelegate.swift", feature: EXCLUDED, by: ai}
   - {path: "firefox-ios/Client/Application/UnitTestSceneDelegate.swift", feature: EXCLUDED, by: ai}
   - {path: "firefox-ios/Client/Application/WindowManager+DebugUtilities.swift", feature: EXCLUDED, by: ai}
-  - {path: "firefox-ios/Client/Application/DebugSettingsBundleOptions.swift", feature: EXCLUDED, by: ai}
   - {path: "firefox-ios/Client/Frontend/Settings/Main/Debug/**", feature: EXCLUDED, by: ai}
   - {path: "firefox-ios/Client/Experiments/Settings/**", feature: EXCLUDED, by: ai}
   - {path: "firefox-ios/Storage/MockRustKeychain.swift", feature: EXCLUDED, by: ai}
