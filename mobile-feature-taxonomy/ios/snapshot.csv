@@ -625,7 +625,7 @@ firefox-ios/Client/Coordinators/Browser/BrowserNavigationHandler.swift,SHARED.SH
 firefox-ios/Client/Coordinators/CameraCoordinator.swift,SRCH.VIS
 firefox-ios/Client/Coordinators/Coordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/CredentialAutofillCoordinator.swift,CRED.PW
-firefox-ios/Client/Coordinators/CustomWallpaperCoordinator.swift,HOME.WALL
+firefox-ios/Client/Coordinators/CustomWallpaperCoordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/EnhancedTrackingProtectionCoordinator.swift,PROT.ETP
 firefox-ios/Client/Coordinators/GoogleLensInterstitialCoordinator.swift,SHARED.SHELL
 firefox-ios/Client/Coordinators/Launch/LaunchCoordinator.swift,APP.START
@@ -1057,6 +1057,7 @@ firefox-ios/Client/Frontend/Home/Homepage/PrivacyNotice/LegacyPrivacyNoticeCell.
 firefox-ios/Client/Frontend/Home/Homepage/PrivacyNotice/PrivacyNoticeCell.swift,ENG.TOU
 firefox-ios/Client/Frontend/Home/Homepage/PrivacyNotice/PrivacyNoticeState.swift,ENG.TOU
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageAction.swift,HOME.SET
+firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageLens.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageMiddleware.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageState.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageTelemetryState.swift,HOME.SET
@@ -1131,6 +1132,7 @@ firefox-ios/Client/Frontend/InternalSchemeHandler/ErrorPageHelper.swift,BRW.ERR
 firefox-ios/Client/Frontend/InternalSchemeHandler/InternalSchemeHandler.swift,SHARED.WEB
 firefox-ios/Client/Frontend/InternalSchemeHandler/SystemCellularDataStateProvider.swift,BRW.ERR
 firefox-ios/Client/Frontend/Library/Bookmarks/BookmarksFolderEmptyStateView.swift,LIB.BMK
+firefox-ios/Client/Frontend/Library/Bookmarks/BookmarksNativeMenuHelper.swift,LIB.BMK
 firefox-ios/Client/Frontend/Library/Bookmarks/BookmarksTelemetry.swift,LIB.BMK
 firefox-ios/Client/Frontend/Library/Bookmarks/BookmarksViewController.swift,LIB.BMK
 firefox-ios/Client/Frontend/Library/Bookmarks/Edit Bookmark/BookmarkItemData+Copy.swift,LIB.BMK
@@ -1181,7 +1183,8 @@ firefox-ios/Client/Frontend/Library/LibraryViewController/TestableUIToolbar.swif
 firefox-ios/Client/Frontend/Library/Reader/ReaderNativeMenuHelper.swift,LIB.RL
 firefox-ios/Client/Frontend/Library/Reader/ReaderPanel.swift,LIB.RL
 firefox-ios/Client/Frontend/Library/Reader/ReaderPanelEmptyStateView.swift,LIB.RL
-firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel.swift,TABS.CLOSED
+firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsNativeMenuHelper.swift,LIB.BMK
+firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsPanel.swift,TABS.CLOSED
 firefox-ios/Client/Frontend/Microsurvey/MicrosurveyModel.swift,ENG.SURV
 firefox-ios/Client/Frontend/Microsurvey/MicrosurveySurfaceManager.swift,ENG.SURV
 firefox-ios/Client/Frontend/Microsurvey/MicrosurveyTelemetry.swift,ENG.SURV
@@ -1572,6 +1575,7 @@ firefox-ios/Client/Frontend/UIConstants+BottomInset.swift,SHARED.UI
 firefox-ios/Client/Frontend/UIConstants.swift,SHARED.UI
 firefox-ios/Client/Frontend/UXSizeClass.swift,SHARED.UI
 firefox-ios/Client/Frontend/VPN/Onboarding/VPNOnboardingCoordinator.swift,PROT.VPN
+firefox-ios/Client/Frontend/VPN/VPNReconnectOverlayView.swift,PROT.VPN
 firefox-ios/Client/Frontend/Wayback/WaybackCodes.swift,BRW.ERR
 firefox-ios/Client/Frontend/Wayback/WaybackService.swift,BRW.ERR
 firefox-ios/Client/Frontend/Wayback/WaybackTelemetry.swift,BRW.ERR
@@ -1658,6 +1662,7 @@ firefox-ios/Client/Telemetry/AdsTelemetryHelper.swift,SRCH.ENG
 firefox-ios/Client/Telemetry/AppStartupTelemetry.swift,APP.START
 firefox-ios/Client/Telemetry/AutoplaySettingTelemetry.swift,BRW.MEDIA
 firefox-ios/Client/Telemetry/ContextMenuTelemetry.swift,BRW.CTX
+firefox-ios/Client/Telemetry/CustomWallpaperTelemetry.swift,SHARED.TELEMETRY
 firefox-ios/Client/Telemetry/DefaultBrowserUtilityTelemetry.swift,OS.DEF
 firefox-ios/Client/Telemetry/DefaultVPNTelemetry.swift,SHARED.TELEMETRY
 firefox-ios/Client/Telemetry/FxSuggestTelemetry.swift,SRCH.SUG
