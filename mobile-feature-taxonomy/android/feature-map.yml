@@ -330,6 +330,7 @@ rules:
   - {path: "android-components/components/feature/summarize/**", feature: AI.SUM, by: ai}
   - {path: "android-components/components/feature/syncedtabs/**", feature: ACCT.SEND, by: ai}
   - {path: "android-components/components/feature/tab-collections/**", feature: TABS.GRP, by: ai}
+  - {path: "android-components/components/feature/tab-settings/**", feature: TABS.TRAY, by: drift}    # low confidence
   - {path: "android-components/components/feature/tabgroups-storage/**", feature: TABS.GRP, by: ai}
   - {path: "android-components/components/feature/tabdata-coordinator/**", feature: TABS.TRAY, by: ai}
   - {path: "android-components/components/feature/tabs/**", feature: TABS.TRAY, by: ai}

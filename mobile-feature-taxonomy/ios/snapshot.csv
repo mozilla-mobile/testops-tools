@@ -1183,7 +1183,7 @@ firefox-ios/Client/Frontend/Library/LibraryViewController/TestableUIToolbar.swif
 firefox-ios/Client/Frontend/Library/Reader/ReaderNativeMenuHelper.swift,LIB.RL
 firefox-ios/Client/Frontend/Library/Reader/ReaderPanel.swift,LIB.RL
 firefox-ios/Client/Frontend/Library/Reader/ReaderPanelEmptyStateView.swift,LIB.RL
-firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsNativeMenuHelper.swift,LIB.BMK
+firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsNativeMenuHelper.swift,TABS.CLOSED
 firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsPanel.swift,TABS.CLOSED
 firefox-ios/Client/Frontend/Microsurvey/MicrosurveyModel.swift,ENG.SURV
 firefox-ios/Client/Frontend/Microsurvey/MicrosurveySurfaceManager.swift,ENG.SURV
