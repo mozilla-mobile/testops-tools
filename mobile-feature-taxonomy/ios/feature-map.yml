@@ -299,7 +299,8 @@ rules:
   - {path: "firefox-ios/Client/Frontend/Library/HistoryPanel/**", feature: LIB.HIST, by: ai}
   - {path: "firefox-ios/Client/Frontend/Library/HistoryTelemetry.swift", feature: LIB.HIST, by: ai}
   - {path: "firefox-ios/Client/Frontend/Library/ClearHistorySheetProvider.swift", feature: LIB.HIST, by: ai}
-  - {path: "firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel.swift", feature: TABS.CLOSED, by: ai}
+  - {path: "firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsPanel.swift", feature: TABS.CLOSED, by: ai}
+  - {path: "firefox-ios/Client/Frontend/Library/RecentlyClosedTabsPanel/RecentlyClosedTabsNativeMenuHelper.swift", feature: TABS.CLOSED}
   - {path: "firefox-ios/Client/Frontend/Library/Downloads/**", feature: LIB.DL, by: ai}
   - {path: "firefox-ios/Client/Frontend/Library/Reader/**", feature: LIB.RL, by: ai}
 

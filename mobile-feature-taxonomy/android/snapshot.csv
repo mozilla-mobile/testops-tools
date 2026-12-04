@@ -351,6 +351,7 @@ android-components/components/compose/base/src/main/java/mozilla/components/comp
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/menu/DropdownMenu.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/menu/MenuItem.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/AnimateRotation.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/FadingEdges.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/Modifier.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/RightClickable.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/progressbar/AnimatedProgressBar.kt,SHARED.UI
@@ -1238,6 +1239,12 @@ android-components/components/feature/tab-collections/src/main/java/mozilla/comp
 android-components/components/feature/tab-collections/src/main/java/mozilla/components/feature/tab/collections/db/TabDao.kt,TABS.GRP
 android-components/components/feature/tab-collections/src/main/java/mozilla/components/feature/tab/collections/db/TabEntity.kt,TABS.GRP
 android-components/components/feature/tab-collections/src/main/java/mozilla/components/feature/tab/collections/ext/TabsUseCases.kt,TABS.GRP
+android-components/components/feature/tab-settings/src/main/java/mozilla/components/feature/tab/settings/data/TabSettings.kt,TABS.TRAY
+android-components/components/feature/tab-settings/src/main/java/mozilla/components/feature/tab/settings/datastore/TabSettingsDataStore.kt,TABS.TRAY
+android-components/components/feature/tab-settings/src/main/java/mozilla/components/feature/tab/settings/migration/LegacyTabSettings.kt,TABS.TRAY
+android-components/components/feature/tab-settings/src/main/java/mozilla/components/feature/tab/settings/migration/LegacyTabSettingsMigration.kt,TABS.TRAY
+android-components/components/feature/tab-settings/src/main/java/mozilla/components/feature/tab/settings/repository/DefaultTabSettingsRepository.kt,TABS.TRAY
+android-components/components/feature/tab-settings/src/main/java/mozilla/components/feature/tab/settings/repository/TabSettingsRepository.kt,TABS.TRAY
 android-components/components/feature/tabdata-coordinator/src/main/java/mozilla/components/feature/tabdata/coordinator/TabDataCoordinator.kt,TABS.TRAY
 android-components/components/feature/tabdata-coordinator/src/main/java/mozilla/components/feature/tabdata/coordinator/data/Tab.kt,TABS.TRAY
 android-components/components/feature/tabdata-coordinator/src/main/java/mozilla/components/feature/tabdata/coordinator/data/TabGroup.kt,TABS.TRAY
@@ -1985,6 +1992,7 @@ fenix/app/src/main/java/org/mozilla/fenix/components/QrScanConfirmation.kt,SRCH.
 fenix/app/src/main/java/org/mozilla/fenix/components/QrScanFenixFeature.kt,SRCH.VIS
 fenix/app/src/main/java/org/mozilla/fenix/components/Services.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/components/SettingsSearchProviders.kt,SET.FRAME
+fenix/app/src/main/java/org/mozilla/fenix/components/SharedPreferencesLegacyTabSettings.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/components/ShortcutManagerCompatWrapper.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/components/SnackbarBehavior.kt,UI.TOAST
 fenix/app/src/main/java/org/mozilla/fenix/components/Sports.kt,SHARED.ARCH
@@ -2187,7 +2195,6 @@ fenix/app/src/main/java/org/mozilla/fenix/compose/TabThumbnail.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/TabThumbnailImageData.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ThumbnailCard.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ThumbnailImage.kt,SHARED.UI
-fenix/app/src/main/java/org/mozilla/fenix/compose/VerticalFadingEdges.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/core/Action.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ext/LazyListState.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/home/HomeSectionHeader.kt,SHARED.UI
@@ -2536,6 +2543,7 @@ fenix/app/src/main/java/org/mozilla/fenix/iconpicker/ui/AppIconSelectionFragment
 fenix/app/src/main/java/org/mozilla/fenix/intent/AppUninstaller.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/intent/ExternalDeepLinkIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/ipprotection/IPProtectionAccountObserver.kt,PROT.VPN
+fenix/app/src/main/java/org/mozilla/fenix/ipprotection/ProxyUnavailableTelemetry.kt,PROT.VPN
 fenix/app/src/main/java/org/mozilla/fenix/ipprotection/VpnMenuItemProvider.kt,PROT.VPN
 fenix/app/src/main/java/org/mozilla/fenix/ipprotection/helpers/IsoPromoDeadline.kt,PROT.VPN
 fenix/app/src/main/java/org/mozilla/fenix/ipprotection/store/FenixIPProtectionEligibilityStorage.kt,PROT.VPN
@@ -3057,7 +3065,6 @@ fenix/app/src/main/java/org/mozilla/fenix/share/viewholders/AccountDeviceViewHol
 fenix/app/src/main/java/org/mozilla/fenix/share/viewholders/AppViewHolder.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/AddToHomeScreenMenuItemProvider.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/CreateShortcutFragment.kt,OS.ASSIST
-fenix/app/src/main/java/org/mozilla/fenix/shortcut/CreateXiaomiShortcutFragment.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/NewTabShortcutIntentProcessor.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/PasswordManagerIntentProcessor.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/UninstallShortcutIntentProcessor.kt,OS.ASSIST
