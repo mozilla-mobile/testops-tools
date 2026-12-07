@@ -252,6 +252,22 @@
   .empty { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
   .tae-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 2px 0 10px; }
   .tae-stat .big { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .glance h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 6px 0 10px; }
+  .tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tile h3 { font-size: 14px; font-weight: 600; margin: 0; line-height: 1.25; }
+  .tile h3 a { color: inherit; text-decoration: none; }
+  .tile h3 a:hover { text-decoration: underline; }
+  .tile h3 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+  .tile .scope { font-size: 12px; color: var(--muted); margin: -4px 0 0; }
+  .tile dl { margin: 0; display: grid; gap: 4px; }
+  .tile .pr { display: grid; grid-template-columns: 58px auto 1fr; align-items: baseline; gap: 8px; }
+  .tile dt { font-size: 12px; color: var(--ink-2); }
+  .tile dd { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile .chg { font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .chg.up { color: var(--good-ink); }
+  .tile .ctx { font-size: 12.5px; color: var(--ink-2); margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--grid); }
+  .glance-foot { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
   .tae-stat .of { font-size: 15px; font-weight: 500; color: var(--ink-2); }
   .lede.note { margin-top: 8px; padding: 8px 12px; background: var(--info-bg); border-radius: 6px; color: var(--ink); }
   .lede.note b { font-weight: 600; }
@@ -275,13 +291,19 @@
     <div class="meta"><span class="status-line" id="status">Loading TestRail data…</span></div>
   </header>
 
+  <section class="glance" id="glance" aria-labelledby="glance-h">
+    <h2 id="glance-h">At a glance</h2>
+    <div class="tiles" id="tiles"></div>
+    <p class="glance-foot" id="glance-foot"></p>
+  </section>
+
   <div class="section-head">
     <h2 id="critical-h">Critical Regression Test Automation</h2>
     <p class="lede">Tests in the TestRail Regression sub-suite: the cases that must pass before a release.</p>
   </div>
 
   <div class="sub-head">
-    <h3>Coverage total: tests marked Suitable and Unsuitable</h3>
+    <h3 id="total-h">Coverage total: tests marked Suitable and Unsuitable</h3>
     <p class="lede">Every critical test, whether or not it can be automated today. SoftVision marks a test Unsuitable when the environment it runs in, Firebase Test Lab, can't meet the needs of the feature. For example, there's no way to mock a service the feature depends on.</p>
   </div>
 
@@ -298,7 +320,7 @@
   </section>
 
   <div class="sub-head">
-    <h3>Coverage subtotal: automatable tests (not marked Unsuitable)</h3>
+    <h3 id="auto-h">Coverage subtotal: automatable tests (not marked Unsuitable)</h3>
     <p class="lede">The focus for H2 2026. These tests can run in Firebase Test Lab today, so they are easier to automate than Unsuitable tests.</p>
   </div>
 
@@ -317,7 +339,7 @@
   </section>
 
   <div class="sub-head">
-    <h3>Coverage subtotal: tests marked Unsuitable</h3>
+    <h3 id="unsuit-sub-h">Coverage subtotal: tests marked Unsuitable</h3>
     <p class="lede">The focus for H1 2027. These are harder to automate: each test needs its own investigation into what would make it possible, such as better tooling or support from developers (for example, a way to mock a dependency). Progress shows as this count going down.</p>
   </div>
 
@@ -757,6 +779,86 @@
     });
   }
 
+  // --- At a glance tiles -----------------------------------------------------
+  function renderSummary(latest, rows) {
+    var firstRow = {};
+    rows.forEach(function (r) {
+      if (!firstRow[r.platform] || r.date < firstRow[r.platform].date) firstRow[r.platform] = r;
+    });
+    var since = ORDER.map(function (k) { return firstRow[k] && firstRow[k].date; }).filter(Boolean)[0];
+    var M = {};
+    ORDER.forEach(function (k) {
+      var p = latest.platforms[k];
+      if (p) M[k] = p.metrics || {};
+    });
+    var keys = ORDER.filter(function (k) { return M[k]; });
+    var short = { android: "Android", ios: "iOS" };
+
+    function pts(a, b) {   // percentage-point change, one decimal at most
+      var d = Math.round((a - b) * 10) / 10;
+      return (d > 0 ? "+" : "") + d + " pts";
+    }
+    // Each tile: value(m) for now, change(m, first) for "since", good(change) for colour.
+    var tiles = [
+      { title: "Critical regression coverage", scope: "Automatable tests (not marked Unsuitable)", href: "#auto-h",
+        value: function (m) { return Math.round(pct(num(m.automated), num(m.automatable))) + "%"; },
+        change: function (m, f) { var d = pct(num(m.automated), num(m.automatable)) - pct(num(f.automated), num(f.automatable)); return { text: pts(pct(num(m.automated), num(m.automatable)), pct(num(f.automated), num(f.automatable))), good: d > 0 }; },
+        ctx: function () {
+          return "H2 2026 focus. Target 100%: " + keys.map(function (k) {
+            return Math.max(0, num(M[k].automatable) - num(M[k].automated)) + " to go on " + short[k];
+          }).join(", ") + "."; } },
+      { title: "Critical regression coverage", scope: "All critical tests, Unsuitable included", href: "#total-h",
+        value: function (m) { return Math.round(pct(num(m.automated), num(m.critical))) + "%"; },
+        change: function (m, f) { var a = pct(num(m.automated), num(m.critical)), b = pct(num(f.automated), num(f.critical)); return { text: pts(a, b), good: a > b }; },
+        ctx: function () { return "Starting point for H1 2027."; } },
+      { title: "Unsuitable tests remaining", scope: "Critical tests that can't run in Firebase Test Lab today", href: "#unsuit-sub-h",
+        value: function (m) { return String(num(m.unsuitable)); },
+        change: function (m, f) { var d = num(m.unsuitable) - num(f.unsuitable); return { text: (d > 0 ? "+" : "") + d, good: d < 0 }; },
+        ctx: function () { return "H1 2027 focus. Each needs new tooling or developer support."; } },
+      { title: "TAE conversion", scope: "Automated tests in TAE, any suite", href: "#tae-h",
+        value: function (m) {
+          var tae = num(m.tae_all_completed) || (num(m.in_tae) + num(m.tae_non_critical_completed));
+          return num(m.automated_all) > 0 ? Math.round(pct(tae, num(m.automated_all))) + "%" : String(tae);
+        },
+        change: function (m, f) {
+          var tae = num(m.tae_all_completed) || (num(m.in_tae) + num(m.tae_non_critical_completed));
+          var before = num(f.in_tae) + num(f.tae_non_critical_completed || f.tae_non_critical);
+          var d = tae - before;
+          return { text: (d > 0 ? "+" : "") + d + " tests", good: d > 0 };
+        },
+        ctx: function () { return "Conversion pauses in 2027 for a review of all tests."; } }
+    ];
+
+    var box = document.getElementById("tiles");
+    tiles.forEach(function (t) {
+      var tile = el("article", "tile");
+      var h = el("h3"); var a = el("a", null, t.title); a.href = t.href; h.appendChild(a);
+      tile.appendChild(h);
+      tile.appendChild(el("p", "scope", t.scope));
+      var dl = el("dl");
+      keys.forEach(function (k) {
+        var row = el("div", "pr");
+        row.appendChild(el("dt", null, short[k]));
+        row.appendChild(el("dd", null, t.value(M[k])));
+        var f = firstRow[k];
+        if (f) {
+          var c = t.change(M[k], f);
+          row.appendChild(el("span", "chg" + (c.good ? " up" : ""), c.text));
+        } else {
+          row.appendChild(el("span"));
+        }
+        dl.appendChild(row);
+      });
+      tile.appendChild(dl);
+      tile.appendChild(el("p", "ctx", t.ctx()));
+      box.appendChild(tile);
+    });
+    if (since) {
+      document.getElementById("glance-foot").textContent =
+        "Changes are since " + prettyDate(since) + ", when tracking began. Unsuitable rose as the critical suite was triaged, which also lifted the automatable %. The all-critical % is not affected by that.";
+    }
+  }
+
   // --- Unsuitable remaining -------------------------------------------------
   function renderUnsuitable(rows) {
     var charts = document.getElementById("unsuit-charts");
@@ -1027,6 +1129,7 @@
     var gen = new Date(latest.generated);
     statusEl.textContent = "TestRail snapshot, " + gen.toLocaleString(undefined,
       { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+    renderSummary(latest, rows);
     renderCards(latest);
     renderTrend(rows);
     renderAllCritical(rows);
@@ -1044,6 +1147,7 @@
     document.getElementById("all-tae-panel").hidden = true;
     document.getElementById("all-crit-panel").hidden = true;
     document.getElementById("unsuit-panel").hidden = true;
+    document.getElementById("glance").hidden = true;
   });
 })();
 </script>
