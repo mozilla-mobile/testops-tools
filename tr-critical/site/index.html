@@ -252,6 +252,9 @@
   .empty { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
   .tae-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 2px 0 10px; }
   .tae-stat .big { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .tae-stat .of { font-size: 15px; font-weight: 500; color: var(--ink-2); }
+  .lede.note { margin-top: 8px; padding: 8px 12px; background: var(--info-bg); border-radius: 6px; color: var(--ink); }
+  .lede.note b { font-weight: 600; }
   .tae-stat .delta { font-size: 13px; font-weight: 600; color: var(--good-ink); }
   .tae-stat .split { font-size: 12.5px; color: var(--ink-2); flex-basis: 100%; }
   .footnote { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
@@ -326,12 +329,13 @@
 
   <div class="section-head">
     <h2 id="tae-h">TAE Format Test Automation Coverage</h2>
-    <p class="lede">Tests converted to the TAE framework. The conversion is meant to make test runs faster and more stable, so test automation can run as a reliable service.</p>
+    <p class="lede">Automated tests converted to the TAE framework, which is designed to provide the stability and performance test automation needs to run as a reliable service. 100% means every automated test, in any framework, is in TAE.</p>
+    <p class="lede note"><b>Note:</b> In 2027 we will pause this conversion to review all test cases and automation, and may retire many tests outside the critical regression suite.</p>
   </div>
 
   <section class="panel" aria-labelledby="all-tae-h" id="all-tae-panel">
     <h4 id="all-tae-h">All TAE tests</h4>
-    <p class="sub">Completed TAE tests across the whole suite, critical and outside critical. Shown as counts: outside critical has no agreed 100%.</p>
+    <p class="sub">Completed TAE tests across the whole suite, critical and outside critical, out of all automated tests in any framework.</p>
     <div class="charts" id="all-tae-charts"></div>
     <div class="legend" style="margin-top:14px">
       <span><i style="background:var(--tae)"></i>Critical</span>
@@ -366,6 +370,7 @@
       <div><dt>Automatable</dt><dd>Critical minus cases marked Unsuitable. This is the denominator for the subtotal %. It includes tests marked <code>Suitable</code>, <code>Completed</code>, <code>Disabled</code> and <code>Untriaged</code>.</dd></div>
       <div><dt>Automated</dt><dd>Automation field set to <code>Completed</code>, in any framework.</dd></div>
       <div><dt>In TAE</dt><dd>Automated and carrying the <code>TAE</code> label. Automated without the label means legacy.</dd></div>
+      <div><dt>TAE 100%</dt><dd>All automated tests in the suite, <code>Completed</code> in any framework, critical or not. Counted from Dec 2026.</dd></div>
       <div><dt>Outside critical</dt><dd>Same rule as In TAE (<code>Completed</code> and <code>TAE</code>), for cases not in the Regression sub-suite. A case tagged Regression later moves to critical.</dd></div>
     </dl>
   </section>
@@ -832,7 +837,7 @@
         if (!exact && (!approxUntil || d > approxUntil)) approxUntil = d;
         return { date: d, crit: num(r.in_tae),
                  out: num(exact ? r.tae_non_critical_completed : r.tae_non_critical),
-                 exact: exact };
+                 exact: exact, autoAll: num(r.automated_all) };
       });
       if (!all.length) return;
       var first = all[0], cur = all[all.length - 1];
@@ -844,6 +849,11 @@
       var stat = el("div", "tae-stat");
       var total = cur.crit + cur.out, change = total - (first.crit + first.out);
       stat.appendChild(el("span", "big", String(total)));
+      // Denominator: all automated tests, any framework. Counted from Dec 2026;
+      // older runs don't have it, so it only shows once the latest run does.
+      if (cur.autoAll > 0) {
+        stat.appendChild(el("span", "of", "of " + cur.autoAll + " automated tests (" + Math.round(pct(total, cur.autoAll)) + "%)"));
+      }
       if (all.length > 1) {
         var dEl = el("span", "delta", (change >= 0 ? "+" : "") + change + " since " + prettyDate(first.date));
         if (change <= 0) dEl.style.color = "var(--ink-2)";
@@ -889,6 +899,7 @@
           { color: "var(--tae-out)", value: String(r.out), label: "Outside critical" },
           { value: String(tot), label: "total" }
         ];
+        if (r.autoAll > 0) tipRows.push({ value: pct(tot, r.autoAll) + "%", label: "of " + r.autoAll + " automated tests" });
         if (!r.exact) tipRows.push({ value: "", label: "Outside critical counts the label only" });
         bindTip(g, name + " · " + prettyDate(r.date), tipRows);
         svg.appendChild(g);

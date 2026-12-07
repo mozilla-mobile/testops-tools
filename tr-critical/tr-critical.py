@@ -329,6 +329,9 @@ def measure(api, platform, suite_id):
     tae_non_critical_completed = [
         c for c in tae_non_critical if automation_is(c, AUTOMATION_COMPLETED)
     ]
+    # Denominator for TAE conversion: every automated (Completed) case in the
+    # whole suite, any framework. "All automated tests are in TAE" is 100%.
+    automated_all = [c for c in cases if automation_is(c, AUTOMATION_COMPLETED)]
 
     # Duplicate titles inside the critical suite. A repeated title is only
     # redundancy when the cases sit in the SAME section - across sections it
@@ -429,6 +432,7 @@ def measure(api, platform, suite_id):
         "tae_non_critical": len(tae_non_critical),
         "tae_non_critical_completed": len(tae_non_critical_completed),
         "tae_all_completed": len(in_tae) + len(tae_non_critical_completed),
+        "automated_all": len(automated_all),
         "triaged": len(triaged),
         "pct_triaged": round(100 * len(triaged) / len(critical), 1)
         if critical else 0.0,
@@ -497,6 +501,7 @@ ROWS = [
     ("TAE label outside critical", "tae_non_critical"),
     ("  of which Completed", "tae_non_critical_completed"),
     ("TAE Completed, all suites", "tae_all_completed"),
+    ("Automated, all suites (any framework)", "automated_all"),
     ("Triaged", "triaged"),
     ("% triaged", "pct_triaged"),
     ("Awaiting review", "awaiting_review"),
