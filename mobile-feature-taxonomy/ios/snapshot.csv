@@ -83,6 +83,7 @@ BrowserKit/Sources/Common/Theming/ThemeableView.swift,SET.THEME
 BrowserKit/Sources/Common/Theming/WidgetKitThemeManager.swift,SET.THEME
 BrowserKit/Sources/Common/Utilities/AppInfo.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/Bytes.swift,SHARED.ARCH
+BrowserKit/Sources/Common/Utilities/ContentDisposition.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/DeviceInfo.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/DispatchGroupInterface.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/DispatchQueueHelper.swift,SHARED.ARCH
@@ -973,6 +974,7 @@ firefox-ios/Client/Frontend/Browser/Zoom/ZoomPageManager.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/Browser/Zoom/ZoomTelemetry.swift,BRW.ZOOM
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportAlert.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportHandler.swift,APP.UPD
+firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataImportTelemetry.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferActivityHandler.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferAvailability.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferBackgroundActivity.swift,APP.UPD
@@ -1056,6 +1058,7 @@ firefox-ios/Client/Frontend/Home/Homepage/NotificationCard/NotificationCardView.
 firefox-ios/Client/Frontend/Home/Homepage/PrivacyNotice/LegacyPrivacyNoticeCell.swift,ENG.TOU
 firefox-ios/Client/Frontend/Home/Homepage/PrivacyNotice/PrivacyNoticeCell.swift,ENG.TOU
 firefox-ios/Client/Frontend/Home/Homepage/PrivacyNotice/PrivacyNoticeState.swift,ENG.TOU
+firefox-ios/Client/Frontend/Home/Homepage/Redux/CenterSearchEmbedBuilder.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageAction.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageLens.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/Homepage/Redux/HomepageMiddleware.swift,HOME.SET
@@ -1201,15 +1204,12 @@ firefox-ios/Client/Frontend/Microsurvey/Survey/View/MicrosurveyTableHeaderView.s
 firefox-ios/Client/Frontend/Microsurvey/Survey/View/MicrosurveyTableView.swift,ENG.SURV
 firefox-ios/Client/Frontend/Microsurvey/Survey/View/MicrosurveyTableViewCell.swift,ENG.SURV
 firefox-ios/Client/Frontend/Microsurvey/Survey/View/MicrosurveyViewController.swift,ENG.SURV
-firefox-ios/Client/Frontend/NativeErrorPage/CertificateHelper.swift,BRW.ERR
-firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorBadCertContentView.swift,BRW.ERR
-firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageAction.swift,BRW.ERR
-firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageHelper.swift,BRW.ERR
-firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageMiddleware.swift,BRW.ERR
+firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageAdvancedView.swift,BRW.ERR
+firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageClassifier.swift,BRW.ERR
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageModel.swift,BRW.ERR
-firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageState.swift,BRW.ERR
+firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageType.swift,BRW.ERR
+firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageURL.swift,BRW.ERR
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageViewController.swift,BRW.ERR
-firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorRegularContentView.swift,BRW.ERR
 firefox-ios/Client/Frontend/NotificationSurface/NotificationSurfaceManager.swift,ENG.NOTIF
 firefox-ios/Client/Frontend/Onboarding/Models/OnboardingKitCardInfoModel.swift,ENG.ONB
 firefox-ios/Client/Frontend/Onboarding/Models/OnboardingKitViewModel.swift,ENG.ONB
@@ -1576,6 +1576,8 @@ firefox-ios/Client/Frontend/UIConstants.swift,SHARED.UI
 firefox-ios/Client/Frontend/UXSizeClass.swift,SHARED.UI
 firefox-ios/Client/Frontend/VPN/Onboarding/VPNOnboardingCoordinator.swift,PROT.VPN
 firefox-ios/Client/Frontend/VPN/VPNReconnectOverlayView.swift,PROT.VPN
+firefox-ios/Client/Frontend/VPN/VPNStatusPillPresenter.swift,PROT.VPN
+firefox-ios/Client/Frontend/VPN/VPNStatusPillView.swift,PROT.VPN
 firefox-ios/Client/Frontend/Wayback/WaybackCodes.swift,BRW.ERR
 firefox-ios/Client/Frontend/Wayback/WaybackService.swift,BRW.ERR
 firefox-ios/Client/Frontend/Wayback/WaybackTelemetry.swift,BRW.ERR
