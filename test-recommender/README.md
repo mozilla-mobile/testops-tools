@@ -1,4 +1,4 @@
-# Firefox iOS Test Recommender
+# Test Recommender
 
 LLM-assisted system that suggests which TestRail tests to run for each Firefox iOS
 release, by cross-referencing the code changes in the release against the
