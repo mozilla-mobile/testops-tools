@@ -294,6 +294,7 @@ rules:
   - {path: "android-components/components/compose/cfr/**", feature: ENG.CFR, by: ai}
   - {path: "android-components/components/compose/engine/**", feature: SHARED.WEB, by: ai}
   - {path: "android-components/components/compose/menu/**", feature: UI.MENU, by: ai}
+  - {path: "android-components/components/compose/settings/**", feature: SET.FRAME, by: drift}    # low confidence
   - {path: "android-components/components/compose/tabstray/**", feature: TABS.TRAY, by: ai}
 
   - {path: "android-components/components/feature/accounts-push/**", feature: ACCT.SEND, by: ai}

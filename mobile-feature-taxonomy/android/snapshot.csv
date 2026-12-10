@@ -505,9 +505,9 @@ android-components/components/compose/menu/src/main/java/mozilla/components/comp
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/MenuListItemsParameterProvider.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/MenuPreviewParameterProvider.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/ext/CustomizableMenuStore.kt,UI.MENU
-android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/AccessibilitySettingChanged.kt,UNMAPPED
-android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/AccessibilitySettings.kt,UNMAPPED
-android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/FontSizeSlider.kt,UNMAPPED
+android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/AccessibilitySettingChanged.kt,SET.FRAME
+android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/AccessibilitySettings.kt,SET.FRAME
+android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/FontSizeSlider.kt,SET.FRAME
 android-components/components/compose/tabstray/src/main/java/mozilla/components/compose/tabstray/Tab.kt,TABS.TRAY
 android-components/components/compose/tabstray/src/main/java/mozilla/components/compose/tabstray/TabCounterButton.kt,TABS.TRAY
 android-components/components/compose/tabstray/src/main/java/mozilla/components/compose/tabstray/TabList.kt,TABS.TRAY
