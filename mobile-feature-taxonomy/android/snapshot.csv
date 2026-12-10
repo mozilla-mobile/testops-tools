@@ -86,7 +86,7 @@ android-components/components/browser/icons/src/main/java/mozilla/components/bro
 android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/compose/IconLoaderScope.kt,APP.SVC
 android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/compose/IconLoaderState.kt,APP.SVC
 android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/compose/Loader.kt,APP.SVC
-android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/decoder/ICOIconDecoder.kt,APP.SVC
+android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/decoder/IcoIconDecoder.kt,APP.SVC
 android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/decoder/SvgIconDecoder.kt,APP.SVC
 android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/decoder/ico/IconDirectoryEntry.kt,APP.SVC
 android-components/components/browser/icons/src/main/java/mozilla/components/browser/icons/ext/Uri.kt,APP.SVC
@@ -345,6 +345,10 @@ android-components/components/compose/base/src/main/java/mozilla/components/comp
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/button/TextButton.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/cfr/CFRTooltip.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/cfr/IndicatorDirection.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/favicon/Favicon.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/favicon/FaviconLoader.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/favicon/FaviconProvider.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/list/ListItem.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/menu/CustomPlacementPopup.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/menu/CustomPlacementPopupHorizontalContent.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/menu/CustomPlacementPopupVerticalContent.kt,SHARED.UI
@@ -352,6 +356,8 @@ android-components/components/compose/base/src/main/java/mozilla/components/comp
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/menu/MenuItem.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/AnimateRotation.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/FadingEdges.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/ImpressionThreshold.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/Impressions.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/Modifier.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/RightClickable.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/progressbar/AnimatedProgressBar.kt,SHARED.UI
@@ -392,7 +398,7 @@ android-components/components/compose/browser-toolbar/src/main/java/mozilla/comp
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserDisplayToolbar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbar.kt,UI.TB
-android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbarCFR.kt,UI.TB
+android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbarCfr.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/NavigationBar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/concept/Action.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/concept/BrowserToolbarTestTags.kt,UI.TB
@@ -406,6 +412,7 @@ android-components/components/compose/browser-toolbar/src/main/java/mozilla/comp
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/HighlightedDomainUrl.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/InlineAutocompleteTextField.kt,UI.TB
+android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/InlineAutocompleteTextFieldState.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/MinimalDisplayToolbar.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/Origin.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/PopupToMenuItemsMapper.kt,UI.TB
@@ -414,10 +421,10 @@ android-components/components/compose/browser-toolbar/src/main/java/mozilla/comp
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/utils/DisplayToolbarDataProvider.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/utils/PageOriginContextualMenuBuilder.kt,UI.TB
 android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/utils/UrlTrimmer.kt,UI.TB
-android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CFRPopup.kt,ENG.CFR
 android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CFRPopupContent.kt,ENG.CFR
-android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CFRPopupFullscreenLayout.kt,ENG.CFR
-android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CFRPopupShape.kt,ENG.CFR
+android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CfrPopup.kt,ENG.CFR
+android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CfrPopupFullscreenLayout.kt,ENG.CFR
+android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CfrPopupShape.kt,ENG.CFR
 android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/helper/DisplayOrientationListener.kt,ENG.CFR
 android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/helper/ViewDetachedListener.kt,ENG.CFR
 android-components/components/compose/draggable/src/main/java/mozilla/components/compose/draggable/DraggableItemAnimations.kt,TABS.TRAY
@@ -443,6 +450,7 @@ android-components/components/compose/menu/src/main/java/mozilla/components/comp
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/CustomizableMenuItemsStore.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/CustomizableMenuState.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/CustomizableMenuStore.kt,UI.MENU
+android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/ImpressionFilteringMiddleware.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/MenuAction.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/MenuEvent.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/store/MenuState.kt,UI.MENU
@@ -483,6 +491,7 @@ android-components/components/compose/menu/src/main/java/mozilla/components/comp
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/EditMenuItemSemantics.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/EditMenuItemsActions.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/EditMenuItemsScreen.kt,UI.MENU
+android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/ExpansionAnimations.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/ExtraItemSpace.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/HiddenAreaSpace.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/HideableListItems.kt,UI.MENU
@@ -496,6 +505,9 @@ android-components/components/compose/menu/src/main/java/mozilla/components/comp
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/MenuListItemsParameterProvider.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/MenuPreviewParameterProvider.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/ext/CustomizableMenuStore.kt,UI.MENU
+android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/AccessibilitySettingChanged.kt,SET.FRAME
+android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/AccessibilitySettings.kt,SET.FRAME
+android-components/components/compose/settings/src/main/java/mozilla/components/compose/settings/accessibility/FontSizeSlider.kt,SET.FRAME
 android-components/components/compose/tabstray/src/main/java/mozilla/components/compose/tabstray/Tab.kt,TABS.TRAY
 android-components/components/compose/tabstray/src/main/java/mozilla/components/compose/tabstray/TabCounterButton.kt,TABS.TRAY
 android-components/components/compose/tabstray/src/main/java/mozilla/components/compose/tabstray/TabList.kt,TABS.TRAY
@@ -669,7 +681,7 @@ android-components/components/feature/accounts/src/main/java/mozilla/components/
 android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/Addon.kt,EXT.ADDON
 android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/AddonManager.kt,EXT.ADDON
 android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/AddonsProvider.kt,EXT.ADDON
-android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/amo/AMOAddonsProvider.kt,EXT.ADDON
+android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/amo/AmoAddonsProvider.kt,EXT.ADDON
 android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/menu/WebExtensionActionMenuCandidate.kt,EXT.ADDON
 android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/menu/WebExtensionNestedMenuCandidate.kt,EXT.ADDON
 android-components/components/feature/addons/src/main/java/mozilla/components/feature/addons/ui/AddonDialogFragment.kt,EXT.ADDON
@@ -887,7 +899,6 @@ android-components/components/feature/listentopage/src/main/java/mozilla/compone
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/content/PageMetadataExtractor.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/content/TextChunker.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/facts/ListenToPageFacts.kt,BRW.READ
-android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/fakes/Listen.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/playback/ArticleMeasurements.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/playback/ArticleTimeline.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/playback/AudioFileCache.kt,BRW.READ
@@ -1281,7 +1292,7 @@ android-components/components/feature/toolbar/src/main/java/mozilla/components/f
 android-components/components/feature/toolbar/src/main/java/mozilla/components/feature/toolbar/ToolbarPresenter.kt,UI.TB
 android-components/components/feature/toolbar/src/main/java/mozilla/components/feature/toolbar/WebExtensionToolbarAction.kt,UI.TB
 android-components/components/feature/toolbar/src/main/java/mozilla/components/feature/toolbar/WebExtensionToolbarFeature.kt,UI.TB
-android-components/components/feature/toolbar/src/main/java/mozilla/components/feature/toolbar/internal/URLRenderer.kt,UI.TB
+android-components/components/feature/toolbar/src/main/java/mozilla/components/feature/toolbar/internal/UrlRenderer.kt,UI.TB
 android-components/components/feature/top-sites/src/main/java/mozilla/components/feature/top/sites/DefaultTopSitesProvider.kt,HOME.SC
 android-components/components/feature/top-sites/src/main/java/mozilla/components/feature/top/sites/DefaultTopSitesStorage.kt,HOME.SC
 android-components/components/feature/top-sites/src/main/java/mozilla/components/feature/top/sites/PinnedSiteStorage.kt,HOME.SC
@@ -1360,7 +1371,7 @@ android-components/components/lib/dataprotect/src/main/java/mozilla/components/l
 android-components/components/lib/dataprotect/src/main/java/mozilla/components/lib/dataprotect/KeystoreException.kt,SHARED.DATA
 android-components/components/lib/dataprotect/src/main/java/mozilla/components/lib/dataprotect/SecureAbove22Preferences.kt,SHARED.DATA
 android-components/components/lib/dataprotect/src/main/java/mozilla/components/lib/dataprotect/SecurePrefsReliabilityExperiment.kt,SHARED.DATA
-android-components/components/lib/fetch-httpurlconnection/src/main/java/mozilla/components/lib/fetch/httpurlconnection/HttpURLConnectionClient.kt,SHARED.DATA
+android-components/components/lib/fetch-httpurlconnection/src/main/java/mozilla/components/lib/fetch/httpurlconnection/HttpUrlConnectionClient.kt,SHARED.DATA
 android-components/components/lib/fetch-okhttp/src/main/java/mozilla/components/lib/fetch/okhttp/OkHttpClient.kt,SHARED.DATA
 android-components/components/lib/installation-blockstore/src/main/java/mozilla/components/lib/installation/blockstore/InstallBlockStore.kt,APP.UPD
 android-components/components/lib/integrity-googleplay/src/main/java/mozilla/components/lib/integrity/googleplay/GooglePlayIntegrityClient.kt,SHARED.ARCH
@@ -1498,12 +1509,6 @@ android-components/components/service/nimbus/src/main/java/mozilla/components/se
 android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/messaging/NimbusMessagingStorage.kt,SHARED.EXPERIMENTS
 android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/messaging/OnDiskMessageMetadataStorage.kt,SHARED.EXPERIMENTS
 android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/messaging/types/VpnSettingsMessage.kt,SHARED.EXPERIMENTS
-android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/ui/NimbusBranchAdapter.kt,SHARED.EXPERIMENTS
-android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/ui/NimbusBranchItemViewHolder.kt,SHARED.EXPERIMENTS
-android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/ui/NimbusBranchesAdapterDelegate.kt,SHARED.EXPERIMENTS
-android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/ui/NimbusExperimentAdapter.kt,SHARED.EXPERIMENTS
-android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/ui/NimbusExperimentItemViewHolder.kt,SHARED.EXPERIMENTS
-android-components/components/service/nimbus/src/main/java/mozilla/components/service/nimbus/ui/NimbusExperimentsAdapterDelegate.kt,SHARED.EXPERIMENTS
 android-components/components/service/pocket/src/main/java/mozilla/components/service/pocket/ContentRecommendationsLocales.kt,HOME.STORY
 android-components/components/service/pocket/src/main/java/mozilla/components/service/pocket/GlobalDependencyProvider.kt,HOME.STORY
 android-components/components/service/pocket/src/main/java/mozilla/components/service/pocket/Logger.kt,HOME.STORY
@@ -1685,7 +1690,7 @@ android-components/components/support/test/src/main/java/mozilla/components/supp
 android-components/components/support/test/src/main/java/mozilla/components/support/test/robolectric/Permissions.kt,EXCLUDED
 android-components/components/support/test/src/main/java/mozilla/components/support/test/robolectric/shadow/PixelCopyShadow.kt,EXCLUDED
 android-components/components/support/utils/src/main/java/mozilla/components/support/ktx/util/PromptAbuserDetector.kt,SHARED.ARCH
-android-components/components/support/utils/src/main/java/mozilla/components/support/ktx/util/URLStringUtils.kt,SHARED.ARCH
+android-components/components/support/utils/src/main/java/mozilla/components/support/ktx/util/UrlStringUtils.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/BootUtils.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/Browsers.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/BrowsersCache.kt,SHARED.ARCH
@@ -1715,7 +1720,7 @@ android-components/components/support/utils/src/main/java/mozilla/components/sup
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/SwitchTabIntent.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/ThreadUtils.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/TimePicker.kt,SHARED.ARCH
-android-components/components/support/utils/src/main/java/mozilla/components/support/utils/WebURLFinder.kt,SHARED.ARCH
+android-components/components/support/utils/src/main/java/mozilla/components/support/utils/WebUrlFinder.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/cache/CacheDirectoryMigration.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/cache/DiskLruCacheStore.kt,SHARED.ARCH
 android-components/components/support/utils/src/main/java/mozilla/components/support/utils/ext/Bitmap.kt,SHARED.ARCH
@@ -1803,7 +1808,6 @@ android-components/components/ui/tabcounter/src/main/java/mozilla/components/ui/
 android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/Extentions.kt,SHARED.UI
 android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/SnackbarDelegate.kt,SHARED.UI
 android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/VerticalSwipeRefreshLayout.kt,SHARED.UI
-android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/WidgetSiteItemView.kt,SHARED.UI
 android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/behavior/BrowserGestureDetector.kt,SHARED.UI
 android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/behavior/DependencyGravity.kt,SHARED.UI
 android-components/components/ui/widgets/src/main/java/mozilla/components/ui/widgets/behavior/EngineViewClippingBehavior.kt,SHARED.UI
@@ -1864,7 +1868,7 @@ fenix/app/src/main/java/org/mozilla/fenix/bindings/FindInPageBinding.kt,SHARED.A
 fenix/app/src/main/java/org/mozilla/fenix/bindings/HomepageTabBinding.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/bindings/NormalTabToolbarMenuHighlightBinding.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/bindings/PendingExtensionUpdateBinding.kt,SHARED.ARCH
-fenix/app/src/main/java/org/mozilla/fenix/bindings/SummarizeToolbarCFRBinding.kt,SHARED.ARCH
+fenix/app/src/main/java/org/mozilla/fenix/bindings/SummarizeToolbarCfrBinding.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarkFragment.kt,LIB.BMK
 fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarkItem.kt,LIB.BMK
 fenix/app/src/main/java/org/mozilla/fenix/bookmarks/BookmarkMenuItemProvider.kt,LIB.BMK
@@ -1982,6 +1986,7 @@ fenix/app/src/main/java/org/mozilla/fenix/components/LogMiddleware.kt,SHARED.ARC
 fenix/app/src/main/java/org/mozilla/fenix/components/MetricsServiceHelper.kt,SHARED.TELEMETRY
 fenix/app/src/main/java/org/mozilla/fenix/components/NimbusComponents.kt,SHARED.EXPERIMENTS
 fenix/app/src/main/java/org/mozilla/fenix/components/NotificationManager.kt,ENG.NOTIF
+fenix/app/src/main/java/org/mozilla/fenix/components/PairingLinkEntrypoint.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/components/PerformanceComponent.kt,SHARED.TELEMETRY
 fenix/app/src/main/java/org/mozilla/fenix/components/PermissionStorage.kt,PROT.PERM
 fenix/app/src/main/java/org/mozilla/fenix/components/PlayStoreReviewPromptController.kt,ENG.SURV
@@ -2182,7 +2187,6 @@ fenix/app/src/main/java/org/mozilla/fenix/compose/Banner.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/BetaLabel.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ClickableSubstringLink.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/DismissibleItemBackground.kt,SHARED.UI
-fenix/app/src/main/java/org/mozilla/fenix/compose/Favicon.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/HorizontalFadingEdgeBox.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/Image.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ImagesPlaceholder.kt,SHARED.UI
@@ -2199,7 +2203,6 @@ fenix/app/src/main/java/org/mozilla/fenix/compose/core/Action.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/ext/LazyListState.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/home/HomeSectionHeader.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/list/ExpandableListHeader.kt,SHARED.UI
-fenix/app/src/main/java/org/mozilla/fenix/compose/list/ListItem.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/navigation/BottomSheetScene.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/settings/SettingsSectionHeader.kt,SHARED.UI
 fenix/app/src/main/java/org/mozilla/fenix/compose/snackbar/Snackbar.kt,SHARED.UI
@@ -2413,7 +2416,7 @@ fenix/app/src/main/java/org/mozilla/fenix/home/intent/SpeechProcessingIntentProc
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/StartSearchIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/home/interactor/HomepageInteractor.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/logo/TrackingProtectionController.kt,HOME.SET
-fenix/app/src/main/java/org/mozilla/fenix/home/mars/MARSUseCases.kt,HOME.SC
+fenix/app/src/main/java/org/mozilla/fenix/home/mars/MarsUseCases.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/middleware/HomeTelemetryMiddleware.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/pocket/ContentRecommendationsFeatureHelper.kt,HOME.STORY
 fenix/app/src/main/java/org/mozilla/fenix/home/pocket/PocketImpression.kt,HOME.STORY
@@ -2512,10 +2515,10 @@ fenix/app/src/main/java/org/mozilla/fenix/home/topsites/store/ShortcutsAction.kt
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/store/ShortcutsState.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/store/ShortcutsStore.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutBottomSheet.kt,HOME.SC
-fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutDialog.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/HomepageCard.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt,HOME.SC
+fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/ShortcutDialog.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/Shortcuts.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/ShortcutsScreen.kt,HOME.SC
 fenix/app/src/main/java/org/mozilla/fenix/home/topsites/utils/Utils.kt,HOME.SC
@@ -2610,10 +2613,10 @@ fenix/app/src/main/java/org/mozilla/fenix/messaging/MessageNotificationWorker.kt
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MessagingFeature.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MessagingState.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MicrosurveyMessageController.kt,ENG.CFR
+fenix/app/src/main/java/org/mozilla/fenix/messaging/NoOpMessageController.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/QAMessageNotificationWorkerReceiver.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/state/MessagingMiddleware.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/state/MessagingReducer.kt,ENG.CFR
-fenix/app/src/main/java/org/mozilla/fenix/microsurvey/MicrosurveyState.kt,ENG.SURV
 fenix/app/src/main/java/org/mozilla/fenix/microsurvey/ui/MicrosurveyBottomSheet.kt,ENG.SURV
 fenix/app/src/main/java/org/mozilla/fenix/microsurvey/ui/MicrosurveyBottomSheetFragment.kt,ENG.SURV
 fenix/app/src/main/java/org/mozilla/fenix/microsurvey/ui/MicrosurveyCompleted.kt,ENG.SURV
@@ -2630,7 +2633,7 @@ fenix/app/src/main/java/org/mozilla/fenix/nimbus/NimbusBranchesStore.kt,SHARED.E
 fenix/app/src/main/java/org/mozilla/fenix/nimbus/NimbusExperimentsFragment.kt,SHARED.EXPERIMENTS
 fenix/app/src/main/java/org/mozilla/fenix/nimbus/controller/NimbusBranchesController.kt,SHARED.EXPERIMENTS
 fenix/app/src/main/java/org/mozilla/fenix/nimbus/ext/NimbusApi.kt,SHARED.EXPERIMENTS
-fenix/app/src/main/java/org/mozilla/fenix/nimbus/view/NimbusBranchesView.kt,SHARED.EXPERIMENTS
+fenix/app/src/main/java/org/mozilla/fenix/nimbus/view/NimbusBranchesScreen.kt,SHARED.EXPERIMENTS
 fenix/app/src/main/java/org/mozilla/fenix/nimbus/view/NimbusExperiments.kt,SHARED.EXPERIMENTS
 fenix/app/src/main/java/org/mozilla/fenix/onboarding/DefaultBrowserPromptManager.kt,ENG.ONB
 fenix/app/src/main/java/org/mozilla/fenix/onboarding/DefaultOnboardingTermsOfServiceEventHandler.kt,ENG.ONB
@@ -2763,7 +2766,6 @@ fenix/app/src/main/java/org/mozilla/fenix/settings/DefaultBrowserPreference.kt,O
 fenix/app/src/main/java/org/mozilla/fenix/settings/DropDownListPreference.kt,SET.FRAME
 fenix/app/src/main/java/org/mozilla/fenix/settings/Extensions.kt,SET.FRAME
 fenix/app/src/main/java/org/mozilla/fenix/settings/FenixSwitchPreference.kt,SET.FRAME
-fenix/app/src/main/java/org/mozilla/fenix/settings/FontSizeSlider.kt,SET.FRAME
 fenix/app/src/main/java/org/mozilla/fenix/settings/HomeSettingsFragment.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/settings/HttpsOnlyFragment.kt,PROT.HTTPS
 fenix/app/src/main/java/org/mozilla/fenix/settings/IPProtectionFragment.kt,PROT.VPN
@@ -3044,9 +3046,9 @@ fenix/app/src/main/java/org/mozilla/fenix/settings/wallpaper/WallpaperSettingsFr
 fenix/app/src/main/java/org/mozilla/fenix/settings/wallpaper/WallpaperSettingsTestTag.kt,HOME.WALL
 fenix/app/src/main/java/org/mozilla/fenix/share/AddNewDeviceFragment.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/PrintItem.kt,OS.SHARE
-fenix/app/src/main/java/org/mozilla/fenix/share/SaveToPDFInteractor.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/SaveToPDFItem.kt,OS.SHARE
-fenix/app/src/main/java/org/mozilla/fenix/share/SaveToPDFMiddleware.kt,OS.SHARE
+fenix/app/src/main/java/org/mozilla/fenix/share/SaveToPdfInteractor.kt,OS.SHARE
+fenix/app/src/main/java/org/mozilla/fenix/share/SaveToPdfMiddleware.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/SentFromFirefoxManager.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/SentFromRepository.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/ShareActionReducer.kt,OS.SHARE
@@ -3063,6 +3065,7 @@ fenix/app/src/main/java/org/mozilla/fenix/share/listadapters/AppShareAdapter.kt,
 fenix/app/src/main/java/org/mozilla/fenix/share/listadapters/ShareTabsAdapter.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/viewholders/AccountDeviceViewHolder.kt,OS.SHARE
 fenix/app/src/main/java/org/mozilla/fenix/share/viewholders/AppViewHolder.kt,OS.SHARE
+fenix/app/src/main/java/org/mozilla/fenix/shortcut/AddToHomeScreenDialog.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/AddToHomeScreenMenuItemProvider.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/CreateShortcutFragment.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/NewTabShortcutIntentProcessor.kt,OS.ASSIST
@@ -3128,12 +3131,12 @@ fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/redux/TabGroupsStripRe
 fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/redux/TabGroupsStripState.kt,TABS.GRP
 fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/redux/TabGroupsStripStore.kt,TABS.GRP
 fenix/app/src/main/java/org/mozilla/fenix/tabgroups/strip/redux/TabGroupsStripTelemetryMiddleware.kt,TABS.GRP
-fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryAdapter.kt,BRW.NAV
 fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryController.kt,BRW.NAV
 fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryDialogFragment.kt,BRW.NAV
 fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryInteractor.kt,BRW.NAV
-fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryView.kt,BRW.NAV
-fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryViewHolder.kt,BRW.NAV
+fenix/app/src/main/java/org/mozilla/fenix/tabhistory/TabHistoryItem.kt,BRW.NAV
+fenix/app/src/main/java/org/mozilla/fenix/tabhistory/fakes/FakeTabHistoryInteractor.kt,BRW.NAV
+fenix/app/src/main/java/org/mozilla/fenix/tabhistory/ui/TabHistory.kt,BRW.NAV
 fenix/app/src/main/java/org/mozilla/fenix/tabstray/InactiveTabsBinding.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/tabstray/PbmLockStatusBinding.kt,PRIV.LOCK
 fenix/app/src/main/java/org/mozilla/fenix/tabstray/SyncedTabsController.kt,ACCT.SEND
@@ -3297,7 +3300,7 @@ fenix/app/src/main/java/org/mozilla/fenix/utils/LinkTextView.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/utils/Locale.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/utils/LocaleUtils.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/utils/NotificationBase.kt,SHARED.ARCH
-fenix/app/src/main/java/org/mozilla/fenix/utils/PersistStoryUTMRequestInterceptor.kt,SHARED.ARCH
+fenix/app/src/main/java/org/mozilla/fenix/utils/PersistStoryUtmRequestInterceptor.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/utils/ScreenMetricsCompat.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/utils/SecretSettingsPrefDefaults.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/utils/Settings.kt,SHARED.ARCH
