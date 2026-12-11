@@ -498,6 +498,7 @@ android-components/components/compose/menu/src/main/java/mozilla/components/comp
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/MoveItemsHandler.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/customize/ResetToDefaultDialog.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/A11yUpdatesAnnouncer.kt,UI.MENU
+android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/AccessibilityFocusTarget.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/Constants.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/CustomizeMenuPreviewData.kt,UI.MENU
 android-components/components/compose/menu/src/main/java/mozilla/components/compose/menu/ui/utils/EditMenuItemsPreviewData.kt,UI.MENU
@@ -760,6 +761,7 @@ android-components/components/feature/awesomebar/src/main/java/mozilla/component
 android-components/components/feature/awesomebar/src/main/java/mozilla/components/feature/awesomebar/provider/SessionSuggestionProvider.kt,SRCH.SUG
 android-components/components/feature/awesomebar/src/main/java/mozilla/components/feature/awesomebar/provider/SportsOnlineSuggestionProvider.kt,SRCH.SUG
 android-components/components/feature/awesomebar/src/main/java/mozilla/components/feature/awesomebar/provider/StocksOnlineSuggestionProvider.kt,SRCH.SUG
+android-components/components/feature/awesomebar/src/main/java/mozilla/components/feature/awesomebar/provider/TopSitesSuggestionProvider.kt,SRCH.SUG
 android-components/components/feature/awesomebar/src/main/java/mozilla/components/feature/awesomebar/provider/TrendingSearchProvider.kt,SRCH.SUG
 android-components/components/feature/containers/src/main/java/mozilla/components/feature/containers/ContainerMiddleware.kt,EXCLUDED
 android-components/components/feature/containers/src/main/java/mozilla/components/feature/containers/ContainerStorage.kt,EXCLUDED
@@ -2592,10 +2594,11 @@ fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/RecentlyClosedC
 fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/RecentlyClosedFragment.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/RecentlyClosedFragmentInteractor.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/RecentlyClosedFragmentStore.kt,TABS.CLOSED
-fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/RecentlyClosedFragmentView.kt,TABS.CLOSED
+fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/RecentlyClosedInteractor.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/fakes/FakeRecentlyClosedInteractor.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/ui/RecentlyClosedItem.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/ui/RecentlyClosedScreen.kt,TABS.CLOSED
+fenix/app/src/main/java/org/mozilla/fenix/library/recentlyclosed/ui/RecentlyClosedTopAppBar.kt,TABS.CLOSED
 fenix/app/src/main/java/org/mozilla/fenix/lifecycle/PowerSaveModeFeature.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/lifecycle/StoreLifecycleObserver.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/listentopage/FloatingPanel.kt,BRW.READ
@@ -3017,6 +3020,7 @@ fenix/app/src/main/java/org/mozilla/fenix/settings/sitepermissions/SitePermissio
 fenix/app/src/main/java/org/mozilla/fenix/settings/sitepermissions/SitePermissionsManageExceptionsPhoneFeatureFragment.kt,PROT.PERM
 fenix/app/src/main/java/org/mozilla/fenix/settings/sitepermissions/SitePermissionsManagePhoneFeatureFragment.kt,PROT.PERM
 fenix/app/src/main/java/org/mozilla/fenix/settings/sitepermissions/SiteSettingsFragment.kt,PROT.PERM
+fenix/app/src/main/java/org/mozilla/fenix/settings/sitepermissions/ui/SitePermissionsExceptionsScreen.kt,PROT.PERM
 fenix/app/src/main/java/org/mozilla/fenix/settings/studies/CustomViewHolder.kt,PROT.DATA
 fenix/app/src/main/java/org/mozilla/fenix/settings/studies/StudiesAdapter.kt,PROT.DATA
 fenix/app/src/main/java/org/mozilla/fenix/settings/studies/StudiesAdapterDelegate.kt,PROT.DATA
