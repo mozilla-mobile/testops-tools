@@ -979,6 +979,7 @@ firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferActivityHandl
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferAvailability.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferBackgroundActivity.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/PlacesBookmarkImportStorage.swift,APP.UPD
+firefox-ios/Client/Frontend/BrowserDataTransfer/PlacesHistoryImportStorage.swift,APP.UPD
 firefox-ios/Client/Frontend/Components/BaseAlphaStackView.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ContentContainer.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ExpandButtonState.swift,SHARED.UI
@@ -1206,6 +1207,7 @@ firefox-ios/Client/Frontend/Microsurvey/Survey/View/MicrosurveyTableViewCell.swi
 firefox-ios/Client/Frontend/Microsurvey/Survey/View/MicrosurveyViewController.swift,ENG.SURV
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageAdvancedView.swift,BRW.ERR
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageClassifier.swift,BRW.ERR
+firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageCodeMapper.swift,BRW.ERR
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageModel.swift,BRW.ERR
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageType.swift,BRW.ERR
 firefox-ios/Client/Frontend/NativeErrorPage/NativeErrorPageURL.swift,BRW.ERR
