@@ -936,6 +936,7 @@ firefox-ios/Client/Frontend/Browser/Toolbars/Redux/BrowserActionsBuilder.swift,U
 firefox-ios/Client/Frontend/Browser/Toolbars/Redux/LeadingPageActionsBuilder.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/Redux/NavigationActionsBuilder.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/Redux/NavigationBarState.swift,UI.TB
+firefox-ios/Client/Frontend/Browser/Toolbars/Redux/RecentSearchModernAction.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/Redux/ToolbarAction.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/Redux/ToolbarActionConfiguration.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/Redux/ToolbarMiddleware.swift,UI.TB
@@ -980,6 +981,7 @@ firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferAvailability.
 firefox-ios/Client/Frontend/BrowserDataTransfer/BrowserDataTransferBackgroundActivity.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/PlacesBookmarkImportStorage.swift,APP.UPD
 firefox-ios/Client/Frontend/BrowserDataTransfer/PlacesHistoryImportStorage.swift,APP.UPD
+firefox-ios/Client/Frontend/BrowserDataTransfer/ReadingListImportStorage.swift,APP.UPD
 firefox-ios/Client/Frontend/Components/BaseAlphaStackView.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ContentContainer.swift,SHARED.UI
 firefox-ios/Client/Frontend/Components/ExpandButtonState.swift,SHARED.UI

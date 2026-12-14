@@ -621,6 +621,8 @@ android-components/components/concept/file-importer/src/main/java/mozilla/compon
 android-components/components/concept/file-importer/src/main/java/mozilla/components/concept/fileimporter/FileImporterError.kt,SHARED.ARCH
 android-components/components/concept/file-parser/src/main/java/mozilla/components/concept/fileparser/FileParser.kt,SHARED.ARCH
 android-components/components/concept/file-parser/src/main/java/mozilla/components/concept/fileparser/FileParserError.kt,SHARED.ARCH
+android-components/components/concept/firefox-accounts/src/main/java/mozilla/components/concept/fxa/FxaScope.kt,SHARED.ARCH
+android-components/components/concept/firefox-accounts/src/main/java/mozilla/components/concept/fxa/FxaService.kt,SHARED.ARCH
 android-components/components/concept/integrity/src/main/java/mozilla/components/concept/integrity/IntegrityClient.kt,SHARED.ARCH
 android-components/components/concept/integrity/src/main/java/mozilla/components/concept/integrity/RequestHashProvider.kt,SHARED.ARCH
 android-components/components/concept/llm/src/main/java/mozilla/components/concept/llm/Llm.kt,SHARED.ARCH
@@ -1443,8 +1445,6 @@ android-components/components/service/firefox-accounts/src/main/java/mozilla/com
 android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/FirefoxAccount.kt,ACCT.SIGN
 android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/FxaDeviceConstellation.kt,ACCT.SIGN
 android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/FxaDeviceSettingsCache.kt,ACCT.SIGN
-android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/FxaScope.kt,ACCT.SIGN
-android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/FxaService.kt,ACCT.SIGN
 android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/SyncFacts.kt,ACCT.SIGN
 android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/Types.kt,ACCT.SIGN
 android-components/components/service/firefox-accounts/src/main/java/mozilla/components/service/fxa/Utils.kt,ACCT.SIGN
@@ -2007,6 +2007,7 @@ fenix/app/src/main/java/org/mozilla/fenix/components/TabCollectionStorage.kt,TAB
 fenix/app/src/main/java/org/mozilla/fenix/components/TrackingProtectionPolicyFactory.kt,PROT.ETP
 fenix/app/src/main/java/org/mozilla/fenix/components/UseCases.kt,SHARED.ARCH
 fenix/app/src/main/java/org/mozilla/fenix/components/VoiceSearchFeature.kt,SRCH.VIS
+fenix/app/src/main/java/org/mozilla/fenix/components/accounts/AutomotiveSignInGate.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/components/accounts/EntrypointTrackingAuthFeature.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/components/accounts/FenixFxAEntryPoint.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/components/accounts/FxaPairingLink.kt,ACCT.SIGN
@@ -2472,7 +2473,10 @@ fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/MatchStatusBadge.kt,HOM
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/ScorePill.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/Scoreboard.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportWidgetMenu.kt,HOME.SET
+fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsCard.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsCardPager.kt,HOME.SET
+fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsOffboardingCard.kt,HOME.SET
+fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsOnboardingCard.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsWidget.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsWidgetErrorCard.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/ui/SportsWidgetHeader.kt,HOME.SET
