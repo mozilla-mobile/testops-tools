@@ -81,6 +81,7 @@ BrowserKit/Sources/Common/Theming/Themeable.swift,SET.THEME
 BrowserKit/Sources/Common/Theming/ThemeableView+Debug.swift,SET.THEME
 BrowserKit/Sources/Common/Theming/ThemeableView.swift,SET.THEME
 BrowserKit/Sources/Common/Theming/WidgetKitThemeManager.swift,SET.THEME
+BrowserKit/Sources/Common/Utilities/AppContainerFileHelper.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/AppInfo.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/Bytes.swift,SHARED.ARCH
 BrowserKit/Sources/Common/Utilities/ContentDisposition.swift,SHARED.ARCH
