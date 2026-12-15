@@ -3,7 +3,7 @@
 
 # Firefox Mobile feature taxonomy
 
-17 areas (L1) and 80 features (L2), shared by iOS and Android. Code, TestRail cases and bugs
+18 areas (L1) and 81 features (L2), shared by iOS and Android. Code, TestRail cases and bugs
 are attributed to the L2 ID; L1 is the first part of the ID. An L1 ID alone (e.g. `CRED`) is allowed for code
 that serves the whole area. ✓ means that platform's feature map assigns code to the feature; — means no code
 is mapped to it there (yet).
@@ -29,6 +29,7 @@ is mapped to it there (yet).
 | `AI` | [AI features](#ai-ai-features) | 4 |
 | `EXT` | [Add-ons & extensions](#ext-add-ons--extensions) | 1 |
 | `APP` | [App lifecycle & data](#app-app-lifecycle--data) | 5 |
+| `ENT` | [Enterprise](#ent-enterprise) | 1 |
 
 ## BRW: Browsing & page content
 
@@ -194,6 +195,12 @@ is mapped to it there (yet).
 | `APP.SESS` | Session restore & data loss | ✓ | ✓ |
 | `APP.CRASH` | Crash reporting | ✓ | ✓ |
 | `APP.SVC` | Background services & storage | ✓ | ✓ |
+
+## ENT: Enterprise
+
+| L2 ID | Feature | iOS | Android |
+|---|---|:-:|:-:|
+| `ENT.SSO` | Enterprise SSO & managed sign-in | — | ✓ |
 
 ## Not product features
 

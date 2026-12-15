@@ -250,6 +250,9 @@ features:
   - id: APP.SVC
     area: "App lifecycle & data"
     name: "Background services & storage"
+  - id: ENT.SSO
+    area: "Enterprise"
+    name: "Enterprise SSO & managed sign-in"
 
 # Code that serves many features. Attribute here rather than forcing it into one feature.
 shared:
