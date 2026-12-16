@@ -71,6 +71,7 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 14px; }
 .toolbar input[type=search] { padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px;
   background: var(--surface-1); color: var(--text-primary); width: 240px; font: inherit; }
+.seg[hidden] { display: none; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .seg button { border: 0; background: var(--surface-1); color: var(--text-secondary); padding: 6px 12px; font: inherit; cursor: pointer; }
 .seg button[aria-pressed=true] { background: var(--head); color: var(--head-text); }
@@ -272,7 +273,8 @@ details.area > .inner { padding: 0 8px 2px 22px; }
         <a href="https://github.com/mozilla-mobile/testops-tools/blob/main/mobile-feature-taxonomy/ios/feature-map.yml">feature map</a>.
         Area rows include code attributed to the area alone; the "All" row is feature code only (shared code such as the browser
         shell is left out). Coverage says the code ran during a test, not that a test checks it: read it next to the escaped bugs.
-        Known gap: xccov sometimes leaves out Swift packages it attributes to another binary (currently QuickAnswersKit and
+        Android: a JaCoCo report from a Taskcluster run of the Fenix unit tests (prototype, see the Android tab).
+        Known gap (iOS): xccov sometimes leaves out Swift packages it attributes to another binary (currently QuickAnswersKit and
         VPNKit), so features built on them, such as Quick answers and VPN, only count their app code for now.
         Click a percentage to see the feature's files in the <i>unit test coverage</i> tab of that platform.
         Android is a prototype from a local Fenix run (see that tab). <span id="cov-totals"></span></li>
@@ -333,10 +335,10 @@ details.area > .inner { padding: 0 8px 2px 22px; }
           testing is for the team to judge.</li>
         <li data-plat="ios">Files come from the same xccov report as the overview, so the same known gap applies: Swift packages xccov
           leaves out aren't listed. Shared code, excluded code and files not in the feature map are at the end.</li>
-        <li data-plat="android"><b>Android is a prototype.</b> Files come from the JaCoCo <code>report.xml</code> of a local run of
-          <code>./mach gradle -Pcoverage :fenix:createDebugUnitTestCoverageReport</code> on Fenix only (not android-components yet).
-          Tests that fail on that machine are ignored, so their code counts as not covered and the numbers are a little low.
-          Generated code (such as GleanMetrics) is left out. Shared code, excluded code and files not in the feature map are at the end.</li>
+        <li data-plat="android"><b>Android is a prototype.</b> Files come from the JaCoCo <code>report.xml</code> of one try run of the
+          <code>fenix-debug-coverage</code> Taskcluster task (Fenix only, not android-components yet), not from a weekly run, so it
+          doesn't refresh by itself yet. Generated code (such as GleanMetrics) is left out. Shared code, excluded code and files not
+          in the feature map are at the end.</li>
         <li data-plat="ios"><b>Change since the last run</b> — the earlier runs of the workflow on the same branch are attributed with
           today's feature map, so ▲ / ▼ is a change in the tests or the code, not an edit of the map. A run where xccov
           leaves out a package it had included before (see the known gap) also moves the numbers.</li>
@@ -345,14 +347,19 @@ details.area > .inner { padding: 0 8px 2px 22px; }
   </div>
     <div id="cjacoco" hidden>
       <div class="notes" style="margin-top:0">
-        <p>The standard JaCoCo HTML report of the same run, for devs: open a package, then a class, then a source file to see which
+        <p>The standard JaCoCo report of the same run, for devs: open a package, then a class, then a source file to see which
           lines unit tests run (green) and which they don't (red). It includes generated code (GleanMetrics, safe-args…) that the
-          by-feature view leaves out. <a id="cjlink" href="jacoco/fenix/index.html" target="_blank" rel="noopener">Open full page ›</a></p>
+          by-feature view leaves out.</p>
+        <p id="cjci" hidden>The run is a Taskcluster task, so the report is a CI artifact:
+          <a id="cjhtml" href="#" target="_blank" rel="noopener">download the HTML report (jacoco-html.tar.gz)</a>, extract it and open
+          <code>html/index.html</code>. The raw data is the <a id="cjxml" href="#" target="_blank" rel="noopener">JaCoCo XML</a>
+          (about 23 MB). <span class="muted">Try artifacts expire after about a month.</span></p>
+        <p id="cjlocal" hidden><a id="cjlink" href="jacoco/fenix/index.html" target="_blank" rel="noopener">Open full page ›</a></p>
         <p class="muted" id="cjmiss" hidden>This copy of the dashboard doesn't include the JaCoCo reports. Make them with
           <code>./mach gradle -Pcoverage :fenix:createDebugUnitTestCoverageReport</code> and copy the report folder to
           <code>site/jacoco/fenix/</code>.</p>
       </div>
-      <iframe class="jacoco" id="cjframe" title="Fenix JaCoCo unit-test coverage report" loading="lazy"></iframe>
+      <iframe class="jacoco" id="cjframe" title="Fenix JaCoCo unit-test coverage report" loading="lazy" hidden></iframe>
     </div>
   </section>
 
@@ -642,7 +649,8 @@ const CODE = {ios: "https://github.com/mozilla-mobile/firefox-ios/blob/", androi
 const CODE_PREFIX = {ios: "", android: "mobile/android/"};   // the Android map's paths are relative to mobile/android
 let CP = "ios";   // the platform the coverage tab shows
 let CSUB = "feature";   // Android only: "feature" (the tables) or "jacoco" (the raw reports, for devs)
-const srcLabel = b => b.url ? `Bitrise #${b.number}` : "local Gradle run";
+const srcLabel = b => b.stack === "Taskcluster" ? `Taskcluster ${String(b.number).slice(0, 8)}…` :
+  b.url ? `Bitrise #${b.number}` : "local Gradle run";
 let CF = {...CDEFAULT}, CSECTIONS = [], copen = null;   // copen: null = open what the filters point at; true/false = all
 const covOf = p => (COV && COV.platforms[p] && COV.platforms[p].by_file) ? COV.platforms[p] : null;
 const covCur = () => covOf(CP);   // the platform shown in the coverage tab
@@ -794,13 +802,18 @@ function renderCov() {
   document.getElementById("cfeature").hidden = dev;
   document.getElementById("cjacoco").hidden = !dev;
   if (dev) {
-    const f = document.getElementById("cjframe");
-    if (!f.getAttribute("src")) {
+    const f = document.getElementById("cjframe"), bu = (covCur() || {build: {}}).build.url || "";
+    const ci = /\/public\/reports\/jacoco\/jacocoDebugTestReport\.xml$/.test(bu);
+    document.getElementById("cjci").hidden = !ci;
+    if (ci) {   // a CI run: the reports are artifacts of that task, not part of this site
+      document.getElementById("cjxml").href = bu;
+      document.getElementById("cjhtml").href = bu.replace("/jacoco/jacocoDebugTestReport.xml", "/jacoco-html.tar.gz");
+    } else if (!f.getAttribute("src")) {
       fetch("jacoco/fenix/index.html", {method: "HEAD"}).then(r => {
-        if (!r.ok) throw new Error(r.status);
-        f.src = "jacoco/fenix/index.html";
-      }).catch(() => { document.getElementById("cjmiss").hidden = false; f.hidden = true;
-                       document.getElementById("cjlink").hidden = true; });
+        if (!r.ok || !(r.headers.get("content-type") || "").includes("html")) throw new Error(r.status);
+        f.src = "jacoco/fenix/index.html"; f.hidden = false;
+        document.getElementById("cjlocal").hidden = false;
+      }).catch(() => { document.getElementById("cjmiss").hidden = false; });
     }
     return;
   }
@@ -1121,7 +1134,7 @@ function describe(status) {
     const c = COV.platforms[p], b = c.build, t = c.totals.features, s = c.totals.shared;
     const pct = x => x.executable ? `${(100 * x.covered / x.executable).toFixed(1)}%` : "—";
     return `${name}: ${pct(t)} of ${plural(t.executable, "feature line")}, ${pct(s)} of shared code · ` +
-      (b.url ? `<a href="${esc(b.url)}">Bitrise #${esc(b.number)}</a>` : "local Gradle run") +
+      (b.url ? `<a href="${esc(b.url)}">${esc(srcLabel(b))}</a>` : esc(srcLabel(b))) +
       ` (${esc(b.branch)}, ${esc(b.stack || "")}, ${esc(b.finished_at.slice(0, 10))})` +
       (c.unmapped.length ? ` · ${plural(c.unmapped.length, "file")} not in the feature map yet` : "") +
       ((c.ambiguous || []).length ? ` · ${plural(c.ambiguous.length, "file")} where two map rules tie` : "");
