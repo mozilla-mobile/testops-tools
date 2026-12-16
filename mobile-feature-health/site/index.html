@@ -188,6 +188,10 @@ details.area > summary .sname { font-weight: 700; }
 details.area > summary:hover .sname { text-decoration: underline; }
 details.area > summary .muted { color: var(--text-muted); font-size: 13px; }
 details.area > .inner { padding: 0 8px 2px 22px; }
+#feat-body h2 { font-size: 16px; margin: 22px 0 8px; scroll-margin-top: 12px; }
+#feat-body table.ft { width: 100%; }
+#feat-body .c, #feat-body th.c { text-align: center; width: 90px; }
+#feat-body td:first-child { width: 150px; white-space: nowrap; }
 .notes { max-width: 1100px; color: var(--text-secondary); font-size: 13px; margin-top: 22px; }
 .notes h2 { font-size: 15px; color: var(--text-primary); margin: 18px 0 6px; }
 .notes li { margin: 3px 0; }
@@ -202,6 +206,7 @@ details.area > .inner { padding: 0 8px 2px 22px; }
     <button role="tab" id="t-cov" aria-controls="tab-cov" aria-selected="false">iOS unit test coverage<span class="n" id="t-cov-n"></span></button>
     <button role="tab" id="t-covA" aria-controls="tab-cov" aria-selected="false">Android unit test coverage<span class="n" id="t-covA-n"></span></button>
     <button role="tab" id="t-bugs" aria-controls="tab-bugs" aria-selected="false">Escaped bugs<span class="n" id="t-bugs-n"></span></button>
+    <button role="tab" id="t-feat" aria-controls="tab-feat" aria-selected="false">Feature definitions</button>
   </nav>
   <div class="about">
     <h2>About</h2>
@@ -360,6 +365,11 @@ details.area > .inner { padding: 0 8px 2px 22px; }
       </div>
       <iframe class="jacoco" id="cjframe" title="Fenix JaCoCo unit-test coverage report" loading="lazy" hidden></iframe>
     </div>
+  </section>
+
+  <section id="tab-feat" role="tabpanel" aria-labelledby="t-feat" hidden>
+    <p class="muted" id="feat-intro"></p>
+    <div id="feat-body"></div>
   </section>
 
   <section id="tab-bugs" role="tabpanel" aria-labelledby="t-bugs" hidden>
@@ -1050,7 +1060,7 @@ function openBugs(sel) {   // from an overview cell
   window.scrollTo(0, 0);
 }
 
-const TABS = ["overview", "cov", "bugs"];
+const TABS = ["overview", "cov", "bugs", "feat"];
 function showTab(k) {
   TABS.forEach(t => {
     document.getElementById("tab-" + t).hidden = t !== k;
@@ -1061,6 +1071,39 @@ function showTab(k) {
   document.getElementById("intro").hidden = k !== "overview";   // the overview's description; the other tabs explain themselves
   if (k === "bugs" && BUGS) renderBugs();
   if (k === "cov") renderCov();
+  if (k === "feat") renderFeatures();
+}
+
+// The taxonomy as FEATURES.md shows it: one table per area, then the shared buckets and the cross-cutting axes.
+function renderFeatures() {
+  const body = document.getElementById("feat-body");
+  if (body.dataset.done || !FEATURES) return;
+  body.dataset.done = "1";
+  const l2 = FEATURES.features.filter(f => f.type === "l2"), areas = FEATURES.features.filter(f => f.type === "l1");
+  const mark = (f, p) => !f.platforms ? "" : f.platforms[p] ? '<span title="Code of this feature is mapped on this platform">✓</span>' :
+    '<span class="muted" title="No code mapped to this feature on this platform (yet)">—</span>';
+  document.getElementById("feat-intro").innerHTML =
+    `${areas.length} areas (L1) and ${l2.length} features (L2), shared by iOS and Android. Code, TestRail cases and bugs are ` +
+    `attributed to the L2 ID. ✓ means that platform's feature map assigns code to the feature; — means no code is mapped to it ` +
+    `there (yet). Same content as <a href="https://github.com/mozilla-mobile/testops-tools/blob/main/mobile-feature-taxonomy/FEATURES.md">FEATURES.md</a>.`;
+  const table = (head, rows) => `<div class="card"><table class="ft"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const toc = `<p class="muted">${areas.map(a => `<a href="#feat-${esc(a.id)}"><code>${esc(a.id)}</code></a> ${esc(a.name)}`).join(" · ")}</p>`;
+  const per = areas.map(a => {
+    const fs = l2.filter(f => f.l1 === a.id);
+    return `<h2 id="feat-${esc(a.id)}">${esc(a.id)}: ${esc(a.name)} <span class="muted">· ${plural(fs.length, "feature")}</span></h2>` +
+      table('<th>L2 ID</th><th>Feature</th><th class="c">iOS</th><th class="c">Android</th>',
+        fs.map(f => `<tr><td><code>${esc(f.id)}</code></td><td>${esc(f.name)}</td><td class="c">${mark(f, "ios")}</td>` +
+          `<td class="c">${mark(f, "android")}</td></tr>`).join(""));
+  }).join("");
+  const idTable = (items, head) => table(`<th>ID</th><th>${head}</th>`,
+    items.map(x => `<tr><td><code>${esc(x.id)}</code></td><td>${esc(x.name)}</td></tr>`).join(""));
+  const extra = (FEATURES.shared || []).length ?
+    `<h2>Not product features</h2><p class="muted">Code that serves many features goes to a shared bucket, reported separately so it stays visible. Code that isn't counted at all is excluded.</p>` +
+      idTable([...FEATURES.shared, ...(FEATURES.excluded || [])], "Covers") : "";
+  const cross = (FEATURES.crosscutting || []).length ?
+    `<h2>Cross-cutting axes</h2><p class="muted">Bugs and tests that concern the whole app along one axis and can't be attributed to a feature. Anything that hits a feature goes to that feature instead. Not used for code.</p>` +
+      idTable(FEATURES.crosscutting, "Axis") : "";
+  body.innerHTML = toc + per + extra + cross;
 }
 function route() {
   const h = location.hash;
@@ -1076,6 +1119,8 @@ function route() {
     showTab("cov");
     return;
   }
+  if (h === "#features") { showTab("feat"); return; }
+  if (h.startsWith("#feat-")) { showTab("feat"); document.getElementById(h.slice(1))?.scrollIntoView(); return; }
   if (!h.startsWith("#bugs") || !BUGS) { showTab("overview"); return; }
   BF = {...BDEFAULT};
   const old = decodeURIComponent(h).match(/^#bugs=(ios|android):(.+)$/);   // older links: #bugs=android:BRW.NAV
@@ -1086,6 +1131,7 @@ function route() {
 
 function wireTabs() {
   document.getElementById("t-overview").onclick = () => { history.pushState(null, "", "#"); showTab("overview"); };
+  document.getElementById("t-feat").onclick = () => { history.pushState(null, "", "#features"); showTab("feat"); };
   window.addEventListener("popstate", route);
 }
 

@@ -49,13 +49,15 @@ SOURCES = {"testrail": collect_testrail, "bugs": collect_bugs, "coverage": colle
 
 
 def feature_rows():
-    """{"features": [{"type": "l1"|"l2", ...}], "crosscutting", "shared", "excluded": [{"id", "name"}]} in
+    """{"features": [{"type": "l1"|"l2", ...; an L2 has "platforms": {"ios": bool, "android": bool}: does the platform's map assign code to it}], "crosscutting", "shared", "excluded": [{"id", "name"}]} in
     features.yml order."""
     data = taxonomy.load()
+    mapped = taxonomy.all_mapped()   # platform -> IDs the platform's feature map assigns code to
     rows = []
     for l1, area, features in taxonomy.areas(data):
         rows.append({"type": "l1", "id": l1, "name": area})
-        rows += [{"type": "l2", "id": f["id"], "l1": l1, "name": f["name"]} for f in features]
+        rows += [{"type": "l2", "id": f["id"], "l1": l1, "name": f["name"],
+                  "platforms": {p: f["id"] in mapped[p] for p in taxonomy.PLATFORMS}} for f in features]
     named = lambda key: [{"id": x["id"], "name": x["name"]} for x in data.get(key, [])]
     return {"features": rows, "crosscutting": named("crosscutting"), "shared": named("shared"),
             "excluded": named("excluded")}

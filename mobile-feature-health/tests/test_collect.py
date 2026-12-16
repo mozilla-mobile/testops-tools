@@ -48,7 +48,10 @@ class CollectTest(unittest.TestCase):
     def test_features_file(self):
         rows = collect.feature_rows()
         self.assertEqual(rows["features"][0], {"type": "l1", "id": "BRW", "name": "Browsing & page content"})
-        self.assertIn({"type": "l2", "id": "LIB.BMK", "l1": "LIB", "name": "Bookmarks"}, rows["features"])
+        bmk = next(f for f in rows["features"] if f["id"] == "LIB.BMK")
+        self.assertEqual((bmk["type"], bmk["l1"], bmk["name"]), ("l2", "LIB", "Bookmarks"))
+        self.assertEqual(set(bmk["platforms"]), {"ios", "android"})   # does the platform's map assign code to it
+        self.assertTrue(all(isinstance(v, bool) for v in bmk["platforms"].values()))
         self.assertIn("X.PERF", [x["id"] for x in rows["crosscutting"]])
         self.assertIn("SHARED.SHELL", [x["id"] for x in rows["shared"]])
         self.assertEqual([x["id"] for x in rows["excluded"]], ["EXCLUDED"])
