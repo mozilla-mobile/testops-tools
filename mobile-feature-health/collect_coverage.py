@@ -180,7 +180,27 @@ def build(cache_dir=None, branch=None):
             with open(cache, "w") as f:
                 json.dump({"runs": [{"report": r, "build": b} for r, b in runs]}, f)
     (report, build_meta), previous = runs[0], runs[1:]
-    return collect(report, build_meta, FeatureMap("ios", None), previous)
+    out = collect(report, build_meta, FeatureMap("ios", None), previous)
+    add_android(out)
+    return out
+
+
+def add_android(out):
+    """Android (Fenix): a JaCoCo report.xml from CI, when ANDROID_COVERAGE_REPORT_URL points to one (PROTOTYPE: the
+    URL of a Taskcluster artifact of the fenix-debug-coverage task; see android_coverage_prototype.py). A failure
+    here is reported but doesn't lose the iOS coverage. ANDROID_FIREFOX_REPO: a (sparse) checkout of mozilla-firefox/firefox
+    with mobile/android/fenix/app/src/main, to tell source files from generated code (without it the number is wrong)."""
+    url = os.environ.get("ANDROID_COVERAGE_REPORT_URL")
+    if not url:
+        return
+    try:
+        import android_coverage_prototype
+        task = url.split("/")[3] if url.count("/") > 3 else ""
+        out["platforms"]["android"] = android_coverage_prototype.entry_from_url(
+            url, number=task, note="try run of fenix-debug-coverage (Tcov), demo data",
+            repo=os.environ.get("ANDROID_FIREFOX_REPO") or None)
+    except Exception as e:   # noqa: BLE001
+        print(f"   android coverage skipped: {type(e).__name__}: {e}", file=sys.stderr)
 
 
 def summary(out):
@@ -189,7 +209,8 @@ def summary(out):
     for p, c in out["platforms"].items():
         t, b = c["totals"]["features"], c["build"]
         pct = 100 * t["covered"] / t["executable"] if t["executable"] else 0
-        lines.append(f"{p}: {pct:.1f}% of {t['executable']:,} feature lines, Bitrise #{b['number']} ({b['branch']}, "
+        src = f"Bitrise #{b['number']}" if p == "ios" else b.get("stack", "")
+        lines.append(f"{p}: {pct:.1f}% of {t['executable']:,} feature lines, {src} ({b['branch']}, "
                      f"{b['finished_at'][:10]}), {c['files']} files, {len(c['unmapped'])} unmapped, "
                      f"{len(c['ambiguous'])} ambiguous, {len(c.get('history', []))} runs in the trend")
     return lines
