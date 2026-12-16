@@ -8,7 +8,7 @@
 | MediumPhone.arm | Medium Phone, 6.4in/16cm (Arm) | 34 | High |
 | MediumPhone.arm | Medium Phone, 6.4in/16cm (Arm) | 35 | High |
 | MediumPhone.arm | Medium Phone, 6.4in/16cm (Arm) | 36 | High |
-| OP4F39L1 | CPH2195 | 33 | Medium |
+| OP4F39L1 | CPH2195 | 33 | Low |
 | OP535DL1 | OnePlus Nord CE 2 Lite 5G | 34 | None |
 | OP5552L1 | OnePlus 10T 5G | 34 | Low |
 | OP573DL1 | A79 5G | 34 | High |
@@ -124,7 +124,7 @@
 | e2s | Galaxy S24+ | 36 | Low |
 | e2sksx | Galaxy S24+ | 36 | Low |
 | e3q | Galaxy S24 Ultra | 34 | Low |
-| e3q | Galaxy S24 Ultra | 36 | Medium |
+| e3q | Galaxy S24 Ultra | 36 | Low |
 | e3qcsx | Galaxy S24 Ultra | 36 | Low |
 | e3qksx | Galaxy S24 Ultra | 36 | Low |
 | e3qzhx | Galaxy S24 Ultra | 36 | Low |
@@ -201,7 +201,7 @@
 | q5q | Galaxy Z Fold5 | 34 | Medium |
 | q5qksx | Galaxy Z Fold5 | 36 | Medium |
 | q6q | Galaxy Z Fold6 | 34 | Medium |
-| q6qksx | Galaxy Z Fold6 | 36 | Medium |
+| q6qksx | Galaxy Z Fold6 | 36 | Low |
 | q6qsqw | Galaxy Z Fold6 | 36 | Low |
 | q7mq | Galaxy Z TriFold | 36 | Medium |
 | r0q | Galaxy S22 | 34 | Medium |
