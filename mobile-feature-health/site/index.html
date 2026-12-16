@@ -350,10 +350,9 @@ details.area > .inner { padding: 0 8px 2px 22px; }
         <p>The standard JaCoCo report of the same run, for devs: open a package, then a class, then a source file to see which
           lines unit tests run (green) and which they don't (red). It includes generated code (GleanMetrics, safe-args…) that the
           by-feature view leaves out.</p>
-        <p id="cjci" hidden>The run is a Taskcluster task, so the report is a CI artifact:
-          <a id="cjhtml" href="#" target="_blank" rel="noopener">download the HTML report (jacoco-html.tar.gz)</a>, extract it and open
-          <code>html/index.html</code>. The raw data is the <a id="cjxml" href="#" target="_blank" rel="noopener">JaCoCo XML</a>
-          (about 23 MB). <span class="muted">Try artifacts expire after about a month.</span></p>
+        <p id="cjci" class="muted" hidden>From a Taskcluster run: <a id="cjhtml" href="#" target="_blank" rel="noopener">download the HTML report
+          (jacoco-html.tar.gz)</a> or the <a id="cjxml" href="#" target="_blank" rel="noopener">JaCoCo XML</a> (about 23 MB).
+          Try artifacts expire after about a month.</p>
         <p id="cjlocal" hidden><a id="cjlink" href="jacoco/fenix/index.html" target="_blank" rel="noopener">Open full page ›</a></p>
         <p class="muted" id="cjmiss" hidden>This copy of the dashboard doesn't include the JaCoCo reports. Make them with
           <code>./mach gradle -Pcoverage :fenix:createDebugUnitTestCoverageReport</code> and copy the report folder to
@@ -805,15 +804,16 @@ function renderCov() {
     const f = document.getElementById("cjframe"), bu = (covCur() || {build: {}}).build.url || "";
     const ci = /\/public\/reports\/jacoco\/jacocoDebugTestReport\.xml$/.test(bu);
     document.getElementById("cjci").hidden = !ci;
-    if (ci) {   // a CI run: the reports are artifacts of that task, not part of this site
+    if (ci) {   // a CI run: the report also stays available as artifacts of that task
       document.getElementById("cjxml").href = bu;
       document.getElementById("cjhtml").href = bu.replace("/jacoco/jacocoDebugTestReport.xml", "/jacoco-html.tar.gz");
-    } else if (!f.getAttribute("src")) {
+    }
+    if (!f.getAttribute("src")) {
       fetch("jacoco/fenix/index.html", {method: "HEAD"}).then(r => {
         if (!r.ok || !(r.headers.get("content-type") || "").includes("html")) throw new Error(r.status);
         f.src = "jacoco/fenix/index.html"; f.hidden = false;
         document.getElementById("cjlocal").hidden = false;
-      }).catch(() => { document.getElementById("cjmiss").hidden = false; });
+      }).catch(() => { document.getElementById("cjmiss").hidden = ci; });
     }
     return;
   }
