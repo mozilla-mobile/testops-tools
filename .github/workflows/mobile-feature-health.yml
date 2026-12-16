@@ -162,6 +162,19 @@ jobs:
           ANDROID_FIREFOX_REPO: ${{ github.workspace }}/firefox
         run: python mobile-feature-health/collect.py --out-dir "$DIR/data" --allow-partial
 
+      # Android JaCoCo HTML report (prototype): the jacoco-html.tar.gz artifact of the same Taskcluster run, unpacked into
+      # the site so the "For devs: JaCoCo reports" tab can show it. A failure only leaves that tab with its download links.
+      - name: Fetch the Android JaCoCo HTML report
+        continue-on-error: true
+        run: |
+          url="${ANDROID_COVERAGE_REPORT_URL/jacoco\/jacocoDebugTestReport.xml/jacoco-html.tar.gz}"
+          mkdir -p "$DIR/jacoco/fenix"
+          curl -fsSL --retry 3 "$url" -o "$RUNNER_TEMP/jacoco-html.tar.gz"
+          tar -xzf "$RUNNER_TEMP/jacoco-html.tar.gz" -C "$DIR/jacoco/fenix" --strip-components=1 --no-same-owner
+          test -f "$DIR/jacoco/fenix/index.html"
+        env:
+          ANDROID_COVERAGE_REPORT_URL: https://firefoxci.taskcluster-artifacts.net/eJuj5YOyR4q7XhWMSXbSgQ/0/public/reports/jacoco/jacocoDebugTestReport.xml
+
       - uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: ${{ vars.GCPV2_GITHUB_WORKLOAD_IDENTITY_PROVIDER }}
