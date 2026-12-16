@@ -49,8 +49,8 @@ def build(n, slug, finished=True):
 class FakeBitrise:
     """builds: newest first; artifacts: {build slug: [titles]}; broken: build slugs whose artifacts can't be read."""
 
-    def __init__(self, builds, artifacts, broken=()):
-        self.builds, self.artifacts, self.broken, self.calls = builds, artifacts, broken, []
+    def __init__(self, builds, artifacts, broken=(), empty=()):
+        self.builds, self.artifacts, self.broken, self.empty, self.calls = builds, artifacts, broken, empty, []
 
     def get(self, url, headers=None, params=None, timeout=None):
         self.calls.append(url)
@@ -58,7 +58,10 @@ class FakeBitrise:
             raise collect_coverage.requests.ConnectionError("gone")
         r = mock.Mock()
         r.raise_for_status = lambda: None
-        if url == SECRET_URL:
+        r.content = b"{}"
+        if url == SECRET_URL + "#empty":   # the run uploaded a 0-byte file
+            r.content = b""
+        elif url == SECRET_URL:
             r.json = lambda: REPORT
         elif url.endswith("/builds"):
             r.json = lambda: {"data": self.builds}
@@ -66,7 +69,8 @@ class FakeBitrise:
             slug = url.split("/builds/")[1].split("/")[0]
             r.json = lambda: {"data": [{"title": t, "slug": f"a-{t}"} for t in self.artifacts.get(slug, [])]}
         else:
-            r.json = lambda: {"data": {"expiring_download_url": SECRET_URL}}
+            slug = url.split("/builds/")[1].split("/")[0]
+            r.json = lambda: {"data": {"expiring_download_url": SECRET_URL + ("#empty" if slug in self.empty else "")}}
         return r
 
 
@@ -126,6 +130,13 @@ class CoverageTests(unittest.TestCase):
         with mock.patch.object(collect_coverage.requests, "get", api.get), \
                 self.assertRaises(collect_coverage.requests.RequestException):
             collect_coverage.fetch_reports("token", "app", "main")
+
+    def test_an_empty_artifact_is_skipped_even_for_the_newest_run(self):
+        api = FakeBitrise([build(2, "empty"), build(1, "old")],
+                          {"empty": [collect_coverage.ARTIFACT], "old": [collect_coverage.ARTIFACT]}, empty={"empty"})
+        with mock.patch.object(collect_coverage.requests, "get", api.get):
+            runs = collect_coverage.fetch_reports("token", "app", "main")
+        self.assertEqual([b["number"] for _, b in runs], [1])
 
     def test_a_run_the_map_cant_read_is_left_out_of_the_trend(self):
         bad = {"targets": [{"name": "Client.app", "files": [
