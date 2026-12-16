@@ -131,6 +131,16 @@ jobs:
 
       - run: pip install -r mobile-feature-taxonomy/requirements.txt
 
+      # Android unit-test coverage (prototype): the Fenix sources, only to tell source files from generated code in the
+      # JaCoCo report of the fenix-debug-coverage Taskcluster task.
+      - uses: actions/checkout@v7
+        with:
+          repository: mozilla-firefox/firefox
+          path: firefox
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: mobile/android/fenix/app/src/main
+
       # TestRail: cases and automation per feature. Bugzilla (Android): public API. GitHub (iOS issues): this
       # workflow's token, read-only on public repos. Who is in the iOS/QA teams: the IOS_TEAM_LOGINS secret, refreshed
       # by a repo admin with `uv run mobile-feature-taxonomy/bugs_map.py ios team --update-secret` (this token can't
@@ -148,6 +158,8 @@ jobs:
           BITRISE_TOKEN: ${{ secrets.BITRISE_TOKEN }}
           BITRISE_APP_SLUG: ${{ secrets.BITRISE_APP_ID }}   # the firefox-ios app (also used by check-bitrise-ios-release-tags.yml)
           BITRISE_COVERAGE_BRANCH: ${{ inputs.coverage_branch || 'main' }}
+          ANDROID_COVERAGE_REPORT_URL: https://firefoxci.taskcluster-artifacts.net/eJuj5YOyR4q7XhWMSXbSgQ/0/public/reports/jacoco/jacocoDebugTestReport.xml   # try run, expires 2027-01-12
+          ANDROID_FIREFOX_REPO: ${{ github.workspace }}/firefox
         run: python mobile-feature-health/collect.py --out-dir "$DIR/data" --allow-partial
 
       - uses: google-github-actions/auth@v3

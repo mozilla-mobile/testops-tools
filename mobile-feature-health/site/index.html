@@ -103,6 +103,8 @@ td.na .ns { font-size: 11px; font-style: italic; white-space: nowrap; }
 .cross h2 { font-size: 15px; margin: 0 0 4px; }
 .cross p { margin: 0 0 8px; font-size: 12px; }
 #xt td.src { text-align: left; white-space: normal; font-size: 12px; color: var(--text-secondary); }
+iframe.jacoco { width: 100%; height: 75vh; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+#csub { margin: 0 0 12px; }
 td.cnt { position: relative; }
 td.cnt .bar { position: absolute; left: 8px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--bar); }
 td.cnt.zero { color: var(--text-muted); }
@@ -197,6 +199,7 @@ details.area > .inner { padding: 0 8px 2px 22px; }
   <nav class="tabs" role="tablist" aria-label="Views" aria-orientation="vertical">
     <button role="tab" id="t-overview" aria-controls="tab-overview" aria-selected="true">Overview by feature</button>
     <button role="tab" id="t-cov" aria-controls="tab-cov" aria-selected="false">iOS unit test coverage<span class="n" id="t-cov-n"></span></button>
+    <button role="tab" id="t-covA" aria-controls="tab-cov" aria-selected="false">Android unit test coverage<span class="n" id="t-covA-n"></span></button>
     <button role="tab" id="t-bugs" aria-controls="tab-bugs" aria-selected="false">Escaped bugs<span class="n" id="t-bugs-n"></span></button>
   </nav>
   <div class="about">
@@ -210,7 +213,7 @@ details.area > .inner { padding: 0 8px 2px 22px; }
   <div id="intro">
   <p class="sub">One row per feature of the Firefox Mobile feature taxonomy (L1 areas and L2 features), iOS next to Android:
     unit-test coverage, TestRail cases and their UI automation, next to the bugs people outside the team reported this year.
-    Hover any cell for details; click an iOS unit-test percentage to see the feature's files, or a bug count to see those bugs.</p>
+    Hover any cell for details; click a unit-test percentage to see the feature's files, or a bug count to see those bugs.</p>
   <p class="wip"><b>Work in progress.</b> All columns are real data, refreshed from Bitrise, TestRail, Bugzilla and GitHub.
     Android unit-test coverage is still to come.</p>
   <p class="meta" id="meta">Loading…</p>
@@ -271,8 +274,8 @@ details.area > .inner { padding: 0 8px 2px 22px; }
         shell is left out). Coverage says the code ran during a test, not that a test checks it: read it next to the escaped bugs.
         Known gap: xccov sometimes leaves out Swift packages it attributes to another binary (currently QuickAnswersKit and
         VPNKit), so features built on them, such as Quick answers and VPN, only count their app code for now.
-        Click an iOS percentage to see the feature's files in the <i>iOS unit test coverage</i> tab.
-        Android isn't measured yet. <span id="cov-totals"></span></li>
+        Click a percentage to see the feature's files in the <i>unit test coverage</i> tab of that platform.
+        Android is a prototype from a local Fenix run (see that tab). <span id="cov-totals"></span></li>
       <li><b>UI automation · % of TestRail cases</b> — share of the feature's TestRail Full Functional cases whose
         <i>Automation</i> field is <i>Completed</i> (XCUITest / Espresso). It's the TestRail status, not a verified run.</li>
       <li><b>Manual · TestRail cases</b> — number of Full Functional cases attributed to the feature, automated ones included.
@@ -298,6 +301,10 @@ details.area > .inner { padding: 0 8px 2px 22px; }
   </section>
 
   <section id="tab-cov" role="tabpanel" aria-labelledby="t-cov" hidden>
+    <div class="seg" id="csub" role="group" aria-label="Android coverage view" hidden>
+      <button data-sub="feature" aria-pressed="true">By feature</button><button data-sub="jacoco" aria-pressed="false">For devs: JaCoCo reports</button>
+    </div>
+    <div id="cfeature">
     <div class="toolbar">
       <select id="cf" aria-label="Feature"></select>
       <select id="ct" aria-label="Target"></select>
@@ -324,12 +331,28 @@ details.area > .inner { padding: 0 8px 2px 22px; }
         <li><b>Biggest gaps</b> — the file's functions with the most lines no unit test runs (closures count in the function
           they're in), linked to the function in the code. They're where a test adds the most lines; whether it's worth
           testing is for the team to judge.</li>
-        <li>Files come from the same xccov report as the overview, so the same known gap applies: Swift packages xccov
+        <li data-plat="ios">Files come from the same xccov report as the overview, so the same known gap applies: Swift packages xccov
           leaves out aren't listed. Shared code, excluded code and files not in the feature map are at the end.</li>
-        <li><b>Change since the last run</b> — the earlier runs of the workflow on the same branch are attributed with
+        <li data-plat="android"><b>Android is a prototype.</b> Files come from the JaCoCo <code>report.xml</code> of a local run of
+          <code>./mach gradle -Pcoverage :fenix:createDebugUnitTestCoverageReport</code> on Fenix only (not android-components yet).
+          Tests that fail on that machine are ignored, so their code counts as not covered and the numbers are a little low.
+          Generated code (such as GleanMetrics) is left out. Shared code, excluded code and files not in the feature map are at the end.</li>
+        <li data-plat="ios"><b>Change since the last run</b> — the earlier runs of the workflow on the same branch are attributed with
           today's feature map, so ▲ / ▼ is a change in the tests or the code, not an edit of the map. A run where xccov
           leaves out a package it had included before (see the known gap) also moves the numbers.</li>
       </ul>
+    </div>
+  </div>
+    <div id="cjacoco" hidden>
+      <div class="notes" style="margin-top:0">
+        <p>The standard JaCoCo HTML report of the same run, for devs: open a package, then a class, then a source file to see which
+          lines unit tests run (green) and which they don't (red). It includes generated code (GleanMetrics, safe-args…) that the
+          by-feature view leaves out. <a id="cjlink" href="jacoco/fenix/index.html" target="_blank" rel="noopener">Open full page ›</a></p>
+        <p class="muted" id="cjmiss" hidden>This copy of the dashboard doesn't include the JaCoCo reports. Make them with
+          <code>./mach gradle -Pcoverage :fenix:createDebugUnitTestCoverageReport</code> and copy the report folder to
+          <code>site/jacoco/fenix/</code>.</p>
+      </div>
+      <iframe class="jacoco" id="cjframe" title="Fenix JaCoCo unit-test coverage report" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -431,10 +454,11 @@ function unitCell(key, p, platform) {
   if (!d) return {na: `${platform} unit coverage isn't measured yet`};
   const c = key === "TOTAL" ? d.totals.features : (d.features[key] || NO_LINES);
   if (!c.executable) return {v: 0, tip: `No ${platform} code is attributed to this feature, so no unit tests cover it`};
-  const files = d.by_file ? {key: key === "TOTAL" ? "" : key} : null;
+  const files = d.by_file ? {key: key === "TOTAL" ? "" : key, p} : null;
+  const src = srcLabel(d.build);
   return {v: 100 * c.covered / c.executable, files,
           tip: `${c.covered.toLocaleString()} of ${plural(c.executable, "executable line")} run by unit tests · ` +
-               `Bitrise #${d.build.number}, ${d.build.finished_at.slice(0, 10)}` + (files ? " · click to see the files" : "")};
+               `${src}, ${d.build.finished_at.slice(0, 10)}` + (files ? " · click to see the files" : "")};
 }
 function casesCell(key, p, platform) {
   if (bugsOnly(key)) return {na: "Bugs only"};
@@ -578,7 +602,7 @@ function wire() {
     const b = e.target.closest("[data-bugs]");
     if (b) { const row = ROWS.find(r => r.id === b.dataset.row); openBugs(row.cells[+b.dataset.bugs].bugs); return; }
     const fc = e.target.closest("[data-files]");
-    if (fc) { const row = ROWS.find(r => r.id === fc.dataset.row); openFiles(row.cells[+fc.dataset.files].files.key); return; }
+    if (fc) { const row = ROWS.find(r => r.id === fc.dataset.row); openFiles(row.cells[+fc.dataset.files].files); return; }
     const t = e.target.closest("[data-toggle]"); if (t) toggle(t.dataset.toggle); });
   tbody.addEventListener("keydown", e => { const t = e.target.closest("[data-toggle]");
     if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(t.dataset.toggle); } });
@@ -614,12 +638,17 @@ function wire() {
 // The source files behind each feature's percentage, most uncovered lines first, to find where tests are missing.
 // Filters live in the URL (#coverage?f=TABS.TRAY&t=Client.app&q=…&o=pct) so a view can be shared.
 const CDEFAULT = {f: "", t: "", q: "", o: ""};
-const CODE = "https://github.com/mozilla-mobile/firefox-ios/blob/";
+const CODE = {ios: "https://github.com/mozilla-mobile/firefox-ios/blob/", android: "https://github.com/mozilla-firefox/firefox/blob/"};
+const CODE_PREFIX = {ios: "", android: "mobile/android/"};   // the Android map's paths are relative to mobile/android
+let CP = "ios";   // the platform the coverage tab shows
+let CSUB = "feature";   // Android only: "feature" (the tables) or "jacoco" (the raw reports, for devs)
+const srcLabel = b => b.url ? `Bitrise #${b.number}` : "local Gradle run";
 let CF = {...CDEFAULT}, CSECTIONS = [], copen = null;   // copen: null = open what the filters point at; true/false = all
-const covIos = () => (COV && COV.platforms.ios && COV.platforms.ios.by_file) ? COV.platforms.ios : null;
+const covOf = p => (COV && COV.platforms[p] && COV.platforms[p].by_file) ? COV.platforms[p] : null;
+const covCur = () => covOf(CP);   // the platform shown in the coverage tab
 const pct = (c, e) => e ? 100 * c / e : 0;
 const heatPill = v => `<span class="hp" style="background:var(--h${bin(v)});color:var(--t${bin(v)})">${v.toFixed(1)}%</span>`;
-const covPrev = () => (covIos().history || [])[1] || null;   // the run before the latest
+const covPrev = () => (covCur().history || [])[1] || null;   // the run before the latest
 function deltaHTML(now, before, prevBuild, quiet) {     // now / before: % or null
   if (before === null || before === undefined) return "";
   const d = now - before, since = `#${prevBuild.number}, ${prevBuild.finished_at.slice(0, 10)}`;
@@ -643,8 +672,22 @@ const shortFn = (name, limit = 70) => {
   return name.length <= limit ? name : name.slice(0, limit - 1) + "…";
 };
 
+function covBadges() {   // the headline number on each platform's tab, like the tile
+  [["ios", "t-cov-n"], ["android", "t-covA-n"]].forEach(([p, id]) => {
+    const d = covOf(p), tab = document.getElementById(id);
+    if (!d) return;
+    const ft = d.totals.features;
+    tab.textContent = `${pct(ft.covered, ft.executable).toFixed(1)}%`;
+    tab.title = "Unit-test line coverage of feature code";
+  });
+}
+function setPlatform(p) {
+  CP = p; CSUB = "feature"; buildCov(); CF = {...CDEFAULT}; copen = null;
+  history.pushState(null, "", covHash());
+  showTab("cov");
+}
 function buildCov() {
-  const d = covIos(), by = {};
+  const d = covCur(), by = {};
   d.by_file.forEach(e => {
     e.hay = `${e.path} ${e.target || ""} ${e.gaps.map(g => g[0]).join(" ")}`.toLowerCase();
     (by[e.feature] = by[e.feature] || []).push(e);
@@ -666,9 +709,6 @@ function buildCov() {
     x.cov = x.files.reduce((a, e) => a + e.covered, 0);
     x.zero = x.files.filter(e => !e.covered).length;
   });
-  const ft = d.totals.features, tab = document.getElementById("t-cov-n");   // the headline number, like the tile
-  tab.textContent = `${pct(ft.covered, ft.executable).toFixed(1)}%`;
-  tab.title = "Unit-test line coverage of feature code";
   const targets = {};
   d.by_file.forEach(e => targets[e.target || ""] = (targets[e.target || ""] || 0) + 1);
   document.getElementById("ct").innerHTML = `<option value="">All targets</option>` +
@@ -725,8 +765,8 @@ function covShown() {
 }
 
 function codeUrl(path, line) {
-  const b = covIos().build, ref = b.commit || b.branch || "main";
-  return CODE + encodeURIComponent(ref) + "/" + path.split("/").map(encodeURIComponent).join("/") + (line ? "#L" + line : "");
+  const b = covCur().build, ref = b.commit || b.branch || "main";
+  return CODE[CP] + encodeURIComponent(ref) + "/" + CODE_PREFIX[CP] + path.split("/").map(encodeURIComponent).join("/") + (line ? "#L" + line : "");
 }
 function filesTable(x) {
   const rows = x.shown.map(e => {
@@ -746,8 +786,27 @@ function filesTable(x) {
 
 let CSHOWN = [];
 function renderCov() {
-  const d = covIos();
+  const android = CP === "android";
+  if (!android) CSUB = "feature";
+  const dev = android && CSUB === "jacoco";
+  document.getElementById("csub").hidden = !android;
+  document.querySelectorAll("[data-sub]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === CSUB));
+  document.getElementById("cfeature").hidden = dev;
+  document.getElementById("cjacoco").hidden = !dev;
+  if (dev) {
+    const f = document.getElementById("cjframe");
+    if (!f.getAttribute("src")) {
+      fetch("jacoco/fenix/index.html", {method: "HEAD"}).then(r => {
+        if (!r.ok) throw new Error(r.status);
+        f.src = "jacoco/fenix/index.html";
+      }).catch(() => { document.getElementById("cjmiss").hidden = false; f.hidden = true;
+                       document.getElementById("cjlink").hidden = true; });
+    }
+    return;
+  }
+  const d = covCur();
   if (!d) return;
+  document.querySelectorAll("#tab-cov [data-plat]").forEach(el => { el.hidden = el.dataset.plat !== CP; });
   document.getElementById("cf").value = CF.f;
   document.getElementById("ct").value = CF.t;
   if (document.getElementById("cq").value !== CF.q) document.getElementById("cq").value = CF.q;
@@ -760,7 +819,7 @@ function renderCov() {
   const unc = files.reduce((a, e) => a + e.executable - e.covered, 0), b = d.build;
   document.getElementById("cmeta").innerHTML = [
     `<span><b>${plural(files.length, "file")}</b> · ${unc.toLocaleString()} uncovered of ${plural(exec, "line")}</span>`,
-    `<span>From <a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">Bitrise #${esc(b.number)}</a> ` +
+    `<span>From ${b.url ? `<a class="go" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(srcLabel(b))}</a>` : esc(srcLabel(b))} ` +
       `(${esc(b.branch)}, ${esc(b.finished_at.slice(0, 10))})</span>`,
     files.length ? `<button class="go" id="ccsv">Download CSV</button>` : "",
     b.commit ? "" : `<span class="muted">Links open today's ${esc(b.branch || "main")}: the code may have moved since the run.</span>`,
@@ -804,7 +863,7 @@ function renderCovHead(d, files, exec, unc) {
     const before = prev && prev.totals[key].executable ? pct(prev.totals[key].covered, prev.totals[key].executable) : null;
     const spark = sparkline(hist.slice().reverse().filter(h => h.totals[key].executable).map(h => ({
       v: pct(h.totals[key].covered, h.totals[key].executable),
-      label: `${pct(h.totals[key].covered, h.totals[key].executable).toFixed(1)}% · Bitrise #${h.build.number}, ${h.build.finished_at.slice(0, 10)}`})));
+      label: `${pct(h.totals[key].covered, h.totals[key].executable).toFixed(1)}% · ${srcLabel(h.build)}, ${h.build.finished_at.slice(0, 10)}`})));
     return `<div class="ctile"><div class="lab">${esc(label)}</div><div class="big">${now.toFixed(1)}%</div>` +
       `<div class="sub2">${c.covered.toLocaleString()} of ${plural(c.executable, "line")}${sub ? " · " + esc(sub) : ""}</div>` +
       (prev ? deltaHTML(now, before, prev.build, false)
@@ -828,11 +887,13 @@ function downloadCovCsv(files) {
       e.gaps.map(([fn, n]) => `${fn} (${n})`).join("; ")].map(cell).join(",")));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type: "text/csv"}));
-  a.download = `ios-unit-coverage-files-${covIos().build.number}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  a.download = `${CP}-unit-coverage-files-${covCur().build.number}.csv`; a.click(); URL.revokeObjectURL(a.href);
 }
 
 function covHash() {
   const q = new URLSearchParams();
+  if (CP !== "ios") q.set("p", CP);
+  if (CP === "android" && CSUB !== "feature") q.set("v", CSUB);
   Object.entries(CF).forEach(([k, v]) => { if (v !== CDEFAULT[k]) q.set(k, v); });
   const s = q.toString();
   return "#coverage" + (s ? "?" + s : "");
@@ -842,15 +903,20 @@ function setCF(changes, push) {
   history[push ? "pushState" : "replaceState"](null, "", covHash());
   renderCov();
 }
-function openFiles(key) {   // from an overview cell
-  CF = {...CDEFAULT, f: key}; copen = null;
+function openFiles(f) {   // from an overview cell: {key, p}
+  CP = f.p; CSUB = "feature"; buildCov();
+  CF = {...CDEFAULT, f: f.key}; copen = null;
   history.pushState(null, "", covHash());
   showTab("cov");
   window.scrollTo(0, 0);
 }
 
 function wireCov() {
-  document.getElementById("t-cov").onclick = () => { history.pushState(null, "", covHash()); showTab("cov"); };
+  document.getElementById("t-cov").onclick = () => setPlatform("ios");
+  document.getElementById("t-covA").onclick = () => setPlatform("android");
+  document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => {
+    CSUB = b.dataset.sub; history.pushState(null, "", covHash()); renderCov();
+  });
   document.getElementById("cf").onchange = e => setCF({f: e.target.value});
   document.getElementById("ct").onchange = e => setCF({t: e.target.value});
   document.getElementById("cq").oninput = e => setCF({q: e.target.value});
@@ -977,15 +1043,22 @@ function showTab(k) {
     document.getElementById("tab-" + t).hidden = t !== k;
     document.getElementById("t-" + t).setAttribute("aria-selected", t === k);
   });
+  document.getElementById("t-cov").setAttribute("aria-selected", k === "cov" && CP === "ios");
+  document.getElementById("t-covA").setAttribute("aria-selected", k === "cov" && CP === "android");
   document.getElementById("intro").hidden = k !== "overview";   // the overview's description; the other tabs explain themselves
   if (k === "bugs" && BUGS) renderBugs();
   if (k === "cov") renderCov();
 }
 function route() {
   const h = location.hash;
-  if (h.startsWith("#coverage") && covIos()) {
+  if (h.startsWith("#coverage") && (covOf("ios") || covOf("android"))) {
     CF = {...CDEFAULT};
-    new URLSearchParams(h.split("?")[1] || "").forEach((v, k) => { if (k in CDEFAULT) CF[k] = v; });
+    const params = new URLSearchParams(h.split("?")[1] || "");
+    const want = params.get("p") || "ios";
+    CP = covOf(want) ? want : (covOf("ios") ? "ios" : "android");
+    CSUB = CP === "android" && params.get("v") === "jacoco" ? "jacoco" : "feature";
+    buildCov();
+    params.forEach((v, k) => { if (k in CDEFAULT) CF[k] = v; });
     if (CF.o === "gap") CF.o = "pct";   // links shared before the order became "lowest coverage first"
     showTab("cov");
     return;
@@ -1048,7 +1121,8 @@ function describe(status) {
     const c = COV.platforms[p], b = c.build, t = c.totals.features, s = c.totals.shared;
     const pct = x => x.executable ? `${(100 * x.covered / x.executable).toFixed(1)}%` : "—";
     return `${name}: ${pct(t)} of ${plural(t.executable, "feature line")}, ${pct(s)} of shared code · ` +
-      `<a href="${esc(b.url)}">Bitrise #${esc(b.number)}</a> (${esc(b.branch)}, ${esc(b.stack || "")}, ${esc(b.finished_at.slice(0, 10))})` +
+      (b.url ? `<a href="${esc(b.url)}">Bitrise #${esc(b.number)}</a>` : "local Gradle run") +
+      ` (${esc(b.branch)}, ${esc(b.stack || "")}, ${esc(b.finished_at.slice(0, 10))})` +
       (c.unmapped.length ? ` · ${plural(c.unmapped.length, "file")} not in the feature map yet` : "") +
       ((c.ambiguous || []).length ? ` · ${plural(c.ambiguous.length, "file")} where two map rules tie` : "");
   }).join("; ") + ".";
@@ -1106,7 +1180,12 @@ Promise.all([load("data/features.json"), load("data/testrail.json", true), load(
     ROWS = buildRows(); describe(status); render(); renderCross(cross);
     wireTabs();
     if (BUGS) { buildBugList(); wireBugs(); } else document.getElementById("t-bugs").hidden = true;
-    if (covIos()) { buildCov(); wireCov(); } else document.getElementById("t-cov").hidden = true;
+    if (covOf("ios") || covOf("android")) {
+      CP = covOf("ios") ? "ios" : "android";
+      covBadges(); buildCov(); wireCov();
+      document.getElementById("t-cov").hidden = !covOf("ios");
+      document.getElementById("t-covA").hidden = !covOf("android");
+    } else { document.getElementById("t-cov").hidden = true; document.getElementById("t-covA").hidden = true; }
     route();
   })
   .catch(() => {

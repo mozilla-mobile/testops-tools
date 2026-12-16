@@ -56,7 +56,8 @@ class CollectTest(unittest.TestCase):
     def test_all_sources(self):
         code, files, _ = self.run_collect({"a": FakeSource({"n": 1}), "b": FakeSource({"n": 2})})
         self.assertEqual(code, 0)
-        self.assertEqual(sorted(files), ["a.json", "b.json", "features.json", "status.json"])
+        self.assertEqual(sorted(files), ["a.json", "b.json", "cross_cutting_tests.json", "features.json",
+                                         "status.json"])
         self.assertEqual(files["status.json"]["sources"], {"a": {"ok": True}, "b": {"ok": True}})
 
     def test_one_source_fails(self):
