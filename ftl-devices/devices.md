@@ -30,7 +30,7 @@
 | XQ-DC54 | Xperia 10 V | 34 | High |
 | XQ-DQ72 | Xperia 1 V | 34 | High |
 | a03su | Galaxy A03s | 33 | Low |
-| a03sutfn | Galaxy A03s | 33 | Medium |
+| a03sutfn | Galaxy A03s | 33 | Low |
 | a04s | Galaxy A04s | 34 | Low |
 | a05s | Galaxy A05s | 35 | Low |
 | a05sub | Galaxy A05s | 35 | Low |
@@ -68,7 +68,7 @@
 | a52xq | Galaxy A52 5G | 34 | Low |
 | a54x | Galaxy A54 5G | 34 | Medium |
 | a54xue | Galaxy A54 5G | 36 | Low |
-| a55xzh | Galaxy A55 5G | 36 | Medium |
+| a55xzh | Galaxy A55 5G | 36 | Low |
 | a56x | Galaxy A56 5G | 35 | Low |
 | a56xnaeea | SM-A566b | 36 | Low |
 | akita | Pixel 8a | 34 | High |
