@@ -194,7 +194,7 @@
 | panther | Pixel 7 | 33 | High |
 | penang | moto g53 5G | 34 | Low |
 | psq | Galaxy S25 Edge | 35 | Low |
-| psqsqw | Galaxy S25 Edge | 36 | Medium |
+| psqsqw | Galaxy S25 Edge | 36 | Low |
 | q2qsqw | Galaxy Z Fold3 5G | 35 | Low |
 | q4q | Galaxy Z Fold4 | 33 | Medium |
 | q4qksx | Galaxy Z Fold4 | 36 | Low |
