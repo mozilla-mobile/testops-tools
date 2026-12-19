@@ -124,7 +124,7 @@
 | e2s | Galaxy S24+ | 36 | Low |
 | e2sksx | Galaxy S24+ | 36 | Low |
 | e3q | Galaxy S24 Ultra | 34 | Low |
-| e3q | Galaxy S24 Ultra | 36 | Low |
+| e3q | Galaxy S24 Ultra | 36 | Medium |
 | e3qcsx | Galaxy S24 Ultra | 36 | Low |
 | e3qksx | Galaxy S24 Ultra | 36 | Low |
 | e3qzhx | Galaxy S24 Ultra | 36 | Low |
