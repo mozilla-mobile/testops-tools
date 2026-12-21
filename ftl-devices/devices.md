@@ -145,7 +145,7 @@
 | gta4lwifi | Galaxy Tab A7 | 31 | Low |
 | gta7lite | Galaxy Tab A7 Lite | 34 | Low |
 | gta8wifi | Galaxy Tab A8 | 34 | Medium |
-| gta9pwifi | Galaxy Tab A9+ | 34 | Medium |
+| gta9pwifi | Galaxy Tab A9+ | 34 | Low |
 | gts10pwifi | Galaxy Tab S10+ | 36 | Low |
 | gts7lwifi | Galaxy Tab S7 | 33 | Medium |
 | gts7xllite | Galaxy Tab S7 FE 5G | 34 | Medium |
@@ -170,7 +170,7 @@
 | lynx | Pixel 7a | 33 | Medium |
 | lyriq | motorola edge 40 | 34 | Low |
 | m1q | Galaxy S26 | 36 | Medium |
-| m2q | Galaxy S26+ | 36 | High |
+| m2q | Galaxy S26+ | 36 | Medium |
 | malmo | moto g85 5G | 36 | Low |
 | manaus | motorola edge 40 neo | 34 | Low |
 | maui | moto g play - 2023 | 33 | Low |
