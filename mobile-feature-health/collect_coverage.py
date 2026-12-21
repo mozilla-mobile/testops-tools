@@ -55,7 +55,7 @@ def _get(path, token, params=None):
 
 def fetch_reports(token, app, branch, workflow=WORKFLOW, limit=HISTORY):
     """[(xccov report, build metadata)] of the newest finished builds of `workflow` on `branch` with the artifact,
-    newest first, up to `limit`. An older run whose artifact can't be read any more is skipped; the newest must be."""
+    newest first, up to `limit`. An empty artifact is skipped; so is an older run whose artifact can't be read any more (the newest must be readable)."""
     builds = _get(f"/apps/{app}/builds", token, {"workflow": workflow, "branch": branch, "limit": LOOKBACK})["data"]
     runs = []
     for b in builds:   # newest first
@@ -71,6 +71,9 @@ def fetch_reports(token, app, branch, workflow=WORKFLOW, limit=HISTORY):
             url = _get(f"/apps/{app}/builds/{b['slug']}/artifacts/{artifact['slug']}", token)["data"]["expiring_download_url"]
             r = requests.get(url, timeout=120)
             r.raise_for_status()
+            if not r.content.strip():   # the run uploaded an empty file (e.g. the xccov step failed): not a report
+                print(f"   skipping Bitrise #{b['build_number']}: its {ARTIFACT} is empty", file=sys.stderr)
+                continue
             report = r.json()
         except (requests.RequestException, ValueError, KeyError):
             if not runs:
