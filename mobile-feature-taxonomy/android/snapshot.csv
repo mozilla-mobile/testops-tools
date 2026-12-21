@@ -386,6 +386,7 @@ android-components/components/compose/base/src/main/java/mozilla/components/comp
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/layout/AcornSize.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/layout/AcornSpace.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/layout/AcornWindowSize.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/topappbar/TopAppBar.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/utils/BackInvokedHandler.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/utils/ColorStop.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/utils/DpUtils.kt,SHARED.UI
@@ -427,6 +428,7 @@ android-components/components/compose/cfr/src/main/java/mozilla/components/compo
 android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/CfrPopupShape.kt,ENG.CFR
 android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/helper/DisplayOrientationListener.kt,ENG.CFR
 android-components/components/compose/cfr/src/main/java/mozilla/components/compose/cfr/helper/ViewDetachedListener.kt,ENG.CFR
+android-components/components/compose/draggable/src/main/java/mozilla/components/compose/draggable/DragGestureDetectors.kt,TABS.TRAY
 android-components/components/compose/draggable/src/main/java/mozilla/components/compose/draggable/DraggableItemAnimations.kt,TABS.TRAY
 android-components/components/compose/draggable/src/main/java/mozilla/components/compose/draggable/GridInteractionCandidate.kt,TABS.TRAY
 android-components/components/compose/draggable/src/main/java/mozilla/components/compose/draggable/InteractableGrid.kt,TABS.TRAY
@@ -516,6 +518,7 @@ android-components/components/concept/accelerometer/src/main/java/mozilla/compon
 android-components/components/concept/ai-controls/src/main/java/mozilla/components/concept/ai/controls/AIControllableFeature.kt,SHARED.ARCH
 android-components/components/concept/ai-controls/src/main/java/mozilla/components/concept/ai/controls/AIFeatureBlock.kt,SHARED.ARCH
 android-components/components/concept/ai-controls/src/main/java/mozilla/components/concept/ai/controls/AIFeatureRegistry.kt,SHARED.ARCH
+android-components/components/concept/audio-cache/src/main/java/mozilla/components/concept/audiocache/AudioCache.kt,SHARED.ARCH
 android-components/components/concept/awesomebar/src/main/java/mozilla/components/concept/awesomebar/AwesomeBar.kt,SHARED.ARCH
 android-components/components/concept/base/src/main/java/mozilla/components/concept/base/crash/Breadcrumb.kt,SHARED.ARCH
 android-components/components/concept/base/src/main/java/mozilla/components/concept/base/crash/CrashReporting.kt,SHARED.ARCH
@@ -670,6 +673,12 @@ android-components/components/concept/toolbar/src/main/java/mozilla/components/c
 android-components/components/concept/toolbar/src/main/java/mozilla/components/concept/toolbar/AutocompleteResult.kt,SHARED.ARCH
 android-components/components/concept/toolbar/src/main/java/mozilla/components/concept/toolbar/ScrollableToolbar.kt,SHARED.ARCH
 android-components/components/concept/toolbar/src/main/java/mozilla/components/concept/toolbar/Toolbar.kt,SHARED.ARCH
+android-components/components/concept/tts-playback/src/main/java/mozilla/components/concept/ttsplayback/PlayableItem.kt,SHARED.ARCH
+android-components/components/concept/tts-playback/src/main/java/mozilla/components/concept/ttsplayback/PlaybackReport.kt,SHARED.ARCH
+android-components/components/concept/tts-playback/src/main/java/mozilla/components/concept/ttsplayback/PlaybackState.kt,SHARED.ARCH
+android-components/components/concept/tts/src/main/java/mozilla/components/concept/tts/TtsEngine.kt,SHARED.ARCH
+android-components/components/concept/tts/src/main/java/mozilla/components/concept/tts/Voice.kt,SHARED.ARCH
+android-components/components/concept/tts/src/main/java/mozilla/components/concept/tts/VoiceProvider.kt,SHARED.ARCH
 android-components/components/feature/accounts-push/src/main/java/mozilla/components/feature/accounts/push/CloseTabsCommandReceiver.kt,ACCT.SEND
 android-components/components/feature/accounts-push/src/main/java/mozilla/components/feature/accounts/push/CloseTabsFeature.kt,ACCT.SEND
 android-components/components/feature/accounts-push/src/main/java/mozilla/components/feature/accounts/push/CloseTabsUseCases.kt,ACCT.SEND
@@ -1043,6 +1052,7 @@ android-components/components/feature/prompts/src/main/java/mozilla/components/f
 android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/emailmask/EmailMaskPromptBarView.kt,SHARED.WEB
 android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/emailmask/EmailMaskPromptViewListener.kt,SHARED.WEB
 android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/ext/Calendar.kt,SHARED.WEB
+android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/ext/CreditCard.kt,SHARED.WEB
 android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/ext/EditText.kt,SHARED.WEB
 android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/ext/PromptRequest.kt,SHARED.WEB
 android-components/components/feature/prompts/src/main/java/mozilla/components/feature/prompts/ext/Truncation.kt,SHARED.WEB
@@ -1768,7 +1778,9 @@ android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/AcornDisplayedTextCasingRule.kt,EXCLUDED
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/AcornPaddingRule.kt,EXCLUDED
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/AcornRuleSetProvider.kt,EXCLUDED
+android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/AcornSpacingRule.kt,EXCLUDED
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/AcornThemeUsageRule.kt,EXCLUDED
+android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/HardcodedDpValue.kt,EXCLUDED
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/MaterialButtonUsageRule.kt,EXCLUDED
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/MaterialOutlinedButtonUsageRule.kt,EXCLUDED
 android-components/components/tooling/detekt/src/main/kotlin/mozilla/components/tooling/detekt/acorn/MaterialSwitchUsageRule.kt,EXCLUDED
@@ -2427,6 +2439,7 @@ fenix/app/src/main/java/org/mozilla/fenix/home/intent/FxaAuthFlowIntentProcessor
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/HomeDeepLinkIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/HomeIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/LensResultIntentProcessor.kt,SHARED.SHELL
+fenix/app/src/main/java/org/mozilla/fenix/home/intent/OpenAppIconSettingsIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/OpenBrowserIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/OpenHomeIntentProcessor.kt,SHARED.SHELL
 fenix/app/src/main/java/org/mozilla/fenix/home/intent/OpenPasswordManagerIntentProcessor.kt,SHARED.SHELL
@@ -2477,10 +2490,13 @@ fenix/app/src/main/java/org/mozilla/fenix/home/setup/store/SetupChecklistTelemet
 fenix/app/src/main/java/org/mozilla/fenix/home/setup/ui/ChecklistView.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/setup/ui/ProgressBarSetupChecklistView.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/setup/ui/SetupChecklist.kt,HOME.SET
+fenix/app/src/main/java/org/mozilla/fenix/home/sports/Constants.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/MerinoMatchesMapper.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportCardData.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportCardErrorState.kt,HOME.SET
+fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportsWidgetBinding.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportsWidgetController.kt,HOME.SET
+fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportsWidgetDefaultVisibilityMiddleware.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportsWidgetInteractor.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportsWidgetRefreshMiddleware.kt,HOME.SET
 fenix/app/src/main/java/org/mozilla/fenix/home/sports/SportsWidgetShareThumbnail.kt,HOME.SET
@@ -2851,6 +2867,7 @@ fenix/app/src/main/java/org/mozilla/fenix/settings/account/AuthCustomTabActivity
 fenix/app/src/main/java/org/mozilla/fenix/settings/account/AuthIntentReceiverActivity.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/settings/account/DefaultSyncController.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/settings/account/DefaultSyncInteractor.kt,ACCT.SIGN
+fenix/app/src/main/java/org/mozilla/fenix/settings/account/PerDeviceSyncNoticePreference.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/settings/account/SignInPromoPreference.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/settings/account/SignOutDialog.kt,ACCT.SIGN
 fenix/app/src/main/java/org/mozilla/fenix/settings/account/SignOutFragment.kt,ACCT.SIGN
@@ -2897,6 +2914,7 @@ fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsR
 fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsScreen.kt,CRED
 fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsState.kt,CRED
 fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsStore.kt,CRED
+fenix/app/src/main/java/org/mozilla/fenix/settings/autofill/ui/AutofillSettingsTelemetryMiddleware.kt,CRED
 fenix/app/src/main/java/org/mozilla/fenix/settings/biometric/AutomotiveAuthenticationSetupPrompt.kt,CRED
 fenix/app/src/main/java/org/mozilla/fenix/settings/biometric/AutomotiveSensitiveDataAuthenticator.kt,CRED
 fenix/app/src/main/java/org/mozilla/fenix/settings/biometric/BiometricPromptFeature.kt,CRED
@@ -3097,7 +3115,7 @@ fenix/app/src/main/java/org/mozilla/fenix/shortcut/AddToHomeScreenDialog.kt,OS.A
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/AddToHomeScreenMenuItemProvider.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/CreateShortcutFragment.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/NewTabShortcutIntentProcessor.kt,OS.ASSIST
-fenix/app/src/main/java/org/mozilla/fenix/shortcut/PasswordManagerIntentProcessor.kt,OS.ASSIST
+fenix/app/src/main/java/org/mozilla/fenix/shortcut/StaticShortcutIntentProcessor.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/shortcut/UninstallShortcutIntentProcessor.kt,OS.ASSIST
 fenix/app/src/main/java/org/mozilla/fenix/snackbar/FenixSnackbarDelegate.kt,UI.TOAST
 fenix/app/src/main/java/org/mozilla/fenix/snackbar/SnackbarBinding.kt,UI.TOAST

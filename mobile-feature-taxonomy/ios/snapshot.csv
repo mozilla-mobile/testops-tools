@@ -398,6 +398,7 @@ BrowserKit/Sources/SummarizeKit/UI/SummaryView/SummaryView.swift,AI.SUM
 BrowserKit/Sources/TabDataStore/TabData.swift,APP.SESS
 BrowserKit/Sources/TabDataStore/TabDataStore.swift,APP.SESS
 BrowserKit/Sources/TabDataStore/TabFileManager.swift,APP.SESS
+BrowserKit/Sources/TabDataStore/TabGroupData.swift,APP.SESS
 BrowserKit/Sources/TabDataStore/TabSessionStore.swift,APP.SESS
 BrowserKit/Sources/TabDataStore/WindowData.swift,APP.SESS
 BrowserKit/Sources/TestKit/AppAttestTestData.swift,EXCLUDED
@@ -903,6 +904,17 @@ firefox-ios/Client/Frontend/Browser/Tabs/Views/TabCellCustomImageView.swift,TABS
 firefox-ios/Client/Frontend/Browser/Tabs/Views/TabDisplayDiffableDataSource.swift,TABS.TRAY
 firefox-ios/Client/Frontend/Browser/Tabs/Views/TabDisplayPanelViewController.swift,TABS.TRAY
 firefox-ios/Client/Frontend/Browser/Tabs/Views/TabDisplayView.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsContextMenu/TabGroupsContextMenuPreview.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsContextMenu/TabGroupsContextMenuView.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsContextMenu/TabGroupsContextMenuViewModel.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsPicker/TabGroupColorPalette.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsPicker/TabGroupEditorView.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsPicker/TabGroupsDestinationMenuView.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsPicker/TabGroupsPickerViewModel.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsTrayBars/TabGroupsTrayBarPreview.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsTrayBars/TabGroupsTrayBarView.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsTrayBars/TabGroupsTrayBarViewModel.swift,TABS.TRAY
+firefox-ios/Client/Frontend/Browser/Tabs/Views/TabGroupsTrayBars/TabGroupsTrayNativeToolbar.swift,TABS.TRAY
 firefox-ios/Client/Frontend/Browser/Tabs/Views/TabPeekViewController.swift,TABS.TRAY
 firefox-ios/Client/Frontend/Browser/Tabs/Views/TabTitleSupplementaryView.swift,TABS.TRAY
 firefox-ios/Client/Frontend/Browser/Tabs/Views/TabTrayViewController.swift,TABS.TRAY
@@ -1123,6 +1135,8 @@ firefox-ios/Client/Frontend/Home/Homepage/Wallpapers/v1/Utilities/WallpaperMigra
 firefox-ios/Client/Frontend/Home/Homepage/Wallpapers/v1/Utilities/WallpaperStorageUtility.swift,HOME.WALL
 firefox-ios/Client/Frontend/Home/Homepage/Wallpapers/v1/Utilities/WallpaperThumbnailUtility.swift,HOME.WALL
 firefox-ios/Client/Frontend/Home/Homepage/Wallpapers/v1/Utilities/WallpaperURLProvider.swift,HOME.WALL
+firefox-ios/Client/Frontend/Home/Homepage/WebWidget/WebWidgetCell.swift,HOME.SET
+firefox-ios/Client/Frontend/Home/Homepage/WebWidget/WebWidgetState.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/HomepageHeroImageViewModel.swift,HOME.SET
 firefox-ios/Client/Frontend/Home/PrivateHome/PrivateHomepageViewController.swift,PRIV.MODE
 firefox-ios/Client/Frontend/Home/PrivateHome/PrivateMessageCardCell.swift,PRIV.MODE
@@ -1631,6 +1645,7 @@ firefox-ios/Client/Protocols/Presenter.swift,SHARED.SHELL
 firefox-ios/Client/Protocols/TopBottomInterchangeable.swift,SHARED.SHELL
 firefox-ios/Client/Protocols/UIDeviceInterface.swift,SHARED.SHELL
 firefox-ios/Client/RatingPromptManager.swift,ENG.SURV
+firefox-ios/Client/Redownloads/InstallationFlowPreparer.swift,APP.UPD
 firefox-ios/Client/Redownloads/InstallationHistoryStore.swift,APP.UPD
 firefox-ios/Client/Redownloads/InstallationTelemetryService.swift,APP.UPD
 firefox-ios/Client/Redux/GlobalState/AppComponent.swift,SHARED.ARCH
@@ -1654,9 +1669,10 @@ firefox-ios/Client/TabManagement/TabConfigurationProvider.swift,SHARED.WEB
 firefox-ios/Client/TabManagement/TabContentScriptManager.swift,SHARED.WEB
 firefox-ios/Client/TabManagement/TabEventHandler.swift,SHARED.WEB
 firefox-ios/Client/TabManagement/TabGroup.swift,SHARED.WEB
-firefox-ios/Client/TabManagement/TabGroupStorage.swift,SHARED.WEB
+firefox-ios/Client/TabManagement/TabGroupManager.swift,SHARED.WEB
 firefox-ios/Client/TabManagement/TabManager.swift,TABS.TRAY
 firefox-ios/Client/TabManagement/TabManagerDelegate.swift,TABS.TRAY
+firefox-ios/Client/TabManagement/TabManagerImplementation+TabGroups.swift,TABS.TRAY
 firefox-ios/Client/TabManagement/TabManagerImplementation.swift,TABS.TRAY
 firefox-ios/Client/TabManagement/TabRestorationResult.swift,APP.SESS
 firefox-ios/Client/TabManagement/TabRestorer.swift,APP.SESS
