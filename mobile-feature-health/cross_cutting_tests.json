@@ -1,0 +1,66 @@
+{
+  "note": "Hand-filled for now. Counts are numbers of tests (not %). null = not known yet. Update each sprint.",
+  "axes": {
+    "X.A11Y": {
+      "ios": {
+        "automated": null,
+        "manual": null,
+        "source": "iOS accessibility test plan (to confirm)"
+      },
+      "android": {
+        "automated": null,
+        "manual": null,
+        "source": ""
+      }
+    },
+    "X.L10N": {
+      "ios": {
+        "automated": null,
+        "manual": null,
+        "source": "iOS localization test plan (to confirm)"
+      },
+      "android": {
+        "automated": null,
+        "manual": null,
+        "source": ""
+      }
+    },
+    "X.PERF": {
+      "ios": {
+        "automated": null,
+        "manual": null,
+        "source": "PerformanceTestPlan.xctestplan"
+      },
+      "android": {
+        "automated": null,
+        "manual": null,
+        "source": "",
+        "external": "Android performance testing is owned by another team, not by us."
+      }
+    },
+    "X.TELEM": {
+      "ios": {
+        "automated": null,
+        "manual": null,
+        "source": "Telemetry tests added by Massimo (location to confirm)"
+      },
+      "android": {
+        "automated": null,
+        "manual": null,
+        "source": ""
+      }
+    },
+    "X.EXP": {
+      "ios": {
+        "automated": null,
+        "manual": null,
+        "source": "ExperimentIntegrationTests.xctestplan"
+      },
+      "android": {
+        "automated": null,
+        "manual": null,
+        "source": ""
+      }
+    }
+  }
+}

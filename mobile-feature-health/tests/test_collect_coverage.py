@@ -15,6 +15,7 @@ from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
+import android_coverage_prototype  # noqa: E402
 import collect_coverage  # noqa: E402
 from feature_map import FeatureMap  # noqa: E402
 
@@ -169,6 +170,61 @@ class CoverageTests(unittest.TestCase):
     def test_needs_bitrise_credentials(self):
         with mock.patch.dict(os.environ, {}, clear=True), self.assertRaises(RuntimeError):
             collect_coverage.build()
+
+JACOCO = """<?xml version="1.0" encoding="UTF-8"?><report name="app"><package name="org/mozilla/fenix">
+<class name="org/mozilla/fenix/HomeActivity" sourcefilename="HomeActivity.kt"><method name="onCreate" desc="()V" line="10">
+<counter type="LINE" missed="2" covered="8"/></method></class>
+<sourcefile name="HomeActivity.kt"><counter type="LINE" missed="2" covered="8"/></sourcefile>
+<sourcefile name="GleanMetrics.kt"><counter type="LINE" missed="5" covered="0"/></sourcefile></package></report>"""
+
+
+class AndroidTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.repo = os.path.join(self.dir, "firefox")
+        src = os.path.join(self.repo, "mobile", "android", "fenix", "app", "src", "main", "java", "org", "mozilla", "fenix")
+        os.makedirs(src)
+        open(os.path.join(src, "HomeActivity.kt"), "w").close()   # GleanMetrics.kt is generated: not in the checkout
+        self.report = os.path.join(self.dir, "report.xml")
+        with open(self.report, "w") as f:
+            f.write(JACOCO)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def test_the_entry_carries_the_date_of_the_run_and_leaves_generated_code_out(self):
+        e = android_coverage_prototype.build_entry(self.report, self.repo, number="task", stack="Taskcluster",
+                                                   finished_at="2026-12-15T14:53:47", branch="try")
+        self.assertEqual((e["build"]["finished_at"], e["build"]["branch"]), ("2026-12-15T14:53:47", "try"))
+        self.assertEqual((e["files"], e["outside_roots"]), (1, 1))   # GleanMetrics.kt is outside the map's roots
+        self.assertEqual(e["totals"]["shared"], {"executable": 10, "covered": 8})
+
+    def _add(self, env, entry=None):
+        out = {"platforms": {"ios": {}}}
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(android_coverage_prototype, "entry_from_url", return_value=entry,
+                                  side_effect=None if entry else RuntimeError("down")):
+            collect_coverage.add_android(out)
+        return out
+
+    def test_android_is_left_out_without_a_url_or_without_the_sources(self):
+        url = "https://host/task/0/public/reports/jacoco/jacocoDebugTestReport.xml"
+        with mock.patch.dict(os.environ):
+            os.environ.pop("ANDROID_COVERAGE_REPORT_URL", None)
+            self.assertNotIn("android", self._add({})["platforms"])
+        missing = {"ANDROID_COVERAGE_REPORT_URL": url, "ANDROID_FIREFOX_REPO": os.path.join(self.dir, "missing")}
+        self.assertNotIn("android", self._add(missing, {"totals": {"features": {"executable": 1}}})["platforms"])
+        self.assertNotIn("android", self._add({"ANDROID_COVERAGE_REPORT_URL": url, "ANDROID_FIREFOX_REPO": ""},
+                                              {"totals": {"features": {"executable": 1}}})["platforms"])
+
+    def test_a_failed_download_keeps_ios_and_an_empty_report_is_left_out(self):
+        env = {"ANDROID_COVERAGE_REPORT_URL": "https://host/task/0/public/x.xml", "ANDROID_FIREFOX_REPO": self.repo}
+        self.assertEqual(self._add(env)["platforms"], {"ios": {}})   # RuntimeError from the download
+        empty = {"totals": {"features": {"executable": 0, "covered": 0}}}
+        self.assertNotIn("android", self._add(env, empty)["platforms"])
+        ok = {"totals": {"features": {"executable": 10, "covered": 5}}}
+        self.assertIn("android", self._add(env, ok)["platforms"])
+
 
 
 if __name__ == "__main__":
