@@ -190,20 +190,29 @@ def build(cache_dir=None, branch=None):
 
 def add_android(out):
     """Android (Fenix): a JaCoCo report.xml from CI, when ANDROID_COVERAGE_REPORT_URL points to one (PROTOTYPE: the
-    URL of a Taskcluster artifact of the fenix-debug-coverage task; see android_coverage_prototype.py). A failure
-    here is reported but doesn't lose the iOS coverage. ANDROID_FIREFOX_REPO: a (sparse) checkout of mozilla-firefox/firefox
-    with mobile/android/fenix/app/src/main, to tell source files from generated code (without it the number is wrong)."""
+    URL of a Taskcluster artifact of the fenix-debug-coverage task; see android_coverage_prototype.py).
+    ANDROID_FIREFOX_REPO must be a (sparse) checkout of mozilla-firefox/firefox with mobile/android/fenix/app/src/main,
+    to tell source files from generated code: without it the numbers are wrong, so Android is left out. Any failure
+    here is reported but doesn't lose the iOS coverage."""
     url = os.environ.get("ANDROID_COVERAGE_REPORT_URL")
     if not url:
+        return
+    repo = os.environ.get("ANDROID_FIREFOX_REPO")
+    if not repo or not os.path.isdir(os.path.join(repo, "mobile", "android", "fenix", "app", "src", "main")):
+        print("   android coverage skipped: no checkout of the Fenix sources (ANDROID_FIREFOX_REPO)", file=sys.stderr)
         return
     try:
         import android_coverage_prototype
         task = url.split("/")[3] if url.count("/") > 3 else ""
-        out["platforms"]["android"] = android_coverage_prototype.entry_from_url(
-            url, number=task, note="try run of fenix-debug-coverage (Tcov), demo data",
-            repo=os.environ.get("ANDROID_FIREFOX_REPO") or None)
+        entry = android_coverage_prototype.entry_from_url(
+            url, number=task, note="try run of fenix-debug-coverage (Tcov), not refreshed weekly yet", repo=repo)
     except Exception as e:   # noqa: BLE001
         print(f"   android coverage skipped: {type(e).__name__}: {e}", file=sys.stderr)
+        return
+    if not entry["totals"]["features"]["executable"]:
+        print("   android coverage skipped: no feature lines in the report", file=sys.stderr)
+        return
+    out["platforms"]["android"] = entry
 
 
 def summary(out):

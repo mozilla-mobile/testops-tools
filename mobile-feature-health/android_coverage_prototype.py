@@ -117,11 +117,13 @@ def totals(features):
             "shared": total(k for k in features if k.startswith("SHARED."))}
 
 
-def build_entry(report_path, repo=None, number="local", url="", stack="local", note="", commit="", finished_at=None):
-    """The android entry of coverage.json from a JaCoCo report.xml on disk."""
+def build_entry(report_path, repo=None, number="local", url="", stack="local", note="", commit="", finished_at=None,
+                branch="main"):
+    """The android entry of coverage.json from a JaCoCo report.xml on disk. finished_at: when the run happened (default:
+    now, right for a local run; a CI run must pass its own date)."""
     res = attribute(FeatureMap("android", None), read_jacoco(report_path), repo)
     now = finished_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
-    build = {"number": number, "url": url, "workflow": "fenix createDebugUnitTestCoverageReport", "branch": "main",
+    build = {"number": number, "url": url, "workflow": "fenix createDebugUnitTestCoverageReport", "branch": branch,
              "commit": commit, "finished_at": now, "stack": stack, "status": note}
     t = totals(res["features"])
     return {"build": build, "files": res["files"], "outside_roots": res["outside_roots"],
@@ -132,8 +134,26 @@ def build_entry(report_path, repo=None, number="local", url="", stack="local", n
                          "features": {k: [v["executable"], v["covered"]] for k, v in res["features"].items()}}]}
 
 
-def entry_from_url(url, number="", note="", repo=None):
-    """Download a JaCoCo report.xml (e.g. a Taskcluster artifact) and attribute it to features."""
+def run_date(url):
+    """When the Taskcluster task behind an artifact URL (https://host/<taskId>/<runId>/public/...) finished, as ISO text;
+    "" when the queue doesn't say."""
+    import requests
+    parts = url.split("/")
+    if len(parts) < 5:
+        return ""
+    try:
+        r = requests.get(f"https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/{parts[3]}/status", timeout=30)
+        r.raise_for_status()
+        runs = r.json()["status"]["runs"]
+        run = runs[int(parts[4])] if parts[4].isdigit() and int(parts[4]) < len(runs) else runs[-1]
+        return (run.get("resolved") or "")[:19]
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        return ""
+
+
+def entry_from_url(url, number="", note="", repo=None, branch="try"):
+    """Download a JaCoCo report.xml (e.g. a Taskcluster artifact) and attribute it to features. The entry carries the
+    date of the run, not of this download, so an old report is not shown as a fresh one."""
     import tempfile
 
     import requests
@@ -144,8 +164,8 @@ def entry_from_url(url, number="", note="", repo=None):
             with open(path, "wb") as f:
                 for chunk in r.iter_content(1 << 20):
                     f.write(chunk)
-        return build_entry(path, repo, number=number, url=url, stack="Taskcluster", note=note)
-
+        return build_entry(path, repo, number=number, url=url, stack="Taskcluster", note=note,
+                           finished_at=run_date(url), branch=branch)
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])

@@ -134,6 +134,7 @@ jobs:
       # Android unit-test coverage (prototype): the Fenix sources, only to tell source files from generated code in the
       # JaCoCo report of the fenix-debug-coverage Taskcluster task.
       - uses: actions/checkout@v7
+        continue-on-error: true   # without it Android is left out, the rest of the dashboard is still deployed
         with:
           repository: mozilla-firefox/firefox
           path: firefox
