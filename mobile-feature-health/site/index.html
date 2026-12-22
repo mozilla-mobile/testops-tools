@@ -17,6 +17,7 @@
   --h0: #cde2fb; --h1: #9ec5f4; --h2: #6da7ec; --h3: #256abf; --h4: #104281;
   --t0: #0b0b0b; --t1: #0b0b0b; --t2: #0b0b0b; --t3: #ffffff; --t4: #ffffff;
   --focus: #2a78d6;
+  --p-ios-bg: #d6e6fb; --p-ios-fg: #0f3f7a; --p-ios-mid: #8fb8ee; --p-and-bg: #d3f0dc; --p-and-fg: #14532d; --p-and-mid: #86d3a0;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .viz-root {
@@ -26,6 +27,7 @@
     --rule: #34342f; --head: #0d2a4a; --head-text: #f0efec; --bar: #4a4a44; --bar-open: #c3c2b7;
     --h0: #0d366b; --h1: #184f95; --h2: #2a78d6; --h3: #6da7ec; --h4: #b7d3f6;
     --t0: #f0efec; --t1: #f0efec; --t2: #ffffff; --t3: #0b0b0b; --t4: #0b0b0b; --focus: #6da7ec;
+    --p-ios-bg: #17375f; --p-ios-fg: #cfe3ff; --p-ios-mid: #3b6ca8; --p-and-bg: #1a4130; --p-and-fg: #c9f0d6; --p-and-mid: #3a8a5c;
   }
 }
 :root[data-theme="dark"] .viz-root {
@@ -35,6 +37,7 @@
   --rule: #34342f; --head: #0d2a4a; --head-text: #f0efec; --bar: #4a4a44; --bar-open: #c3c2b7;
   --h0: #0d366b; --h1: #184f95; --h2: #2a78d6; --h3: #6da7ec; --h4: #b7d3f6;
   --t0: #f0efec; --t1: #f0efec; --t2: #ffffff; --t3: #0b0b0b; --t4: #0b0b0b; --focus: #6da7ec;
+  --p-ios-bg: #17375f; --p-ios-fg: #cfe3ff; --p-ios-mid: #3b6ca8; --p-and-bg: #1a4130; --p-and-fg: #c9f0d6; --p-and-mid: #3a8a5c;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -73,7 +76,12 @@ h1 { font-size: 22px; margin: 0 0 4px; }
   background: var(--surface-1); color: var(--text-primary); width: 240px; font: inherit; }
 .seg[hidden] { display: none; }
 #summary h2 { font-size: 15px; margin: 18px 0 6px; }
-#summary h3 { font-size: 13px; margin: 12px 0 6px; color: var(--text-secondary); }
+h3.plat { font-size: 20px; font-weight: 700; margin: 18px 0 10px; padding: 8px 14px; border-radius: 8px; }
+h3.plat.ios { background: var(--p-ios-bg); color: var(--p-ios-fg); }
+h3.plat.android { background: var(--p-and-bg); color: var(--p-and-fg); }
+.cards.ios .scard { border-top: 3px solid var(--p-ios-fg); }
+.cards.android .scard { border-top: 3px solid var(--p-and-fg); }
+#bchart h2 { font-size: 15px; margin: 4px 0 6px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 .scard { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--surface-1); }
 .scard .k { font-size: 12px; color: var(--text-secondary); }
@@ -81,13 +89,17 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 .scard .s { font-size: 12px; color: var(--text-muted); }
 .look { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; }
 .bchart { padding: 8px 12px 10px; }
-.bchart h3 { margin: 4px 0 6px; }
+.bchart h3.plat { margin: 0 0 8px; font-size: 17px; }
 .brow { display: grid; grid-template-columns: minmax(130px, 42%) 1fr 64px; gap: 8px; align-items: center; padding: 3px 0; color: inherit; text-decoration: none; font-size: 13px; }
 .brow:hover { background: var(--surface-2); }
 .brow .bl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brow .bt2 { display: flex; height: 12px; }
 .brow .bo { background: var(--bar-open); border-radius: 2px 0 0 2px; }
 .brow .bc { background: var(--bar); border-radius: 0 2px 2px 0; }
+.bchart.ios .bo { background: var(--p-ios-fg); }
+.bchart.ios .bc { background: var(--p-ios-mid); }
+.bchart.android .bo { background: var(--p-and-fg); }
+.bchart.android .bc { background: var(--p-and-mid); }
 .brow .bn { text-align: right; font-variant-numeric: tabular-nums; }
 #featlist table td, #featlist table th { vertical-align: top; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
@@ -393,6 +405,7 @@ details.area > .inner { padding: 0 8px 2px 22px; }
 
   <section id="tab-bugs" role="tabpanel" aria-labelledby="t-bugs" hidden>
     <p class="meta" id="bsrc"></p>
+    <div id="bchart"></div>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Platform">
         <button data-bp="all">All</button><button data-bp="ios">iOS</button><button data-bp="android">Android</button>
@@ -835,9 +848,16 @@ function renderSummary() {
       card("Manual · TestRail cases", t ? t.total.toLocaleString() : "—", t ? `${(t.total - t.automated).toLocaleString()} not automated` : ""),
       card("Escaped bugs · this year", b.n === undefined ? "—" : `${b.open.toLocaleString()} open`,
            b.n === undefined ? esc(b.na || "") : `of ${plural(b.n, "bug")} reported since ${esc(BUGS.since)}`)];
-    return `<h3>${esc(name)}</h3><div class="cards">${cards.join("")}</div>`;
+    return `<h3 class="plat ${p}">${esc(name)}</h3><div class="cards ${p}">${cards.join("")}</div>`;
   }).join("");
 
+  box.innerHTML = blocks;
+  box.hidden = false;
+}
+
+// Escaped bugs per feature on the Escaped bugs tab.
+function renderBugChart() {
+  if (!BUGS) return;
   // Escaped bugs per feature, one panel per platform: the 12 features with the most bugs, open on top of closed.
   const panels = PLATFORMS.map(([p, name]) => {
     if (!BUGS) return "";
@@ -847,17 +867,16 @@ function renderSummary() {
     }).filter(Boolean).sort((x, y) => y.n - x.n || y.open - x.open).slice(0, 12);
     if (!rows.length) return "";
     const max = rows[0].n;
-    return `<div class="card bchart"><h3>${esc(name)}</h3>` + rows.map(r =>
+    return `<div class="card bchart ${p}"><h3 class="plat ${p}">${esc(name)}</h3>` + rows.map(r =>
       `<a class="brow" href="#bugs?p=${p}&amp;f=${encodeURIComponent(r.f.id)}&amp;s=all" title="${esc(r.f.name)}: ${r.open} open, ${r.n - r.open} closed · click to list">` +
       `<span class="bl"><code>${esc(r.f.id)}</code> ${esc(r.f.name)}</span>` +
       `<span class="bt2"><span class="bo" style="width:${(100 * r.open / max).toFixed(1)}%"></span>` +
       `<span class="bc" style="width:${(100 * (r.n - r.open) / max).toFixed(1)}%"></span></span>` +
       `<span class="bn">${r.open}<span class="muted"> / ${r.n}</span></span></a>`).join("") + `</div>`;
   }).join("");
-  box.innerHTML = blocks + (panels ? `<h2>Escaped bugs per feature</h2><p class="muted">The 12 features with the most escaped bugs this year, per ` +
+  document.getElementById("bchart").innerHTML = (panels ? `<h2>Escaped bugs per feature</h2><p class="muted">The 12 features with the most escaped bugs this year, per ` +
     `platform (each panel has its own scale). Dark: open; light: closed; the numbers are open / total. Click a row to list its bugs.</p>` +
     `<div class="look">${panels}</div>` : "");
-  box.hidden = false;
 }
 
 let CSHOWN = [];
@@ -1299,7 +1318,7 @@ Promise.all([load("data/features.json"), load("data/testrail.json", true), load(
              load("data/status.json", true), load("data/coverage.json", true), load("data/cross_cutting_tests.json", true)])
   .then(([features, tr, bugs, status, cov, cross]) => {
     FEATURES = features; TR = tr; BUGS = bugs; COV = cov;
-    ROWS = buildRows(); describe(status); render(); renderCross(cross); renderSummary();
+    ROWS = buildRows(); describe(status); render(); renderCross(cross); renderSummary(); renderBugChart();
     wireTabs();
     if (BUGS) { buildBugList(); wireBugs(); } else document.getElementById("t-bugs").hidden = true;
     if (covOf("ios") || covOf("android")) {
