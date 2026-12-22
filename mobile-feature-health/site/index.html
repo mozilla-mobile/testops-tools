@@ -72,6 +72,17 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 .toolbar input[type=search] { padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px;
   background: var(--surface-1); color: var(--text-primary); width: 240px; font: inherit; }
 .seg[hidden] { display: none; }
+#summary h2 { font-size: 15px; margin: 18px 0 6px; }
+#summary h3 { font-size: 13px; margin: 12px 0 6px; color: var(--text-secondary); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.scard { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--surface-1); }
+.scard .k { font-size: 12px; color: var(--text-secondary); }
+.scard .v { font-size: 24px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
+.scard .s { font-size: 12px; color: var(--text-muted); }
+.look { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+.look table { width: 100%; }
+.look td.r, .look th.r { text-align: right; }
+#featlist table td, #featlist table th { vertical-align: top; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .seg button { border: 0; background: var(--surface-1); color: var(--text-secondary); padding: 6px 12px; font: inherit; cursor: pointer; }
 .seg button[aria-pressed=true] { background: var(--head); color: var(--head-text); }
@@ -221,8 +232,9 @@ details.area > .inner { padding: 0 8px 2px 22px; }
     unit-test coverage, TestRail cases and their UI automation, next to the bugs people outside the team reported this year.
     Hover any cell for details; click a unit-test percentage to see the feature's files, or a bug count to see those bugs.</p>
   <p class="wip"><b>Work in progress.</b> All columns are real data, refreshed from Bitrise, TestRail, Bugzilla and GitHub.
-    Android unit-test coverage is still to come.</p>
+    Android unit-test coverage is a prototype: it comes from one Taskcluster try run and isn't refreshed weekly yet.</p>
   <p class="meta" id="meta">Loading…</p>
+  <div id="summary" hidden></div>
   </div>
   <p class="error" id="notice" hidden></p>
 
@@ -658,7 +670,7 @@ const CODE = {ios: "https://github.com/mozilla-mobile/firefox-ios/blob/", androi
 const CODE_PREFIX = {ios: "", android: "mobile/android/"};   // the Android map's paths are relative to mobile/android
 let CP = "ios";   // the platform the coverage tab shows
 let CSUB = "feature";   // Android only: "feature" (the tables) or "jacoco" (the raw reports, for devs)
-const srcLabel = b => b.stack === "Taskcluster" ? `Taskcluster ${String(b.number).slice(0, 8)}…` :
+const srcLabel = b => String(b.stack || "").startsWith("Taskcluster") ? `Taskcluster ${String(b.number).slice(0, 8)}…` :
   b.url ? `Bitrise #${b.number}` : "local Gradle run";
 let CF = {...CDEFAULT}, CSECTIONS = [], copen = null;   // copen: null = open what the filters point at; true/false = all
 const covOf = p => (COV && COV.platforms[p] && COV.platforms[p].by_file) ? COV.platforms[p] : null;
@@ -799,6 +811,43 @@ function filesTable(x) {
   return `<table class="bt"><thead><tr><th>File</th><th>Target</th><th class="r">Lines</th><th class="r">Covered</th>` +
     `<th class="r">Uncovered</th><th title="Functions with the most lines no unit test runs">Biggest gaps · uncovered lines</th>` +
     `</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// Headline numbers and a short "where to look" list above the overview table.
+function renderSummary() {
+  const box = document.getElementById("summary");
+  if (!TR && !COV && !BUGS) return;
+  const card = (k, v, s) => `<div class="scard"><div class="k">${esc(k)}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const pct = x => x.v === undefined ? "—" : `${x.v.toFixed(1)}%`;
+  const blocks = PLATFORMS.map(([p, name]) => {
+    const u = unitCell("TOTAL", p, name), a = automationCell("TOTAL", p, name), b = bugsCell("TOTAL", p, name);
+    const d = COV && COV.platforms[p], t = TR && TR.totals[p];
+    const cards = [
+      card("Unit tests · line coverage", pct(u), d ? `${plural(d.totals.features.executable, "feature line")} · ${esc(srcLabel(d.build))}, ${esc(d.build.finished_at.slice(0, 10))}` : esc(u.na || "")),
+      card("UI automation", pct(a), t ? `${t.automated.toLocaleString()} of ${plural(t.total, "TestRail case")} automated` : esc(a.na || "")),
+      card("Manual · TestRail cases", t ? t.total.toLocaleString() : "—", t ? `${(t.total - t.automated).toLocaleString()} not automated` : ""),
+      card("Escaped bugs · this year", b.n === undefined ? "—" : `${b.open.toLocaleString()} open`,
+           b.n === undefined ? esc(b.na || "") : `of ${plural(b.n, "bug")} reported since ${esc(BUGS.since)}`)];
+    return `<h3>${esc(name)}</h3><div class="cards">${cards.join("")}</div>`;
+  }).join("");
+
+  // Where to look: open escaped bugs weighted by the share of lines no unit test runs. A starting point, not a verdict.
+  const look = PLATFORMS.map(([p, name]) => {
+    if (!COV || !BUGS) return "";
+    const rows = FEATURES.features.filter(f => f.type === "l2").map(f => {
+      const u = unitCell(f.id, p, name), b = bugsCell(f.id, p, name), lines = ((COV.platforms[p] || {}).features || {})[f.id];
+      if (u.v === undefined || !lines || lines.executable < 100 || !b.open) return null;
+      return {f, cov: u.v, open: b.open, score: b.open * (100 - u.v) / 100};
+    }).filter(Boolean).sort((x, y) => y.score - x.score).slice(0, 5);
+    if (!rows.length) return "";
+    return `<div class="card"><table><thead><tr><th>${esc(name)} · feature</th><th class="r">Unit coverage</th><th class="r">Open bugs</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td><code>${esc(r.f.id)}</code> ${esc(r.f.name)}</td><td class="r">${r.cov.toFixed(1)}%</td><td class="r">${r.open}</td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }).join("");
+  box.innerHTML = blocks + (look ? `<h2>Where to look first</h2><p class="muted">Features with open escaped bugs and a lot of code that no unit test runs: ` +
+    `open bugs × share of lines not covered, top 5 per platform (features with at least 100 lines). A starting point for a conversation, not a verdict: ` +
+    `coverage says the code ran in a test, not that a test checks it.</p><div class="look">${look}</div>` : "");
+  box.hidden = false;
 }
 
 let CSHOWN = [];
@@ -1087,7 +1136,11 @@ function renderFeatures() {
     `attributed to the L2 ID. ✓ means that platform's feature map assigns code to the feature; — means no code is mapped to it ` +
     `there (yet). Same content as <a href="https://github.com/mozilla-mobile/testops-tools/blob/main/mobile-feature-taxonomy/FEATURES.md">FEATURES.md</a>.`;
   const table = (head, rows) => `<div class="card"><table class="ft"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  const toc = `<p class="muted">${areas.map(a => `<a href="#feat-${esc(a.id)}"><code>${esc(a.id)}</code></a> ${esc(a.name)}`).join(" · ")}</p>`;
+  const mapped = (fs, p) => fs.every(f => !f.platforms) ? "" : `${fs.filter(f => f.platforms[p]).length} of ${fs.length}`;
+  const toc = table('<th>L1</th><th>Area</th><th class="c">Features</th><th class="c">iOS mapped</th><th class="c">Android mapped</th>',
+    areas.map(a => { const fs = l2.filter(f => f.l1 === a.id);
+      return `<tr><td><code>${esc(a.id)}</code></td><td><a href="#feat-${esc(a.id)}">${esc(a.name)}</a></td><td class="c">${fs.length}</td>` +
+        `<td class="c">${mapped(fs, "ios")}</td><td class="c">${mapped(fs, "android")}</td></tr>`; }).join(""));
   const per = areas.map(a => {
     const fs = l2.filter(f => f.l1 === a.id);
     return `<h2 id="feat-${esc(a.id)}">${esc(a.id)}: ${esc(a.name)} <span class="muted">· ${plural(fs.length, "feature")}</span></h2>` +
@@ -1236,7 +1289,7 @@ Promise.all([load("data/features.json"), load("data/testrail.json", true), load(
              load("data/status.json", true), load("data/coverage.json", true), load("data/cross_cutting_tests.json", true)])
   .then(([features, tr, bugs, status, cov, cross]) => {
     FEATURES = features; TR = tr; BUGS = bugs; COV = cov;
-    ROWS = buildRows(); describe(status); render(); renderCross(cross);
+    ROWS = buildRows(); describe(status); render(); renderCross(cross); renderSummary();
     wireTabs();
     if (BUGS) { buildBugList(); wireBugs(); } else document.getElementById("t-bugs").hidden = true;
     if (covOf("ios") || covOf("android")) {
