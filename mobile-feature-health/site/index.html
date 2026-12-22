@@ -81,6 +81,9 @@ h3.plat.ios { background: var(--p-ios-bg); color: var(--p-ios-fg); }
 h3.plat.android { background: var(--p-and-bg); color: var(--p-and-fg); }
 .cards.ios .scard { border-top: 3px solid var(--p-ios-fg); }
 .cards.android .scard { border-top: 3px solid var(--p-and-fg); }
+#intro { margin-bottom: 8px; }
+h2.tblhead { font-size: 18px; margin: 40px 0 4px; padding-top: 22px; border-top: 2px solid var(--rule); }
+.tblsub { margin: 0 0 12px; color: var(--text-secondary); font-size: 13px; }
 #bchart h2 { font-size: 15px; margin: 4px 0 6px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 .scard { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--surface-1); }
@@ -258,6 +261,9 @@ details.area > .inner { padding: 0 8px 2px 22px; }
   <p class="error" id="notice" hidden></p>
 
   <section id="tab-overview" role="tabpanel" aria-labelledby="t-overview">
+
+  <h2 class="tblhead">Feature by feature</h2>
+  <p class="muted tblsub">One row per area (L1) and feature (L2), iOS next to Android. Filter, sort, or expand an area to see its features.</p>
 
   <div class="toolbar">
     <input type="search" id="q" placeholder="Filter features (e.g. tabs, CRED)" aria-label="Filter features">
