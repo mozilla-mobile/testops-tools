@@ -79,9 +79,16 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 .scard .k { font-size: 12px; color: var(--text-secondary); }
 .scard .v { font-size: 24px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
 .scard .s { font-size: 12px; color: var(--text-muted); }
-.look { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
-.look table { width: 100%; }
-.look td.r, .look th.r { text-align: right; }
+.look { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; }
+.bchart { padding: 8px 12px 10px; }
+.bchart h3 { margin: 4px 0 6px; }
+.brow { display: grid; grid-template-columns: minmax(130px, 42%) 1fr 64px; gap: 8px; align-items: center; padding: 3px 0; color: inherit; text-decoration: none; font-size: 13px; }
+.brow:hover { background: var(--surface-2); }
+.brow .bl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brow .bt2 { display: flex; height: 12px; }
+.brow .bo { background: var(--bar-open); border-radius: 2px 0 0 2px; }
+.brow .bc { background: var(--bar); border-radius: 0 2px 2px 0; }
+.brow .bn { text-align: right; font-variant-numeric: tabular-nums; }
 #featlist table td, #featlist table th { vertical-align: top; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .seg button { border: 0; background: var(--surface-1); color: var(--text-secondary); padding: 6px 12px; font: inherit; cursor: pointer; }
@@ -831,22 +838,25 @@ function renderSummary() {
     return `<h3>${esc(name)}</h3><div class="cards">${cards.join("")}</div>`;
   }).join("");
 
-  // Where to look: open escaped bugs weighted by the share of lines no unit test runs. A starting point, not a verdict.
-  const look = PLATFORMS.map(([p, name]) => {
-    if (!COV || !BUGS) return "";
+  // Escaped bugs per feature, one panel per platform: the 12 features with the most bugs, open on top of closed.
+  const panels = PLATFORMS.map(([p, name]) => {
+    if (!BUGS) return "";
     const rows = FEATURES.features.filter(f => f.type === "l2").map(f => {
-      const u = unitCell(f.id, p, name), b = bugsCell(f.id, p, name), lines = ((COV.platforms[p] || {}).features || {})[f.id];
-      if (u.v === undefined || !lines || lines.executable < 100 || !b.open) return null;
-      return {f, cov: u.v, open: b.open, score: b.open * (100 - u.v) / 100};
-    }).filter(Boolean).sort((x, y) => y.score - x.score).slice(0, 5);
+      const b = bugsCell(f.id, p, name);
+      return b.n ? {f, n: b.n, open: b.open} : null;
+    }).filter(Boolean).sort((x, y) => y.n - x.n || y.open - x.open).slice(0, 12);
     if (!rows.length) return "";
-    return `<div class="card"><table><thead><tr><th>${esc(name)} · feature</th><th class="r">Unit coverage</th><th class="r">Open bugs</th></tr></thead><tbody>` +
-      rows.map(r => `<tr><td><code>${esc(r.f.id)}</code> ${esc(r.f.name)}</td><td class="r">${r.cov.toFixed(1)}%</td><td class="r">${r.open}</td></tr>`).join("") +
-      `</tbody></table></div>`;
+    const max = rows[0].n;
+    return `<div class="card bchart"><h3>${esc(name)}</h3>` + rows.map(r =>
+      `<a class="brow" href="#bugs?p=${p}&amp;f=${encodeURIComponent(r.f.id)}&amp;s=all" title="${esc(r.f.name)}: ${r.open} open, ${r.n - r.open} closed · click to list">` +
+      `<span class="bl"><code>${esc(r.f.id)}</code> ${esc(r.f.name)}</span>` +
+      `<span class="bt2"><span class="bo" style="width:${(100 * r.open / max).toFixed(1)}%"></span>` +
+      `<span class="bc" style="width:${(100 * (r.n - r.open) / max).toFixed(1)}%"></span></span>` +
+      `<span class="bn">${r.open}<span class="muted"> / ${r.n}</span></span></a>`).join("") + `</div>`;
   }).join("");
-  box.innerHTML = blocks + (look ? `<h2>Where to look first</h2><p class="muted">Features with open escaped bugs and a lot of code that no unit test runs: ` +
-    `open bugs × share of lines not covered, top 5 per platform (features with at least 100 lines). A starting point for a conversation, not a verdict: ` +
-    `coverage says the code ran in a test, not that a test checks it.</p><div class="look">${look}</div>` : "");
+  box.innerHTML = blocks + (panels ? `<h2>Escaped bugs per feature</h2><p class="muted">The 12 features with the most escaped bugs this year, per ` +
+    `platform (each panel has its own scale). Dark: open; light: closed; the numbers are open / total. Click a row to list its bugs.</p>` +
+    `<div class="look">${panels}</div>` : "");
   box.hidden = false;
 }
 
