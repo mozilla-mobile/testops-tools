@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.13-python3.12-trixie
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.12-trixie
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 COPY src/ src/
