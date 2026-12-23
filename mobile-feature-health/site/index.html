@@ -93,17 +93,20 @@ h2.tblhead { font-size: 18px; margin: 40px 0 4px; padding-top: 22px; border-top:
 .look { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; }
 .bchart { padding: 8px 12px 10px; }
 .bchart h3.plat { margin: 0 0 8px; font-size: 17px; }
-.brow { display: grid; grid-template-columns: minmax(130px, 42%) 1fr 64px; gap: 8px; align-items: center; padding: 3px 0; color: inherit; text-decoration: none; font-size: 13px; }
+.brow { display: grid; grid-template-columns: minmax(140px, 44%) 1fr 78px; gap: 12px; align-items: center; padding: 6px 4px; border-top: 1px solid var(--rule); color: inherit; text-decoration: none; font-size: 13px; }
+.brow:first-of-type { border-top: 0; }
+.brow .bl b { display: block; font-weight: 600; }
+.brow .bl small { display: block; color: var(--text-secondary); font-size: 11px; margin-top: 1px; }
 .brow:hover { background: var(--surface-2); }
 .brow .bl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.brow .bt2 { display: flex; height: 12px; }
+.brow .bt2 { display: flex; height: 14px; }
 .brow .bo { background: var(--bar-open); border-radius: 2px 0 0 2px; }
 .brow .bc { background: var(--bar); border-radius: 0 2px 2px 0; }
 .bchart.ios .bo { background: var(--p-ios-fg); }
 .bchart.ios .bc { background: var(--p-ios-mid); }
 .bchart.android .bo { background: var(--p-and-fg); }
 .bchart.android .bc { background: var(--p-and-mid); }
-.brow .bn { text-align: right; font-variant-numeric: tabular-nums; }
+.brow .bn { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #featlist table td, #featlist table th { vertical-align: top; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .seg button { border: 0; background: var(--surface-1); color: var(--text-secondary); padding: 6px 12px; font: inherit; cursor: pointer; }
@@ -867,6 +870,7 @@ function renderSummary() {
 function renderBugChart() {
   if (!BUGS) return;
   // Escaped bugs per feature, one panel per platform: the 12 features with the most bugs, open on top of closed.
+  const l1n = Object.fromEntries(FEATURES.features.filter(f => f.type === "l1").map(f => [f.id, f.name]));
   const panels = PLATFORMS.map(([p, name]) => {
     if (!BUGS) return "";
     const rows = FEATURES.features.filter(f => f.type === "l2").map(f => {
@@ -877,13 +881,13 @@ function renderBugChart() {
     const max = rows[0].n;
     return `<div class="card bchart ${p}"><h3 class="plat ${p}">${esc(name)}</h3>` + rows.map(r =>
       `<a class="brow" href="#bugs?p=${p}&amp;f=${encodeURIComponent(r.f.id)}&amp;s=all" title="${esc(r.f.name)}: ${r.open} open, ${r.n - r.open} closed · click to list">` +
-      `<span class="bl"><code>${esc(r.f.id)}</code> ${esc(r.f.name)}</span>` +
+      `<span class="bl"><b>${esc(r.f.name)}</b><small>${esc(l1n[r.f.l1] || r.f.l1)} · ${esc(r.f.id)}</small></span>` +
       `<span class="bt2"><span class="bo" style="width:${(100 * r.open / max).toFixed(1)}%"></span>` +
       `<span class="bc" style="width:${(100 * (r.n - r.open) / max).toFixed(1)}%"></span></span>` +
-      `<span class="bn">${r.open}<span class="muted"> / ${r.n}</span></span></a>`).join("") + `</div>`;
+      `<span class="bn"><b>${r.open}</b> open<br><span class="muted">of ${r.n}</span></span></a>`).join("") + `</div>`;
   }).join("");
   document.getElementById("bchart").innerHTML = (panels ? `<h2>Escaped bugs per feature</h2><p class="muted">The 12 features with the most escaped bugs this year, per ` +
-    `platform (each panel has its own scale). Dark: open; light: closed; the numbers are open / total. Click a row to list its bugs.</p>` +
+    `platform (each panel has its own scale). Dark: open; light: closed; the numbers on the right are open bugs and the total. Click a row to list its bugs.</p>` +
     `<div class="look">${panels}</div>` : "");
 }
 
