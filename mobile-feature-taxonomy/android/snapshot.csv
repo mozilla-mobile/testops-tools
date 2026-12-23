@@ -56,6 +56,7 @@ android-components/components/browser/engine-gecko/src/main/java/mozilla/compone
 android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/translate/GeckoTranslateSessionDelegate.kt,SHARED.WEB
 android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/translate/GeckoTranslationUtils.kt,SHARED.WEB
 android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/translate/RuntimeTranslationAccessor.kt,SHARED.WEB
+android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/unhandledkeyevent/GeckoUnhandledKeyEventDelegate.kt,SHARED.WEB
 android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/util/EngineDownloadDelegate.kt,SHARED.WEB
 android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/util/PdfDownloadFilename.kt,SHARED.WEB
 android-components/components/browser/engine-gecko/src/main/java/mozilla/components/browser/engine/gecko/util/SpeculativeSessionFactory.kt,SHARED.WEB
@@ -360,6 +361,7 @@ android-components/components/compose/base/src/main/java/mozilla/components/comp
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/Impressions.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/Modifier.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/RightClickable.kt,SHARED.UI
+android-components/components/compose/base/src/main/java/mozilla/components/compose/base/modifier/SafeImePadding.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/progressbar/AnimatedProgressBar.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/searchbar/SearchBar.kt,SHARED.UI
 android-components/components/compose/base/src/main/java/mozilla/components/compose/base/slider/Slider.kt,SHARED.UI
@@ -544,6 +546,7 @@ android-components/components/concept/engine/src/main/java/mozilla/components/co
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/ai/AIFeaturesRuntime.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/autofill/AddressStructure.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/autofill/AddressStructureRuntime.kt,SHARED.WEB
+android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/content/blocking/BlockedTrackerHost.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/content/blocking/Tracker.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/content/blocking/TrackerLog.kt,SHARED.WEB
 android-components/components/concept/engine/src/main/java/mozilla/components/concept/engine/content/blocking/TrackingProtectionEvent.kt,SHARED.WEB
@@ -919,6 +922,7 @@ android-components/components/feature/ipprotection/src/main/java/mozilla/compone
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/store/state/ProxyStatus.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/store/state/State.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/store/state/UsageQuota.kt,PROT.VPN
+android-components/components/feature/keyboardshortcut/src/main/java/mozilla/components/feature/keyboardshortcut/KeyboardShortcutFeature.kt,UI.GEST
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/ListenAction.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/ListenMiddleware.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/ListenReducer.kt,BRW.READ
@@ -1654,24 +1658,18 @@ android-components/components/support/ktx/src/main/java/mozilla/components/suppo
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/content/res/AssetManager.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/content/res/Resources.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/content/res/Theme.kt,SHARED.ARCH
-android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/graphics/Bitmap.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/graphics/SampledBitmap.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/net/Uri.kt,SHARED.ARCH
-android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/notification/Notification.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/org/json/JSONArray.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/org/json/JSONObject.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/os/Bundle.kt,SHARED.ARCH
-android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/os/Vibrator.kt,SHARED.ARCH
-android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/util/Base64.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/util/DisplayMetrics.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/util/JsonReader.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/view/Activity.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/view/ImeInsetsSynchronizer.kt,SHARED.ARCH
-android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/view/MotionEvent.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/view/TextView.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/view/View.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/view/Window.kt,SHARED.ARCH
-android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/android/widget/TextView.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/java/io/File.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/kotlin/ByteArray.kt,SHARED.ARCH
 android-components/components/support/ktx/src/main/java/mozilla/components/support/ktx/kotlin/Char.kt,SHARED.ARCH
@@ -1800,6 +1798,7 @@ android-components/components/tooling/lint/src/main/java/mozilla/components/tool
 android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/ContextCompatDetector.kt,EXCLUDED
 android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/FactCollectDetector.kt,EXCLUDED
 android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/FragmentComposeViewDetector.kt,EXCLUDED
+android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/FragmentViewAccessInRunIfFragmentIsAttachedDetector.kt,EXCLUDED
 android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/ImageViewAndroidTintXmlDetector.kt,EXCLUDED
 android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/JUnitAssertNotNullDetector.kt,EXCLUDED
 android-components/components/tooling/lint/src/main/java/mozilla/components/tooling/lint/LicenseCommentChecker.kt,EXCLUDED
@@ -2652,10 +2651,12 @@ fenix/app/src/main/java/org/mozilla/fenix/messaging/FenixMessageSurfaceId.kt,ENG
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MessageController.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MessageNotificationWorker.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MessagingFeature.kt,ENG.CFR
+fenix/app/src/main/java/org/mozilla/fenix/messaging/MessagingNimbusObserver.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MessagingState.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/MicrosurveyMessageController.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/NoOpMessageController.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/QAMessageNotificationWorkerReceiver.kt,ENG.CFR
+fenix/app/src/main/java/org/mozilla/fenix/messaging/QAMessagingSystemReceiver.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/state/MessagingMiddleware.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/messaging/state/MessagingReducer.kt,ENG.CFR
 fenix/app/src/main/java/org/mozilla/fenix/microsurvey/ui/MicrosurveyBottomSheet.kt,ENG.SURV
@@ -3295,6 +3296,7 @@ fenix/app/src/main/java/org/mozilla/fenix/theme/ThemeProvider.kt,SET.THEME
 fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/ProtectionsDashboardContent.kt,PROT.ETP
 fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/ProtectionsDashboardFragment.kt,PROT.ETP
 fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/TrackerBuckets.kt,PROT.ETP
+fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/TrackerCategoryDetails.kt,PROT.ETP
 fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/TrackersBlockedCard.kt,PROT.ETP
 fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/TrackersBlockedFeature.kt,PROT.ETP
 fenix/app/src/main/java/org/mozilla/fenix/trackingprotection/TrackingProtectionBlockingFragment.kt,PROT.ETP
