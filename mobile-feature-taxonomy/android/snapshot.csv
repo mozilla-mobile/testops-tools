@@ -922,7 +922,7 @@ android-components/components/feature/ipprotection/src/main/java/mozilla/compone
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/store/state/ProxyStatus.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/store/state/State.kt,PROT.VPN
 android-components/components/feature/ipprotection/src/main/java/mozilla/components/feature/ipprotection/store/state/UsageQuota.kt,PROT.VPN
-android-components/components/feature/keyboardshortcut/src/main/java/mozilla/components/feature/keyboardshortcut/KeyboardShortcutFeature.kt,UNMAPPED
+android-components/components/feature/keyboardshortcut/src/main/java/mozilla/components/feature/keyboardshortcut/KeyboardShortcutFeature.kt,UI.GEST
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/ListenAction.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/ListenMiddleware.kt,BRW.READ
 android-components/components/feature/listentopage/src/main/java/mozilla/components/feature/listentopage/ListenReducer.kt,BRW.READ
