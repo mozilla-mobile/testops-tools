@@ -306,7 +306,7 @@ rules:
   - {path: "android-components/components/feature/contextmenu/**", feature: BRW.CTX, by: ai}
   - {path: "android-components/components/feature/customtabs/**", feature: OS.CTAB, by: ai}
   - {path: "android-components/components/feature/downloads/**", feature: LIB.DL, by: ai}
-  - {path: "android-components/components/feature/enterprise/**", feature: CRED, by: drift}    # low confidence
+  - {path: "android-components/components/feature/enterprise/**", feature: ENT.SSO}
   - {path: "android-components/components/feature/findinpage/**", feature: BRW.FIND, by: ai}
   - {path: "android-components/components/feature/fxsuggest/**", feature: SRCH.SUG, by: ai}
   - {path: "android-components/components/feature/importer/**", feature: LIB.BMK, by: ai}
