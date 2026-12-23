@@ -959,6 +959,8 @@ firefox-ios/Client/Frontend/Browser/Toolbars/Redux/TranslationsConfiguration.swi
 firefox-ios/Client/Frontend/Browser/Toolbars/SearchBarLocationSaver.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/SwipeGestureFeatureFlagProvider.swift,UI.GEST
 firefox-ios/Client/Frontend/Browser/Toolbars/SwipeUpTabPreviewGestureHandler.swift,UI.GEST
+firefox-ios/Client/Frontend/Browser/Toolbars/TabGroupsButton/TabGroupsToolbarButtonConfiguration.swift,UI.TB
+firefox-ios/Client/Frontend/Browser/Toolbars/TabGroupsButton/TabGroupsToolbarButtonViewModel.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/TabSwipeGestureHandler.swift,UI.GEST
 firefox-ios/Client/Frontend/Browser/Toolbars/TabTrayButtonStyle.swift,UI.TB
 firefox-ios/Client/Frontend/Browser/Toolbars/ToolbarHelper.swift,UI.TB
@@ -1449,6 +1451,7 @@ firefox-ios/Client/Frontend/Settings/SiriSettingsViewController.swift,OS.ASSIST
 firefox-ios/Client/Frontend/Settings/Summarize/SummarizeSettingsModernAction.swift,AI.SUM
 firefox-ios/Client/Frontend/Settings/Summarize/SummarizeSettingsViewController.swift,AI.SUM
 firefox-ios/Client/Frontend/Settings/SyncContentSettingsViewController.swift,ACCT.SYNC
+firefox-ios/Client/Frontend/Settings/SyncUpdateBannerCell.swift,SET.FRAME
 firefox-ios/Client/Frontend/Settings/TPAccessoryInfo.swift,PROT.ETP
 firefox-ios/Client/Frontend/Settings/ThemeSettings/ThemeMiddleware.swift,SET.THEME
 firefox-ios/Client/Frontend/Settings/Translation/TranslationAddLanguageCell.swift,TRANS.SET
@@ -1679,6 +1682,7 @@ firefox-ios/Client/TabManagement/TabRestorer.swift,APP.SESS
 firefox-ios/Client/TabManagement/TabRestorerDelegate.swift,APP.SESS
 firefox-ios/Client/TabManagement/TabWebView.swift,SHARED.WEB
 firefox-ios/Client/TabManagement/TabWebViewPreview.swift,UI.GEST
+firefox-ios/Client/TabManagement/ToolbarPreviewTabs.swift,SHARED.WEB
 firefox-ios/Client/TabManagement/WindowSimpleTabsCoordinator.swift,TABS.WIN
 firefox-ios/Client/Telemetry/ActionExtensionTelemetry.swift,OS.EXT
 firefox-ios/Client/Telemetry/AdsTelemetryHelper.swift,SRCH.ENG
@@ -1702,6 +1706,7 @@ firefox-ios/Client/Telemetry/SearchTelemetry.swift,SRCH.ENG
 firefox-ios/Client/Telemetry/ShareExtensionTelemetry.swift,OS.EXT
 firefox-ios/Client/Telemetry/ShortcutsLibraryTelemetry.swift,HOME.SC
 firefox-ios/Client/Telemetry/SponsoredTileTelemetry.swift,HOME.SC
+firefox-ios/Client/Telemetry/SyncUpdateBannerTelemetry.swift,SHARED.TELEMETRY
 firefox-ios/Client/Telemetry/SystemCameraTelemetry.swift,SRCH.VIS
 firefox-ios/Client/Telemetry/SystemPhotoPickerTelemetry.swift,SRCH.VIS
 firefox-ios/Client/Telemetry/TabErrorTelemetryHelper.swift,SHARED.TELEMETRY
