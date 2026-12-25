@@ -9,7 +9,7 @@
 | MediumPhone.arm | Medium Phone, 6.4in/16cm (Arm) | 35 | High |
 | MediumPhone.arm | Medium Phone, 6.4in/16cm (Arm) | 36 | High |
 | OP4F39L1 | CPH2195 | 33 | Low |
-| OP535DL1 | OnePlus Nord CE 2 Lite 5G | 34 | None |
+| OP535DL1 | OnePlus Nord CE 2 Lite 5G | 34 | Low |
 | OP5552L1 | OnePlus 10T 5G | 34 | Low |
 | OP573DL1 | A79 5G | 34 | High |
 | OP5759L1 | A38 | 34 | Low |
@@ -160,7 +160,7 @@
 | houji | Xiaomi 14 | 35 | High |
 | husky | Pixel 8 Pro | 34 | High |
 | husky | Pixel 8 Pro | 35 | Medium |
-| java | Motorola G20 | 30 | High |
+| java | Motorola G20 | 30 | Medium |
 | kansas | moto g - 2025 | 35 | Low |
 | kodiak | Pixel 11 Pro XL | 37 | Medium |
 | komodo | Pixel 9 Pro XL | 34 | High |
