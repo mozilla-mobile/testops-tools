@@ -90,7 +90,7 @@
 | b6qsqw | Galaxy Z Flip6 | 36 | Low |
 | b8q | Galaxy Z Flip8 | 37 | Medium |
 | blazer | Pixel 10 Pro | 36 | Medium |
-| bluejay | Pixel 6a | 32 | Medium |
+| bluejay | Pixel 6a | 32 | Low |
 | blueline | Pixel 3 | 28 | Low |
 | c1q | Galaxy Note20 5G | 33 | Low |
 | c1qksw | Galaxy Note20 5G | 33 | Low |
